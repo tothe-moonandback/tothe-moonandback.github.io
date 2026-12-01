@@ -142,7 +142,7 @@
 <title>For you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Amiri&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Amiri&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Caveat:wght@500;600&family=Fredoka:wght@500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1212,39 +1212,83 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
 @keyframes mwPop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 .mw-say{margin:6px 10px 0;min-height:1.5em;font:italic 500 clamp(1.08rem,4.6vw,1.18rem)/1.45 "Cormorant Garamond",Georgia,serif;color:#5A2234}
 @media (prefers-reduced-motion:reduce){.mw-hb.on .mw-pad svg,.mw-heart.over svg,.mw-pct.pop{animation:none}.mw-ring,.mw-spark{display:none}}
-/* v36: the pop-up right after the PIN (CONFIG.missYou): four calm slides on a warm blush-to-champagne card over a dusk-rose mist,
-   minimal dots + "1 / 4" on top, Back / Next below, "Enter Our Space" on slide 4. Warm colours only (prefix pv) */
-.pv{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:rgba(58,44,42,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .8s ease;-webkit-tap-highlight-color:transparent}
+/* v39: "Crash-to-Heart" intro right after the PIN (CONFIG.crashIntro): flicker into a velvety dark plum screen, a monospace line,
+   then phrases in many languages glide into a glowing heart that beats, a caption, and it fades onto the four slides (prefix cth) */
+.cth{position:fixed;inset:0;z-index:330;overflow:hidden;background:rgba(18,11,14,0);color:#F6B8C6;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:opacity .65s ease}
+.cth[hidden]{display:none}
+.cth.go{animation:cthDark 1.2s linear forwards}
+@keyframes cthDark{0%{background-color:rgba(18,11,14,0)}6%{background-color:rgba(18,11,14,.72)}10%{background-color:rgba(18,11,14,.1)}17%{background-color:rgba(18,11,14,.88)}22%{background-color:rgba(18,11,14,.32)}34%{background-color:rgba(18,11,14,.96)}100%{background-color:#120B0E}}
+.cth::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 44%,rgba(92,36,58,.5),rgba(18,11,14,0) 72%);opacity:0;transition:opacity 1.6s ease .5s;pointer-events:none}
+.cth.go::before{opacity:1}
+.cth.out{opacity:0}
+.cth-bar{position:absolute;left:-5%;right:-5%;height:var(--h,10px);top:var(--t,40%);background:linear-gradient(90deg,rgba(246,184,198,0),rgba(246,184,198,.38) 30%,rgba(232,198,144,.3) 62%,rgba(246,184,198,0));mix-blend-mode:screen;opacity:0;pointer-events:none}
+.cth.go .cth-bar{animation:cthBar .62s steps(7,end) forwards;animation-delay:var(--d,0s)}
+@keyframes cthBar{0%{opacity:0;transform:translateX(0)}14%{opacity:.9;transform:translateX(-14px)}28%{opacity:.15;transform:translateX(10px)}42%{opacity:.8;transform:translateX(-6px) scaleY(1.6)}57%{opacity:0}71%{opacity:.55;transform:translateX(18px)}100%{opacity:0;transform:none}}
+.cth-shake{animation:cthShake .46s linear}
+@keyframes cthShake{0%,100%{transform:none}14%{transform:translate(-5px,1px)}28%{transform:translate(4px,-2px)}42%{transform:translate(-3px,2px)}57%{transform:translate(3px,-1px)}71%{transform:translate(-2px,1px)}85%{transform:translate(1px,0)}}
+.cth-msg{position:absolute;left:50%;top:46%;width:88%;margin:0;transform:translate(-50%,-50%);text-align:center;font:400 clamp(.86rem,3.9vw,1rem)/1.5 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.05em;color:rgba(246,184,198,.92);text-shadow:-1.5px 0 rgba(232,198,144,.55),1.5px 0 rgba(196,84,128,.55);opacity:0;pointer-events:none}
+.cth.go .cth-msg{animation:cthMsg 1.05s linear .22s forwards}
+@keyframes cthMsg{0%{opacity:0}10%{opacity:1}16%{opacity:.35}22%{opacity:1}72%{opacity:1;transform:translate(-50%,-50%)}80%{opacity:.5;transform:translate(calc(-50% + 3px),-50%)}86%{opacity:.9;transform:translate(-50%,-50%)}100%{opacity:0}}
+.cth-stage{position:absolute;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cth-heart{position:absolute;inset:0;transform-origin:50% 46%}
+.cth.beat .cth-heart{animation:cthBeat 1.15s ease-in-out infinite}
+@keyframes cthBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.05)}28%{transform:scale(1)}42%{transform:scale(1.032)}70%{transform:scale(1)}}
+.cth-out{position:absolute;left:-7%;top:-7%;width:114%;height:114%;overflow:visible}
+.cth-out path{fill:none;stroke:#F6B8C6;stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.8;filter:drop-shadow(0 0 5px rgba(246,184,198,.75)) drop-shadow(0 0 14px rgba(246,184,198,.35));transition:stroke-dashoffset 1.7s cubic-bezier(.4,0,.2,1)}
+.cth-out path.glow{stroke:none;fill:rgba(246,184,198,.07);filter:blur(10px);opacity:0;transition:opacity 1.4s ease 1s}
+.cth.draw .cth-out path{stroke-dashoffset:0}
+.cth.draw .cth-out path.glow{opacity:1}
+.cth-w{position:absolute;left:0;top:0;white-space:nowrap;font:500 var(--fs,11px)/1 "Lora","Amiri",system-ui,sans-serif;color:#F6B8C6;text-shadow:0 0 8px rgba(246,184,198,.6);opacity:0;will-change:transform,opacity}
+.cth-w.g{color:#E8C690;text-shadow:0 0 8px rgba(232,198,144,.55)}
+.cth-w.x{display:none}
+.cth-cap{position:absolute;left:50%;width:86%;margin:0;transform:translate(-50%,8px);text-align:center;font:italic 500 clamp(1.08rem,4.8vw,1.3rem)/1.35 "Cormorant Garamond",Georgia,serif;color:#E8C690;text-shadow:0 0 12px rgba(232,198,144,.45);opacity:0;transition:opacity 1s ease,transform 1s ease;pointer-events:none}
+.cth.cap .cth-cap{opacity:1;transform:translate(-50%,0)}
+/* v38: the pop-up right after the PIN (CONFIG.missYou): a small kawaii sticker card. Cream paper with a cocoa outline, a pink polka-dot
+   scalloped band, a little bunny peeking over the top with a red bow, strawberry / star / heart stickers, heart dots, bubbly titles,
+   round handwriting and chunky pill buttons. Warm colours only (prefix pv) */
+.pv{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:radial-gradient(circle,rgba(255,214,224,.2) 2px,transparent 2.6px) 0 0/22px 22px,rgba(91,59,65,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .6s ease;-webkit-tap-highlight-color:transparent}
 .pv[hidden]{display:none}
 .pv.on{opacity:1}
 .pv.on.out{opacity:0}
-.pv-card{position:relative;display:flex;flex-direction:column;width:90%;max-width:390px;height:min(620px,88vh);height:min(620px,88svh);padding:28px 24px 20px;border-radius:28px;border:1px solid rgba(212,175,118,.45);background:linear-gradient(145deg,#F8EAE4 0%,#F3DFD7 52%,#EFE2D6 100%);box-shadow:0 20px 50px rgba(74,53,51,.18),0 0 80px rgba(243,223,215,.28);color:#4A3533;overflow:hidden;transform:translateY(14px) scale(.985);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pv-card{position:relative;display:flex;flex-direction:column;width:88%;max-width:340px;max-height:calc(86vh - 60px);max-height:calc(86svh - 60px);margin-top:58px;padding:40px 20px 16px;border-radius:26px;border:2.5px solid #5B3B41;background:#FFF8F1;box-shadow:0 6px 0 #F2AFC0,0 22px 40px rgba(78,52,57,.28);color:#4E3439;transform:translateY(16px) scale(.92);transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
 .pv.on .pv-card{transform:none}
-.pv-top{display:flex;align-items:center;justify-content:center;gap:12px;flex:none;margin:0 2px 6px}
-.pv-prog{display:flex;align-items:center;gap:8px}
-.pv-prog i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(184,132,107,.24);transition:background .45s ease,transform .45s ease}
-.pv-prog i.done{background:rgba(184,132,107,.55)}
-.pv-prog i.cur{background:#B8846B;transform:scale(1.3)}
-.pv-count{font:400 .76rem/1 "Lora",Georgia,serif;letter-spacing:.14em;color:rgba(74,53,51,.62)}
-.pv-deck{position:relative;flex:1 1 auto;min-height:0;margin-top:4px;touch-action:pan-y}
-.pv-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:4px 4px 6px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
-.pv-slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.pv-card::before{content:"";position:absolute;left:0;right:0;top:0;height:28px;border-radius:23px 23px 0 0;background:radial-gradient(circle,#F6B9C7 1.8px,transparent 2.3px) 0 0/12px 12px,#FCE3E9;pointer-events:none}
+.pv-card::after{content:"";position:absolute;left:4px;right:4px;top:28px;height:7px;background:radial-gradient(circle at 50% 0,#FCE3E9 6px,transparent 6.5px) 0 0/14px 7px repeat-x;pointer-events:none}
+.pv-bun{position:absolute;left:50%;top:-70px;width:96px;height:73px;transform:translateX(-50%);pointer-events:none;overflow:visible}
+.pv-ear{transform-box:fill-box;transform-origin:50% 100%;animation:pvEar 3.2s ease-in-out infinite}
+.pv-ear.r{animation-delay:-1.6s}
+@keyframes pvEar{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+.pv-stk{position:absolute;pointer-events:none;filter:drop-shadow(0 1.5px 0 rgba(91,59,65,.25))}
+.pv-stk.st1{top:-10px;left:14px;width:30px;height:32px;transform:rotate(-14deg)}
+.pv-stk.st2{top:-9px;right:16px;width:27px;height:27px;transform:rotate(12deg)}
+.pv-stk.st3{top:5px;right:52px;width:13px;height:12px;transform:rotate(-10deg)}
+.pv-top{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;flex:none;margin:0 2px 8px}
+.pv-prog{display:flex;align-items:center;gap:7px}
+.pv-prog i{display:block;width:11px;height:10px;background:#F3C6D0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5C5 16 0 11.6 0 6.6 0 2.9 2.9 0 6.5 0 8.9 0 10.9 1.3 12 3.2 13.1 1.3 15.1 0 17.5 0 21.1 0 24 2.9 24 6.6 24 11.6 19 16 12 21.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5C5 16 0 11.6 0 6.6 0 2.9 2.9 0 6.5 0 8.9 0 10.9 1.3 12 3.2 13.1 1.3 15.1 0 17.5 0 21.1 0 24 2.9 24 6.6 24 11.6 19 16 12 21.5Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:background .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.pv-prog i.done{background:#EE9AAE}
+.pv-prog i.cur{background:#D23F58;transform:scale(1.3)}
+.pv-count{font:500 .8rem/1 "Fredoka","Lora",sans-serif;letter-spacing:.08em;color:rgba(78,52,57,.65)}
+.pv-deck{position:relative;display:grid;grid-template-rows:minmax(0,1fr);flex:1 1 auto;min-height:0;touch-action:pan-y}
+.pv-slide{grid-area:1/1;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:2px 4px 4px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
+.pv-slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .4s ease,visibility 0s}
 .pv-slide > :first-child{margin-top:auto}
 .pv-slide > :last-child{margin-bottom:auto}
-.pv-title{margin:0;text-align:center;font:italic 500 clamp(1.3rem,min(6.2vw,3.9vh),1.8rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#B8846B}
-.pv-rule{display:block;flex:none;width:56px;height:1px;margin:10px auto 14px;background:linear-gradient(90deg,transparent,rgba(184,132,107,.75),transparent)}
-.pv-text{margin:0;font:500 clamp(1rem,min(5.2vw,3.05vh),1.36rem)/1.4 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
-.pv-text + .pv-text{margin-top:10px}
-.pv-sign{margin:12px 2px 0;text-align:right;white-space:pre-line;font:600 clamp(1.04rem,min(5vw,3vh),1.32rem)/1.2 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
-.pv-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:8px;padding-top:6px;border-top:1px solid rgba(212,175,118,.3)}
-.pv-link{flex:none;min-height:44px;padding:6px 4px;border:0;background:none;color:#B8846B;font:italic 600 clamp(1.02rem,4.6vw,1.12rem)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pv-title{margin:0;text-align:center;font:600 clamp(1.08rem,min(5.4vw,3.4vh),1.3rem)/1.22 "Fredoka","Lora",sans-serif;color:#D23F58;letter-spacing:.01em}
+.pv-rule{display:block;flex:none;width:44px;height:6px;margin:8px auto 10px;background:radial-gradient(circle,#F2AFC0 2.2px,transparent 2.7px) 0 50%/11px 6px repeat-x}
+.pv-text{margin:0;font:400 clamp(.98rem,min(4.7vw,2.85vh),1.1rem)/1.45 "Patrick Hand","Caveat",cursive;color:#4E3439}
+.pv-text + .pv-text{margin-top:8px}
+.pv-sign{margin:10px 2px 0;text-align:right;white-space:pre-line;font:400 clamp(1rem,min(4.8vw,2.9vh),1.12rem)/1.25 "Patrick Hand","Caveat",cursive;color:#D23F58}
+.pv-nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:12px}
+.pv-link{flex:none;min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid #5B3B41;background:#FCE3E9;color:#5B3B41;font:600 .98rem/1 "Fredoka","Lora",sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #5B3B41;transition:transform .1s,box-shadow .1s}
+.pv-link#pvBack{background:#FFF8F1}
+.pv-link:active,.pv-enter:active{transform:translateY(2px);box-shadow:0 1px 0 #5B3B41}
 .pv-link[hidden]{display:inline-block;visibility:hidden}
 .pv-link.pv-next[hidden]{display:none}
-.pv-enter{flex:none;min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid rgba(184,132,107,.55);background:linear-gradient(135deg,#EFD6CB,#E4C2B3);color:#4A3533;font:italic 600 clamp(1.02rem,4.6vw,1.1rem)/1.1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 18px -12px rgba(74,53,51,.55);transition:transform .15s}
+.pv-enter{flex:none;min-height:42px;padding:6px 18px;border-radius:999px;border:2px solid #5B3B41;background:#D23F58;color:#FFF4EC;font:600 .98rem/1 "Fredoka","Lora",sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #5B3B41;transition:transform .1s,box-shadow .1s}
 .pv-enter[hidden]{display:none}
-.pv-enter:active{transform:scale(.97)}
-@media (max-height:600px){.pv-card{padding:20px 18px 14px}.pv-rule{margin:6px auto 10px}.pv-text{line-height:1.33}.pv-sign{margin-top:8px}.pv-link,.pv-enter{min-height:40px}}
-@media (prefers-reduced-motion:reduce){.pv,.pv-card,.pv-slide,.pv-slide.cur,.pv-prog i{transition:none}}
+@media (max-width:360px){.pv-nav{gap:8px}.pv-link{padding:6px 12px;font-size:.92rem}.pv-enter{padding:6px 13px;font-size:.92rem}}
+@media (max-height:600px){.pv-card{margin-top:50px;padding:36px 16px 12px;max-height:calc(90svh - 52px)}.pv-bun{top:-62px;width:84px;height:64px}.pv-rule{margin:6px auto 8px}.pv-text{line-height:1.38}.pv-nav{margin-top:8px}.pv-link,.pv-enter{min-height:38px}}
+@media (prefers-reduced-motion:reduce){.pv,.pv-card,.pv-slide,.pv-slide.cur,.pv-prog i{transition:none}.pv-ear{animation:none}}
 /* v36: "Previous Letter" on Home above the archive (CONFIG.previousLetter): the Fresh Start cards and the six-page letter that used to pop up,
    word for word, on warm blush paper; collapsible so Home stays calm (prefix prv) */
 .prv{position:relative;width:min(560px,100%);margin:10px auto 0;padding:26px 16px 20px;border-radius:24px;border:1px solid rgba(212,175,118,.45);background:linear-gradient(145deg,#F8EAE4 0%,#F3DFD7 52%,#EFE2D6 100%);box-shadow:0 18px 40px -26px rgba(74,53,51,.45);text-align:center;color:#4A3533}
@@ -1266,6 +1310,28 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
 .prv-text{margin:0 0 10px;font:500 clamp(1.1rem,4.8vw,1.28rem)/1.48 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
 .prv-sign{margin:2px 4px 10px;text-align:right;white-space:pre-line;font:600 clamp(1.12rem,4.8vw,1.26rem)/1.25 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
 @media (prefers-reduced-motion:reduce){.prv-body{animation:none}}
+/* v37: "Earlier Today - My Promise to You" on Home above the Previous Letter (CONFIG.earlierToday): this morning's four slides,
+   word for word, on a soft coquette-ivory card with the same dotted lace edge and little bow; collapsible (prefix etd) */
+.etd{position:relative;width:min(560px,100%);margin:10px auto 0;padding:30px 16px 22px;border-radius:24px;border:1.5px solid rgba(216,154,168,.55);background:linear-gradient(145deg,#FDF5F0 0%,#FBECEF 55%,#F5E8E0 100%);box-shadow:0 18px 40px -26px rgba(78,52,57,.45);text-align:center;color:#4E3439}
+.etd[hidden]{display:none}
+.etd::before{content:"";position:absolute;inset:7px;border:1.5px dotted rgba(216,154,168,.5);border-radius:18px;pointer-events:none}
+.etd-bow{position:relative;display:block;width:52px;height:30px;margin:-12px auto 8px}
+.etd-spark{position:absolute;width:10px;height:10px;fill:rgba(194,123,139,.48);pointer-events:none}
+.etd-spark.s1{top:24px;left:26px}
+.etd-spark.s2{top:34px;right:30px;width:13px;height:13px;fill:rgba(194,123,139,.34)}
+.etd-title{position:relative;margin:0 6px;font:italic 500 clamp(1.4rem,6vw,1.75rem)/1.25 "Cormorant Garamond",Georgia,serif;color:#4E3439}
+.etd-sub{position:relative;margin:8px 6px 18px;font:italic 400 clamp(.95rem,3.9vw,1.02rem)/1.5 "Lora",Georgia,serif;color:rgba(78,52,57,.68)}
+.etd-toggle{position:relative;min-height:46px;padding:10px 24px;border-radius:999px;border:1px solid rgba(194,123,139,.55);background:linear-gradient(135deg,#F8DDE4,#F0C8D3);color:#4E3439;font:italic 500 1.1rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 18px -12px rgba(78,52,57,.5)}
+.etd-toggle::after{content:"";display:inline-block;width:7px;height:7px;margin-left:11px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .3s}
+.etd-toggle[aria-expanded="true"]::after{transform:translateY(1px) rotate(-135deg)}
+.etd-body{position:relative;margin-top:16px;padding:0 4px;text-align:left;animation:etdIn .6s ease}
+.etd-body[hidden]{display:none}
+@keyframes etdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.etd-sec{padding:14px 2px 2px;border-top:1.5px dotted rgba(216,154,168,.5)}
+.etd-head{margin:0 0 8px;text-align:center;font:italic 500 clamp(1.16rem,5vw,1.36rem)/1.25 "Cormorant Garamond",Georgia,serif;color:#C27B8B}
+.etd-text{margin:0 0 10px;font:500 clamp(1.1rem,4.8vw,1.28rem)/1.48 "Caveat","Cormorant Garamond",cursive;color:#4E3439}
+.etd-sign{margin:2px 4px 10px;text-align:right;white-space:pre-line;font:600 clamp(1.12rem,4.8vw,1.26rem)/1.25 "Caveat","Cormorant Garamond",cursive;color:#4E3439}
+@media (prefers-reduced-motion:reduce){.etd-body{animation:none}}
 /* v28: "Send a Kiss / Send a Hug" as a tiny heart button bottom-left (mirroring the heartbeat button); it opens a small card (CONFIG.sendLove) */
 .kh{position:fixed;left:10px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 104px);z-index:93}
 .kh[hidden]{display:none}
@@ -1483,6 +1549,15 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
       <p class="mw-pct" id="mwPct" aria-live="polite"></p>
       <p class="mw-say" id="mwSay"></p>
     </div>
+  </div>
+  <!-- v37: "Earlier Today - My Promise to You", this morning's four slides, word for word (CONFIG.earlierToday) -->
+  <div class="etd" id="etdWrap">
+    <svg class="etd-spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z"/></svg><svg class="etd-spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z"/></svg>
+    <svg class="etd-bow" viewBox="0 0 64 36" aria-hidden="true"><g fill="rgba(194,123,139,.13)" stroke="#C27B8B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 16C27 8.5 16 2.5 10.5 5.8C5.2 9 7.6 19 15.6 19.2C21.6 19.4 27.6 17.4 32 16Z"/><path d="M32 16C37 8.5 48 2.5 53.5 5.8C58.8 9 56.4 19 48.4 19.2C42.4 19.4 36.4 17.4 32 16Z"/><path d="M30.4 17.6C28.6 23.6 25 28.6 19.6 32.6L23.8 32.2L24.6 35.4C29 30 31.4 24 32.6 18Z"/><path d="M33.6 17.6C35.4 23.6 39 28.6 44.4 32.6L40.2 32.2L39.4 35.4C35 30 32.6 24 31.4 18Z"/><path d="M29.4 14.6C24.6 11.4 18.6 8.8 14.4 9.6M34.6 14.6C39.4 11.4 45.4 8.8 49.6 9.6" fill="none" stroke-width="1.1" opacity=".7"/><rect x="28.8" y="12.6" width="6.4" height="7" rx="2.8" fill="#F6DFE4"/></g></svg>
+    <h3 class="etd-title" id="etdTitle"></h3>
+    <p class="etd-sub" id="etdSub"></p>
+    <button class="etd-toggle" id="etdToggle" type="button" aria-expanded="false" aria-controls="etdBody"></button>
+    <div class="etd-body" id="etdBody" hidden></div>
   </div>
   <!-- v36: "Previous Letter", the Fresh Start cards and the six-page letter that used to pop up, word for word (CONFIG.previousLetter) -->
   <div class="prv" id="prvWrap">
@@ -2117,10 +2192,20 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
     <button class="egg-close" id="eggClose" type="button">Close</button>
   </div>
 </div>
-<!-- v36: the pop-up right after the PIN, four calm slides on a warm card (CONFIG.missYou). Slides are built by JS.
+<!-- v39: "Crash-to-Heart" intro right after the PIN (CONFIG.crashIntro). It sits above the four slides and fades out onto them;
+     a tap anywhere skips it. Phrases, heart and caption are built by JS -->
+<div class="cth" id="cth" hidden aria-hidden="true">
+  <span class="cth-bar" style="--t:18%;--h:7px;--d:.02s"></span><span class="cth-bar" style="--t:47%;--h:14px;--d:.12s"></span><span class="cth-bar" style="--t:73%;--h:5px;--d:.2s"></span>
+  <p class="cth-msg" id="cthMsg"></p>
+  <div class="cth-stage" id="cthStage"><div class="cth-heart" id="cthHeart"></div></div>
+  <p class="cth-cap" id="cthCap"></p>
+</div>
+<!-- v38: the pop-up right after the PIN, a small kawaii sticker card with a peeking bunny, four slides (CONFIG.missYou). Slides are built by JS.
      "Enter Our Space" on slide 4 closes it (display:none + pointer-events:none); "Read My Letter Again" on Home opens it again from slide 1 -->
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="I Miss You">
   <article class="pv-card" id="pvCard">
+    <svg class="pv-bun" viewBox="0 0 100 76" aria-hidden="true"><g stroke="#5B3B41" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="pv-ear"><path d="M33 44C26 30 25 12 31 6C37 1 43 14 43 38" fill="#FFF8F1"/><path d="M34 36C31 26 31 15 33.5 11C36.5 9 39 18 39.5 34" fill="#F7B8C6" stroke="none"/></g><g class="pv-ear r"><path d="M67 44C74 30 75 12 69 6C63 1 57 14 57 38" fill="#FFF8F1"/><path d="M66 36C69 26 69 15 66.5 11C63.5 9 61 18 60.5 34" fill="#F7B8C6" stroke="none"/></g><path d="M16 72C16 49 31 36 50 36C69 36 84 49 84 72" fill="#FFF8F1"/><circle cx="40" cy="55" r="2.8" fill="#5B3B41" stroke="none"/><circle cx="60" cy="55" r="2.8" fill="#5B3B41" stroke="none"/><circle cx="41" cy="54" r=".9" fill="#FFF4EC" stroke="none"/><circle cx="61" cy="54" r=".9" fill="#FFF4EC" stroke="none"/><ellipse cx="32" cy="61" rx="5.2" ry="3.2" fill="#F7A9B9" stroke="none" opacity=".85"/><ellipse cx="68" cy="61" rx="5.2" ry="3.2" fill="#F7A9B9" stroke="none" opacity=".85"/><path d="M46 59.5Q48 62.5 50 59.5Q52 62.5 54 59.5" fill="none" stroke-width="1.7"/><ellipse cx="29" cy="68.5" rx="8.5" ry="5.5" fill="#FFF8F1"/><ellipse cx="71" cy="68.5" rx="8.5" ry="5.5" fill="#FFF8F1"/><path d="M26 67.5v2.6M30.5 67.5v2.6M69.5 67.5v2.6M74 67.5v2.6" stroke-width="1.3"/><g transform="translate(66 30) rotate(18)"><path d="M0 0L-10 -7C-13 -2 -13 3 -10 7Z" fill="#E0475F"/><path d="M0 0L10 -7C13 -2 13 3 10 7Z" fill="#E0475F"/><circle r="3.4" fill="#D23F58"/></g></g></svg>
+    <svg class="pv-stk st1" viewBox="0 0 24 26" aria-hidden="true"><g stroke="#5B3B41" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 25C6 22 2.5 16.5 3 11.5C3.4 8 6.6 6.4 12 6.4S20.6 8 21 11.5C21.5 16.5 18 22 12 25Z" fill="#E8566B"/><g fill="#FFE39A" stroke="none"><ellipse cx="8.6" cy="12" rx=".9" ry="1.2"/><ellipse cx="15.4" cy="12" rx=".9" ry="1.2"/><ellipse cx="12" cy="15.6" rx=".9" ry="1.2"/><ellipse cx="8.4" cy="17.6" rx=".9" ry="1.2"/><ellipse cx="15.6" cy="17.6" rx=".9" ry="1.2"/><ellipse cx="12" cy="21" rx=".9" ry="1.2"/></g><path d="M6.5 7.6Q9 3.6 12 6Q15 3.6 17.5 7.6Q12 9.8 6.5 7.6Z" fill="#9FD8B9"/><path d="M12 6V2.4" fill="none"/></g></svg><svg class="pv-stk st2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.4 1.4-6.8L2.2 8.9l6.9-.8z" fill="#FFDA7B" stroke="#5B3B41" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="pv-stk st3" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.5C5 16 0 11.6 0 6.6 0 2.9 2.9 0 6.5 0 8.9 0 10.9 1.3 12 3.2 13.1 1.3 15.1 0 17.5 0 21.1 0 24 2.9 24 6.6 24 11.6 19 16 12 21.5Z" fill="#A9CFEF" stroke="#5B3B41" stroke-width="1.6"/></svg>
     <div class="pv-top"><div class="pv-prog" id="pvProg" aria-hidden="true"></div><span class="pv-count" id="pvCount" aria-live="polite"></span></div>
     <div class="pv-deck" id="pvDeck"></div>
     <nav class="pv-nav" id="pvNav"><button class="pv-link" id="pvBack" type="button"></button><button class="pv-link pv-next" id="pvNext" type="button"></button><button class="pv-enter" id="pvEnter" type="button" hidden></button></nav>
@@ -2466,20 +2551,51 @@ const CONFIG = {
     label: "Us — A Sweet Memory",
     message: "ageblk el talaga eli be baben w el smart toilet w takefen fel reception w el talaga eli baben hamlaha kol youm chocolates w pepsi w kol el hagat eli bthbeha w hageblk el wings aalshan aaref tant msh htwaf2 w msh lazem t3mlili el akl eli ana bahebo mmkn nakol aklk enti madam hatkoni mabsota w msh lazem enti t3mli haga asln mmkn ana a3ml bs aalshan khatry khalena ntklm"
   },
-  // ---- v36: the pop-up right after the PIN, four slides, every visit (enabled: false = straight to Home). "Read My Letter Again" on Home opens it again ----
+  // ---- v39: "Crash-to-Heart" intro right after the PIN, before the four slides (enabled: false = straight to the slides; tap skips it) ----
+  crashIntro: {
+    enabled: true,
+    glitch: "something broke when we fought...",
+    caption: "in every language, my heart only knows you, mimi.",
+    seconds: 4.6,
+    phrases: [
+      "\u0623\u0646\u0627 \u0622\u0633\u0641\u060c \u0628\u062d\u0628\u0643", "I'm sorry, I love you", "Je suis d\u00e9sol\u00e9, je t'aime", "Lo siento, te amo",
+      "\u3054\u3081\u3093\u306d\u3001\u611b\u3057\u3066\u308b", "Mi dispiace, ti amo", "\ubbf8\uc548\ud574, \uc0ac\ub791\ud574", "\u00d6z\u00fcr dilerim, seni seviyorum",
+      "Es tut mir leid, ich liebe dich", "Desculpa, eu te amo", "\u041f\u0440\u043e\u0441\u0442\u0438, \u044f \u043b\u044e\u0431\u043b\u044e \u0442\u0435\u0431\u044f", "\u5bf9\u4e0d\u8d77\uff0c\u6211\u7231\u4f60",
+      "Het spijt me, ik hou van je", "F\u00f6rl\u00e5t, jag \u00e4lskar dig", "Przepraszam, kocham ci\u0119", "\u03a3\u03c5\u03b3\u03b3\u03bd\u03ce\u03bc\u03b7, \u03c3' \u03b1\u03b3\u03b1\u03c0\u03ce",
+      "\u062d\u0642\u0643 \u0639\u0644\u064a\u0627\u060c \u0628\u062d\u0628\u0643", "Maaf, aku cinta kamu", "Xin l\u1ed7i, anh y\u00eau em", "Samahani, nakupenda",
+      "Undskyld, jeg elsker dig", "Anteeksi, rakastan sinua", "Sajn\u00e1lom, szeretlek", "Promi\u0148, miluju t\u011b",
+      "Iart\u0103-m\u0103, te iubesc", "Perdona'm, t'estimo", "\u0645\u062a\u0627\u0633\u0641\u0645\u060c \u062f\u0648\u0633\u062a\u062a \u062f\u0627\u0631\u0645", "Patawad, mahal kita"
+    ]
+  },
+  // ---- v37: the pop-up right after the PIN, four coquette slides, every visit (enabled: false = straight to Home). "Read My Letter Again" on Home opens it again ----
   missYou: {
     enabled: true,
     slides: [
-      { title: "I Miss You More Than I Can Survive", text: "My Mimi, I miss you so much it physically hurts, and I honestly don't know how to live a single day without you in my life. Every hour we are apart feels heavy, empty, and meaningless, and my heart is breaking knowing that you're hurting and we're not okay. I need you beside me more than anything in this whole world, because without you nothing in my life feels real or complete." },
-      { title: "I Own My Mistake & I Want to Make Everything Right", text: "I know I messed up and hurt you, and I am completely aware of how wrong I was. I am not hiding behind excuses and I am not running away from what I did. I just want to fix everything between us because I need us together more than anything, and I swear I would do anything in this world just to heal your heart and see you smile again." },
-      { title: "There Is Nobody in This World Like You", text: "When I look at the whole world, I truly don't see anyone more beautiful, kinder, softer-hearted, or purer than you are, and I know for a fact I will never see eyes as breathtaking as yours in my entire life. I love you so deeply from the very bottom of my soul, and you deserve the whole world and every bit of happiness it holds." },
-      { title: "Take Your Time, I Am Not Going Anywhere", text: "Please know that I never want to make you feel pressured or rushed at all\u2014take all the time and space your heart needs to breathe. I just want you to remember how precious you are to me and that you are the only person I want beside me in this life. Nobody else could ever take your place." }
+      { title: "You Are My Whole World", text: "My Mimi, I am completely, hopelessly in love with you, and all I want in this entire life is you and only you. You are my whole world, and there is truly no girl on this earth more beautiful than you\u2014you are genuinely the prettiest, softest, and most delicate soul God ever created, and nobody could ever come close to you." },
+      { title: "I Know You're Scared, And I'm Right Here", text: "I know how scared and guarded your heart feels right now, and I want you to know that I am staying right here beside you to make you feel completely safe again. I love you more than anyone in this entire universe, I don't love anyone except you, and I will stay with you forever proving that every single day." },
+      { title: "You Never Deserved Any Pain", text: "You never deserved a single tear or any sadness from me, and I am so angry and disappointed in myself for hurting you like this\u2014may God forgive me for ever making you feel upset. You deserve nothing from me except every single good, gentle, and happy thing in this world, and I swear I am going to give you all of it." },
+      { title: "Let's Just Be Us Again", text: "I don't ever want us to fight like this again, Mimi. All I want is to make things right with you and get back to being us\u2014laughing, peaceful, and close just like we used to be. Take my hand whenever your heart is ready, because my heart belongs only to you." }
     ],
     signoff: "Always yours,\nDodo",                  // under the last slide's text
     counter: "{n} / {total}",
     back: "\u2190 Back",
     next: "Next \u2192",
     enter: "Enter Our Space"
+  },
+  // ---- v37: "Earlier Today" on Home, above the Previous Letter: this morning's four slides (the v36 pop-up), word for word (enabled: false = hide it) ----
+  earlierToday: {
+    enabled: true,
+    title: "Earlier Today \u2014 My Promise to You",
+    subtitle: "Every word I meant from this morning",
+    open: "Read my promise",
+    close: "Close my promise",
+    slides: [
+      { title: "I Miss You More Than I Can Survive", text: "My Mimi, I miss you so much it physically hurts, and I honestly don't know how to live a single day without you in my life. Every hour we are apart feels heavy, empty, and meaningless, and my heart is breaking knowing that you're hurting and we're not okay. I need you beside me more than anything in this whole world, because without you nothing in my life feels real or complete." },
+      { title: "I Own My Mistake & I Want to Make Everything Right", text: "I know I messed up and hurt you, and I am completely aware of how wrong I was. I am not hiding behind excuses and I am not running away from what I did. I just want to fix everything between us because I need us together more than anything, and I swear I would do anything in this world just to heal your heart and see you smile again." },
+      { title: "There Is Nobody in This World Like You", text: "When I look at the whole world, I truly don't see anyone more beautiful, kinder, softer-hearted, or purer than you are, and I know for a fact I will never see eyes as breathtaking as yours in my entire life. I love you so deeply from the very bottom of my soul, and you deserve the whole world and every bit of happiness it holds." },
+      { title: "Take Your Time, I Am Not Going Anywhere", text: "Please know that I never want to make you feel pressured or rushed at all\u2014take all the time and space your heart needs to breathe. I just want you to remember how precious you are to me and that you are the only person I want beside me in this life. Nobody else could ever take your place." }
+    ],
+    signoff: "Always yours,\nDodo"
   },
   // ---- v36: "Previous Letter" on Home, above the archive: the Fresh Start cards and the six-page letter that used to pop up, word for word
   //      (their text stays below in freshStart and welcomeBack; enabled: false = hide the section) ----
@@ -3323,7 +3439,7 @@ function enterSite(){
 }
 function unlock(){
   enterSite();
-  if (pvOn()){ openPv(); setTimeout(() => go(pages.indexOf($("#home"))), reduceMotion ? 0 : 2600); return; }   // v36: the four slides come first, Home waits behind them
+  if (pvOn()){ if (!playCth(openPv)) openPv(); setTimeout(() => go(pages.indexOf($("#home"))), reduceMotion ? 0 : 2600); return; }   // v39: crash-to-heart intro, then the four slides; Home waits behind them
   if (npOn()){ openApologyPopup(); setTimeout(() => go(pages.indexOf($("#home"))), reduceMotion ? 0 : 2600); return; }   // v18: the new apology pop-up comes first, Home waits behind it (the earlier apology is a card on Home)
   if (CONFIG.pagesLetter && CONFIG.pagesLetter.autoOpen && (CONFIG.pagesLetter.everyVisit || !plSeen())) setTimeout(() => openPagesLetter(), 700);   // v14: the 5-page letter plays by itself after the PIN
 }
@@ -5336,6 +5452,112 @@ function rcOnPage(pg){
   };
 })();
 
+/* ============ v39: "Crash-to-Heart" intro right after the PIN (CONFIG.crashIntro). The screen shakes and flickers into dark plum,
+   a monospace line flashes, then the phrases glide from scattered spots into a glowing heart (laid out row by row inside the heart
+   outline at the largest size where all of them fit), the heart beats, the caption fades in, and it fades out onto the four slides.
+   playCth(next) returns false when it is off (or reduced motion), so the caller opens the slides itself ============ */
+function playCth(next){
+  const C = CONFIG.crashIntro, el = $("#cth");
+  if (!C || !C.enabled || !(C.phrases || []).length || reduceMotion || !el) return false;
+  const track = t => { try { if (window.__trackEvent) window.__trackEvent(t); } catch (e){} };
+  const timers = [], at = (ms, f) => timers.push(setTimeout(f, ms));
+  const stage = $("#cthStage"), heart = $("#cthHeart"), cap = $("#cthCap"), t0 = Date.now();
+  let done = false;
+  $("#cthMsg").textContent = C.glitch || "";
+  cap.textContent = C.caption || "";
+  el.hidden = false; el.style.display = ""; el.style.pointerEvents = "auto";
+  el.classList.remove("out", "draw", "cap", "beat", "go");
+  heart.textContent = "";
+  void el.offsetWidth;
+  el.classList.add("go");
+  /* a short shake of whatever is on screen right now */
+  const shaken = [...document.querySelectorAll(".page")].filter(p => !p.hidden);
+  shaken.forEach(p => p.classList.add("cth-shake"));
+  at(500, () => shaken.forEach(p => p.classList.remove("cth-shake")));
+
+  /* the heart: the classic parametric curve, fitted into the stage box */
+  const vw = innerWidth, vh = innerHeight;
+  const raw = [];
+  for (let k = 0; k < 240; k++){
+    const t = k / 240 * Math.PI * 2;
+    raw.push([16 * Math.pow(Math.sin(t), 3), -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]);
+  }
+  const xs = raw.map(p => p[0]), ys = raw.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), ratio = (y1 - y0) / (x1 - x0);
+  const W = Math.min(vw * .9, 380, vh * .56 / ratio), H = W * ratio, cy = vh * .43;
+  stage.style.width = W + "px"; stage.style.height = H + "px"; stage.style.top = cy + "px";
+  cap.style.top = (cy + H / 2 + Math.max(26, H * .1)) + "px";
+  const poly = raw.map(p => [(p[0] - x0) / (x1 - x0) * W, (p[1] - y0) / (y1 - y0) * H]);
+  const ccx = W / 2, ccy = H * .5;
+  const inner = poly.map(p => [ccx + (p[0] - ccx) * .87, ccy + (p[1] - ccy) * .87]);
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "cth-out"); svg.setAttribute("viewBox", (-W * .07) + " " + (-H * .07) + " " + (W * 1.14) + " " + (H * 1.14));
+  const d = "M" + poly.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z";
+  ["glow", ""].forEach(cls => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("pathLength", "1"); if (cls) p.setAttribute("class", cls); svg.append(p); });
+  heart.append(svg);
+
+  /* the phrases: measure, then fill the heart row by row (best fit first). Every size / row spacing where all of them fit is tried;
+     among the larger sizes, the one that reaches furthest down the heart wins, so the words fill it evenly */
+  const words = C.phrases.map((s, k) => { const w = mk("span", "cth-w" + (k % 3 === 1 ? " g" : ""), s); w.dir = "auto"; heart.append(w); return w; });
+  const cross = y => { const xs = []; for (let i = 0, j = inner.length - 1; i < inner.length; j = i++){ const [xi, yi] = inner[i], [xj, yj] = inner[j]; if ((yi > y) !== (yj > y)) xs.push(xi + (y - yi) * (xj - xi) / (yj - yi)); } xs.sort((a, b) => a - b); const r = []; for (let k = 0; k + 1 < xs.length; k += 2) r.push([xs[k], xs[k + 1]]); return r; };
+  const runsAt = (ya, yb) => { const A = cross(ya), B = cross(yb), r = []; A.forEach(a => B.forEach(b => { const l = Math.max(a[0], b[0]), h = Math.min(a[1], b[1]); if (h - l > 20) r.push([l, h]); })); return r.sort((p, q) => p[0] - q[0]); };
+  const plans = [];
+  for (let fs = 13; fs >= 7.5; fs -= .5){
+    words.forEach(w => w.style.setProperty("--fs", fs + "px"));
+    const wid = words.map(w => w.offsetWidth);
+    for (const mul of [2.6, 2.4, 2.2, 2, 1.85, 1.72, 1.62]){
+      const lh = fs * mul, gap = fs * .9, left = words.map((w, k) => k), pos = [];
+      let bottom = 0;
+      for (let y = 2; y + lh < H && left.length; y += lh){
+        runsAt(y + (lh - fs) / 2 - 1, y + (lh + fs) / 2 + 1).forEach(([ra, rb]) => {
+          let room = rb - ra; const row = [];
+          while (left.length){
+            let best = -1;
+            left.forEach((k, n) => { if (wid[k] + (row.length ? gap : 0) <= room && (best < 0 || wid[k] > wid[left[best]])) best = n; });
+            if (best < 0) break;
+            const k = left.splice(best, 1)[0];
+            room -= wid[k] + (row.length ? gap : 0); row.push(k);
+          }
+          let x = ra + room / 2;
+          row.forEach(k => { pos[k] = [x, y + (lh - fs) / 2]; x += wid[k] + gap; bottom = y + lh; });
+        });
+      }
+      if (!left.length) plans.push({ fs, pos, bottom });
+    }
+  }
+  const top = plans.length ? plans[0].fs : 0;
+  const plan = plans.filter(p => p.fs >= top - 1.5).sort((a, b) => (b.bottom - a.bottom) || (b.fs - a.fs))[0] || { fs: 7.5, pos: [] };
+  words.forEach((w, k) => { w.style.setProperty("--fs", plan.fs + "px"); if (!plan.pos[k]) w.classList.add("x"); });
+  el.dataset.fs = plan.fs; el.dataset.placed = plan.pos.filter(Boolean).length; el.dataset.fill = (plan.bottom / H).toFixed(2);
+
+  /* scattered start, then glide into place */
+  const sl = vw / 2 - W / 2, st = cy - H / 2, R = (a, b) => a + Math.random() * (b - a);
+  words.forEach(w => { w.style.transition = "none"; w.style.transform = "translate(" + R(-sl, vw - sl - 60) + "px," + R(-st, vh - st - 20) + "px) rotate(" + R(-28, 28) + "deg) scale(.85)"; });
+  void heart.offsetWidth;
+  at(1150, () => words.forEach(w => { w.style.transition = "opacity .5s ease"; w.style.opacity = ".7"; }));
+  at(1420, () => {
+    el.classList.add("draw");
+    words.forEach((w, k) => {
+      const p = plan.pos[k]; if (!p) return;
+      w.style.transition = "transform 1.3s cubic-bezier(.16,.84,.24,1) " + (k * 14) + "ms, opacity .8s ease " + (k * 14) + "ms";
+      w.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; w.style.opacity = "1";
+    });
+  });
+  at(3000, () => el.classList.add("cap"));
+  at(3200, () => el.classList.add("beat"));
+  function finish(skipped){
+    if (done) return; done = true;
+    timers.forEach(clearTimeout);
+    track(skipped ? "Crash-to-heart intro: she tapped to skip after " + ((Date.now() - t0) / 1000).toFixed(1) + "s" : "Crash-to-heart intro played to the end");
+    if (next) next();
+    el.classList.add("out");
+    setTimeout(() => { el.hidden = true; el.style.display = "none"; el.style.pointerEvents = "none"; el.classList.remove("go", "draw", "cap", "beat", "out"); heart.textContent = ""; }, 700);
+  }
+  at(Math.round((C.seconds || 4.6) * 1000), () => finish(false));
+  el.onclick = () => { if (Date.now() - t0 > 300) finish(true); };
+  return true;
+}
+
 /* ============ v36: the pop-up right after the PIN (CONFIG.missYou): four calm slides with dots and "1 / 4", Back / Next (and swipe),
    "Enter Our Space" on slide 4. It closes with display:none + pointer-events:none and lands on Home with our song.
    "Read My Letter Again" at the bottom of Home opens it again from slide 1 ============ */
@@ -5425,6 +5647,31 @@ function closePv(){
   $("#lpReplayText").textContent = (CONFIG.welcomeBack && CONFIG.welcomeBack.replay) || "Read My Letter Again";
   again.hidden = false;
   again.onclick = () => openPv();
+})();
+
+/* ============ v37: "Earlier Today - My Promise to You" on Home above the Previous Letter (CONFIG.earlierToday):
+   this morning's four slides, word for word, in one collapsible coquette card ============ */
+(function(){
+  const E = CONFIG.earlierToday, wrap = $("#etdWrap");
+  if (!E || !E.enabled || !(E.slides || []).length){ wrap.hidden = true; return; }
+  const body = $("#etdBody"), btn = $("#etdToggle");
+  $("#etdTitle").textContent = E.title || "";
+  $("#etdSub").textContent = E.subtitle || "";
+  E.slides.forEach(s => {
+    const sec = mk("section", "etd-sec");
+    sec.append(mk("h4", "etd-head", s.title));
+    String(s.text || "").split(/\n\n+/).forEach(t => sec.append(mk("p", "etd-text", t)));
+    body.append(sec);
+  });
+  if (E.signoff) body.append(mk("p", "etd-sign", E.signoff));
+  const set = open => { body.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); btn.textContent = open ? (E.close || "Close") : (E.open || "Read"); };
+  set(false);
+  btn.onclick = () => {
+    const open = body.hidden;
+    set(open);
+    if (open){ try { if (window.__trackEvent) window.__trackEvent("Opened Earlier Today (My Promise to You) on Home"); } catch (e){} }
+    else wrap.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+  };
 })();
 
 /* ============ v36: "Previous Letter" on Home above the archive (CONFIG.previousLetter): the Fresh Start cards (CONFIG.freshStart)
