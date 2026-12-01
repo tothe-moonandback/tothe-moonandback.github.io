@@ -1212,57 +1212,60 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
 @keyframes mwPop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 .mw-say{margin:6px 10px 0;min-height:1.5em;font:italic 500 clamp(1.08rem,4.6vw,1.18rem)/1.45 "Cormorant Garamond",Georgia,serif;color:#5A2234}
 @media (prefers-reduced-motion:reduce){.mw-hb.on .mw-pad svg,.mw-heart.over svg,.mw-pct.pop{animation:none}.mw-ring,.mw-spark{display:none}}
-/* v33-v35: "Our Fresh Start" (CONFIG.freshStart): a compact six-slide card deck after the PIN, a warm blush-to-champagne keepsake card
-   (warm colours only) floating over a dusk-rose mist; the finger signature and the wax seal live on slide 6 only. Fixed card height, so nothing scrolls on an iPhone (prefix pv) */
+/* v36: the pop-up right after the PIN (CONFIG.missYou): four calm slides on a warm blush-to-champagne card over a dusk-rose mist,
+   minimal dots + "1 / 4" on top, Back / Next below, "Enter Our Space" on slide 4. Warm colours only (prefix pv) */
 .pv{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:rgba(58,44,42,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .8s ease;-webkit-tap-highlight-color:transparent}
 .pv[hidden]{display:none}
 .pv.on{opacity:1}
 .pv.on.out{opacity:0}
-.pv-card{position:relative;display:flex;flex-direction:column;width:90%;max-width:390px;height:min(620px,88vh);height:min(620px,88svh);padding:28px 24px;border-radius:28px;border:1px solid rgba(212,175,118,.45);background:linear-gradient(145deg,#F8EAE4 0%,#F3DFD7 52%,#EFE2D6 100%);box-shadow:0 20px 50px rgba(74,53,51,.18),0 0 80px rgba(243,223,215,.28);color:#4A3533;overflow:hidden;transform:translateY(14px) scale(.985);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pv-card{position:relative;display:flex;flex-direction:column;width:90%;max-width:390px;height:min(620px,88vh);height:min(620px,88svh);padding:28px 24px 20px;border-radius:28px;border:1px solid rgba(212,175,118,.45);background:linear-gradient(145deg,#F8EAE4 0%,#F3DFD7 52%,#EFE2D6 100%);box-shadow:0 20px 50px rgba(74,53,51,.18),0 0 80px rgba(243,223,215,.28);color:#4A3533;overflow:hidden;transform:translateY(14px) scale(.985);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .pv.on .pv-card{transform:none}
-.pv-prog{display:flex;gap:5px;flex:none;margin:2px 2px 10px}
-.pv-prog i{position:relative;flex:1;height:2px;border-radius:2px;background:rgba(184,132,107,.22);overflow:hidden}
-.pv-prog i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#B8846B,#D4AF76);transform:scaleX(0);transform-origin:left;transition:transform .55s ease}
-.pv-prog i.done::after{transform:scaleX(1)}
-.pv-meta{display:flex;justify-content:space-between;align-items:baseline;flex:none;margin:0 2px;font:400 .76rem/1.2 "Lora",Georgia,serif;letter-spacing:.1em;color:rgba(74,53,51,.62)}
-.pv-deck{position:relative;flex:1 1 auto;min-height:0;margin-top:6px;touch-action:pan-y}
+.pv-top{display:flex;align-items:center;justify-content:center;gap:12px;flex:none;margin:0 2px 6px}
+.pv-prog{display:flex;align-items:center;gap:8px}
+.pv-prog i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(184,132,107,.24);transition:background .45s ease,transform .45s ease}
+.pv-prog i.done{background:rgba(184,132,107,.55)}
+.pv-prog i.cur{background:#B8846B;transform:scale(1.3)}
+.pv-count{font:400 .76rem/1 "Lora",Georgia,serif;letter-spacing:.14em;color:rgba(74,53,51,.62)}
+.pv-deck{position:relative;flex:1 1 auto;min-height:0;margin-top:4px;touch-action:pan-y}
 .pv-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:4px 4px 6px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .pv-slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
-.pv-slide.last{justify-content:flex-start}
-.pv-title{margin:0;text-align:center;font:italic 500 clamp(1.4rem,min(6.4vw,4.2vh),1.85rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#B8846B}
-.pv-rule{display:block;flex:none;width:56px;height:1px;margin:10px auto 16px;background:linear-gradient(90deg,transparent,rgba(184,132,107,.75),transparent)}
-.pv-slide.last .pv-rule{margin:6px auto 8px}
-.pv-text{margin:0;font:500 clamp(1.08rem,min(5.5vw,3.3vh),1.42rem)/1.45 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
-.pv-slide.last .pv-text{font-size:clamp(1rem,min(4.9vw,2.9vh),1.26rem);line-height:1.34}
-.pv-sign{margin:2px 2px 8px;text-align:right;white-space:pre-line;font:600 clamp(1.08rem,min(5.1vw,3.1vh),1.36rem)/1.2 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
-.pv-box{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:10px 10px 8px;border-radius:18px;background:rgba(235,213,204,.55);box-shadow:inset 0 2px 7px rgba(74,53,51,.1),inset 0 0 0 1px rgba(212,175,118,.25)}
-.pv-padw{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
-.pv-padw .pv-pad{flex:1 1 auto}
-.pv-label{position:absolute;left:10px;right:10px;top:50%;z-index:1;margin:0;transform:translateY(-50%);pointer-events:none;transition:opacity .4s ease;text-align:center;font:italic 500 clamp(.95rem,min(4.3vw,2.7vh),1.05rem)/1.3 "Cormorant Garamond",Georgia,serif;color:rgba(74,53,51,.82)}
-.pv-pad{display:block;flex:1 1 auto;width:100%;min-height:64px;max-height:170px;border-radius:12px;background:rgba(250,238,232,.62);border:1px dashed rgba(184,132,107,.5);touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-.pv-acts{display:flex;align-items:center;gap:8px;flex:none;margin-top:8px}
-.pv-btn{min-height:42px;padding:8px 14px;border-radius:999px;font:italic 600 1.02rem/1.1 "Cormorant Garamond",Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .3s,background .3s,transform .15s}
-.pv-clear{flex:none;border:1px solid rgba(184,132,107,.45);background:transparent;color:rgba(74,53,51,.78)}
-.pv-seal{flex:1;min-width:0;border:1px solid rgba(184,132,107,.55);background:linear-gradient(135deg,#EFD6CB,#E4C2B3);color:#4A3533;box-shadow:0 8px 18px -12px rgba(74,53,51,.55)}
-.pv-btn:disabled{opacity:.42;cursor:default;box-shadow:none}
-.pv-btn:active:not(:disabled){transform:scale(.97)}
+.pv-slide > :first-child{margin-top:auto}
+.pv-slide > :last-child{margin-bottom:auto}
+.pv-title{margin:0;text-align:center;font:italic 500 clamp(1.3rem,min(6.2vw,3.9vh),1.8rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#B8846B}
+.pv-rule{display:block;flex:none;width:56px;height:1px;margin:10px auto 14px;background:linear-gradient(90deg,transparent,rgba(184,132,107,.75),transparent)}
+.pv-text{margin:0;font:500 clamp(1rem,min(5.2vw,3.05vh),1.36rem)/1.4 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
+.pv-text + .pv-text{margin-top:10px}
+.pv-sign{margin:12px 2px 0;text-align:right;white-space:pre-line;font:600 clamp(1.04rem,min(5vw,3vh),1.32rem)/1.2 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
+.pv-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:8px;padding-top:6px;border-top:1px solid rgba(212,175,118,.3)}
 .pv-link{flex:none;min-height:44px;padding:6px 4px;border:0;background:none;color:#B8846B;font:italic 600 clamp(1.02rem,4.6vw,1.12rem)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.pv-nav{display:flex;justify-content:space-between;align-items:center;flex:none;margin-top:6px;padding-top:4px;border-top:1px solid rgba(212,175,118,.3)}
-.pv-nav[hidden]{display:none}
 .pv-link[hidden]{display:inline-block;visibility:hidden}
-.pv-later{display:block;flex:none;min-height:34px;margin:4px auto 0;padding:4px 10px;border:0;background:none;font:italic 500 .95rem/1 "Cormorant Garamond",Georgia,serif;color:rgba(74,53,51,.58);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(184,132,107,.5);cursor:pointer;touch-action:manipulation}
-.pv-later[hidden]{display:none}
-.pv-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:4px}
-.pv-foot .pv-later{margin:0;min-height:44px;padding:4px 2px;text-align:right}
-.pv-box.inked .pv-label{opacity:0}
-@media (max-height:600px){.pv-card{padding:20px 18px}.pv-slide.last .pv-rule{display:none}.pv-slide.last .pv-title{margin-bottom:6px}.pv-foot .pv-link,.pv-foot .pv-later{min-height:34px}}
-.pv-wax{position:absolute;right:12px;bottom:12px;z-index:2;width:76px;height:76px;pointer-events:none;opacity:0;filter:drop-shadow(0 6px 10px rgba(74,53,51,.35))}
-.pv-wax.stamp{animation:pvStamp 1s cubic-bezier(.3,1.4,.5,1) forwards}
-@keyframes pvStamp{0%{opacity:0;transform:scale(1.8) rotate(-20deg)}55%{opacity:1;transform:scale(.92) rotate(-6deg)}75%{transform:scale(1.04) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
-.pv-toast{position:fixed;left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 112px);z-index:320;width:max-content;max-width:calc(100% - 40px);padding:12px 22px;border-radius:999px;border:1px solid rgba(212,175,118,.45);background:linear-gradient(145deg,#F8EAE4,#F3DFD7 52%,#EFE2D6);color:#4A3533;font:italic 500 1.12rem/1.3 "Cormorant Garamond",Georgia,serif;text-align:center;box-shadow:0 14px 34px -14px rgba(74,53,51,.4);opacity:0;transform:translate(-50%,10px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
-.pv-toast[hidden]{display:none}
-.pv-toast.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){.pv,.pv-card,.pv-toast,.pv-slide,.pv-slide.cur,.pv-prog i::after{transition:none}.pv-wax.stamp{animation:none;opacity:1;transform:rotate(-8deg)}}
+.pv-link.pv-next[hidden]{display:none}
+.pv-enter{flex:none;min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid rgba(184,132,107,.55);background:linear-gradient(135deg,#EFD6CB,#E4C2B3);color:#4A3533;font:italic 600 clamp(1.02rem,4.6vw,1.1rem)/1.1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 18px -12px rgba(74,53,51,.55);transition:transform .15s}
+.pv-enter[hidden]{display:none}
+.pv-enter:active{transform:scale(.97)}
+@media (max-height:600px){.pv-card{padding:20px 18px 14px}.pv-rule{margin:6px auto 10px}.pv-text{line-height:1.33}.pv-sign{margin-top:8px}.pv-link,.pv-enter{min-height:40px}}
+@media (prefers-reduced-motion:reduce){.pv,.pv-card,.pv-slide,.pv-slide.cur,.pv-prog i{transition:none}}
+/* v36: "Previous Letter" on Home above the archive (CONFIG.previousLetter): the Fresh Start cards and the six-page letter that used to pop up,
+   word for word, on warm blush paper; collapsible so Home stays calm (prefix prv) */
+.prv{position:relative;width:min(560px,100%);margin:10px auto 0;padding:26px 16px 20px;border-radius:24px;border:1px solid rgba(212,175,118,.45);background:linear-gradient(145deg,#F8EAE4 0%,#F3DFD7 52%,#EFE2D6 100%);box-shadow:0 18px 40px -26px rgba(74,53,51,.45);text-align:center;color:#4A3533}
+.prv[hidden]{display:none}
+.prv::before{content:"";position:absolute;inset:7px;border:1px solid rgba(212,175,118,.25);border-radius:18px;pointer-events:none}
+.prv-orn{display:block;width:72px;height:1px;margin:0 auto 14px;background:linear-gradient(90deg,rgba(184,132,107,0),#B8846B,rgba(184,132,107,0))}
+.prv-title{position:relative;margin:0 6px;font:italic 500 clamp(1.4rem,6vw,1.75rem)/1.25 "Cormorant Garamond",Georgia,serif;color:#4A3533}
+.prv-sub{position:relative;margin:8px 6px 18px;font:italic 400 clamp(.95rem,3.9vw,1.02rem)/1.5 "Lora",Georgia,serif;color:rgba(74,53,51,.68)}
+.prv-toggle{position:relative;min-height:46px;padding:10px 24px;border-radius:999px;border:1px solid rgba(184,132,107,.55);background:linear-gradient(135deg,#EFD6CB,#E4C2B3);color:#4A3533;font:italic 500 1.1rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 18px -12px rgba(74,53,51,.5)}
+.prv-toggle::after{content:"";display:inline-block;width:7px;height:7px;margin-left:11px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .3s}
+.prv-toggle[aria-expanded="true"]::after{transform:translateY(1px) rotate(-135deg)}
+.prv-body{position:relative;margin-top:16px;padding:0 4px;text-align:left;animation:prvIn .6s ease}
+.prv-body[hidden]{display:none}
+@keyframes prvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.prv-step{margin:24px 0 6px;text-align:center;font:500 .74rem/1.4 "Lora",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#B8846B}
+.prv-step:first-child{margin-top:6px}
+.prv-sec{padding:14px 2px 2px;border-top:1px solid rgba(212,175,118,.3)}
+.prv-head{margin:0 0 8px;text-align:center;font:italic 500 clamp(1.16rem,5vw,1.36rem)/1.25 "Cormorant Garamond",Georgia,serif;color:#B8846B}
+.prv-text{margin:0 0 10px;font:500 clamp(1.1rem,4.8vw,1.28rem)/1.48 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
+.prv-sign{margin:2px 4px 10px;text-align:right;white-space:pre-line;font:600 clamp(1.12rem,4.8vw,1.26rem)/1.25 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
+@media (prefers-reduced-motion:reduce){.prv-body{animation:none}}
 /* v28: "Send a Kiss / Send a Hug" as a tiny heart button bottom-left (mirroring the heartbeat button); it opens a small card (CONFIG.sendLove) */
 .kh{position:fixed;left:10px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 104px);z-index:93}
 .kh[hidden]{display:none}
@@ -1480,6 +1483,14 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
       <p class="mw-pct" id="mwPct" aria-live="polite"></p>
       <p class="mw-say" id="mwSay"></p>
     </div>
+  </div>
+  <!-- v36: "Previous Letter", the Fresh Start cards and the six-page letter that used to pop up, word for word (CONFIG.previousLetter) -->
+  <div class="prv" id="prvWrap">
+    <span class="prv-orn" aria-hidden="true"></span>
+    <h3 class="prv-title" id="prvTitle"></h3>
+    <p class="prv-sub" id="prvSub"></p>
+    <button class="prv-toggle" id="prvToggle" type="button" aria-expanded="false" aria-controls="prvBody"></button>
+    <div class="prv-body" id="prvBody" hidden></div>
   </div>
   <!-- v22: the archive. Every earlier attempt (video, voice notes, both letters with their lilies, the sweet memory) in one framed, collapsible section on Home (text in CONFIG.archive) -->
   <div class="ar" id="archive">
@@ -2106,25 +2117,15 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
     <button class="egg-close" id="eggClose" type="button">Close</button>
   </div>
 </div>
-<!-- v33/v34: "Our Fresh Start", a six-slide frosted pearl card deck right after the PIN (CONFIG.freshStart). Slides are built by JS;
-     the signature box below is moved into slide 6. "Seal & Open Our New Page" stamps the wax seal, emails Adham once, then closes
-     (display:none + pointer-events:none) -->
-<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="Our Fresh Start">
+<!-- v36: the pop-up right after the PIN, four calm slides on a warm card (CONFIG.missYou). Slides are built by JS.
+     "Enter Our Space" on slide 4 closes it (display:none + pointer-events:none); "Read My Letter Again" on Home opens it again from slide 1 -->
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="I Miss You">
   <article class="pv-card" id="pvCard">
-    <div class="pv-prog" id="pvProg" aria-hidden="true"></div>
-    <div class="pv-meta"><span id="pvDate"></span><span id="pvCount" aria-live="polite"></span></div>
-    <div class="pv-deck" id="pvDeck">
-      <div class="pv-box" id="pvBox">
-        <div class="pv-padw"><p class="pv-label" id="pvLabel"></p><canvas class="pv-pad" id="pvPad" role="img" aria-label="Signature pad"></canvas></div>
-        <div class="pv-acts"><button class="pv-btn pv-clear" id="pvClear" type="button"></button><button class="pv-btn pv-seal" id="pvSeal" type="button" disabled></button></div>
-      </div>
-      <div class="pv-foot" id="pvFoot"><button class="pv-link" id="pvBack6" type="button"></button><button class="pv-later" id="pvLater" type="button" hidden></button></div>
-    </div>
-    <nav class="pv-nav" id="pvNav"><button class="pv-link" id="pvBack" type="button"></button><button class="pv-link" id="pvNext" type="button"></button></nav>
-    <svg class="pv-wax" id="pvWax" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="pvWaxG" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#E6C3C0"/><stop offset=".55" stop-color="#C49A9A"/><stop offset="1" stop-color="#A27779"/></radialGradient></defs><path d="M95.7 50.0 L96.8 54.9 L94.0 59.4 L91.8 63.6 L90.8 68.2 L88.1 72.0 L84.3 74.9 L81.4 78.3 L78.5 81.6 L75.3 84.8 L72.9 89.6 L69.6 94.1 L64.3 94.0 L58.8 91.3 L54.3 90.9 L50.0 92.2 L45.5 92.8 L40.8 93.5 L35.8 93.7 L31.7 91.2 L27.9 88.2 L23.4 86.6 L19.7 83.6 L18.6 78.3 L17.3 73.8 L13.5 71.1 L9.3 68.1 L6.1 64.3 L3.7 59.8 L4.2 54.8 L7.7 50.0 L9.2 45.7 L7.9 41.1 L8.1 36.4 L10.4 32.4 L11.9 28.0 L13.1 23.2 L16.0 19.4 L19.6 16.2 L23.6 13.6 L28.9 13.4 L33.8 13.7 L37.1 10.3 L40.5 5.2 L45.1 3.4 L50.0 4.2 L54.7 5.2 L59.0 7.4 L63.0 10.0 L67.4 10.8 L71.9 12.0 L75.1 15.4 L78.6 18.2 L84.0 19.4 L88.5 22.0 L89.7 27.1 L89.7 32.3 L89.8 37.1 L89.8 41.5 L91.7 45.6Z" fill="url(#pvWaxG)"/><circle cx="50" cy="50" r="31" fill="none" stroke="#D4AF76" stroke-width="1.5" opacity=".9"/><circle cx="50" cy="50" r="27" fill="none" stroke="#FBEFEA" stroke-width=".8" opacity=".45"/><path d="M50 63C40.5 56.6 35 51.8 35 45.6 35 41.5 38.2 38.4 42.1 38.4c3.2 0 5.9 1.8 7.9 4.6 2-2.8 4.7-4.6 7.9-4.6 3.9 0 7.1 3.1 7.1 7.2 0 6.2-5.5 11-14.9 17.4Z" fill="#F6E4D4" opacity=".88"/></svg>
+    <div class="pv-top"><div class="pv-prog" id="pvProg" aria-hidden="true"></div><span class="pv-count" id="pvCount" aria-live="polite"></span></div>
+    <div class="pv-deck" id="pvDeck"></div>
+    <nav class="pv-nav" id="pvNav"><button class="pv-link" id="pvBack" type="button"></button><button class="pv-link pv-next" id="pvNext" type="button"></button><button class="pv-enter" id="pvEnter" type="button" hidden></button></nav>
   </article>
 </div>
-<div class="pv-toast" id="pvToast" role="status" aria-live="polite" hidden></div>
 <!-- v29/v30: the welcome letter right after the PIN, six handwritten pages (filled in from CONFIG.welcomeBack). "Enter Our Space" sets display:none + pointer-events:none -->
 <div class="nb" id="np" hidden role="dialog" aria-modal="true" aria-labelledby="lpHead0">
   <article class="lp-card" id="nbCard">
@@ -2465,9 +2466,33 @@ const CONFIG = {
     label: "Us — A Sweet Memory",
     message: "ageblk el talaga eli be baben w el smart toilet w takefen fel reception w el talaga eli baben hamlaha kol youm chocolates w pepsi w kol el hagat eli bthbeha w hageblk el wings aalshan aaref tant msh htwaf2 w msh lazem t3mlili el akl eli ana bahebo mmkn nakol aklk enti madam hatkoni mabsota w msh lazem enti t3mli haga asln mmkn ana a3ml bs aalshan khatry khalena ntklm"
   },
-  // ---- v33/v34: "Our Fresh Start", six small slides right after the PIN until she signs it (enabled: false = the 6-page letter comes back after the PIN) ----
-  freshStart: {
+  // ---- v36: the pop-up right after the PIN, four slides, every visit (enabled: false = straight to Home). "Read My Letter Again" on Home opens it again ----
+  missYou: {
     enabled: true,
+    slides: [
+      { title: "I Miss You More Than I Can Survive", text: "My Mimi, I miss you so much it physically hurts, and I honestly don't know how to live a single day without you in my life. Every hour we are apart feels heavy, empty, and meaningless, and my heart is breaking knowing that you're hurting and we're not okay. I need you beside me more than anything in this whole world, because without you nothing in my life feels real or complete." },
+      { title: "I Own My Mistake & I Want to Make Everything Right", text: "I know I messed up and hurt you, and I am completely aware of how wrong I was. I am not hiding behind excuses and I am not running away from what I did. I just want to fix everything between us because I need us together more than anything, and I swear I would do anything in this world just to heal your heart and see you smile again." },
+      { title: "There Is Nobody in This World Like You", text: "When I look at the whole world, I truly don't see anyone more beautiful, kinder, softer-hearted, or purer than you are, and I know for a fact I will never see eyes as breathtaking as yours in my entire life. I love you so deeply from the very bottom of my soul, and you deserve the whole world and every bit of happiness it holds." },
+      { title: "Take Your Time, I Am Not Going Anywhere", text: "Please know that I never want to make you feel pressured or rushed at all\u2014take all the time and space your heart needs to breathe. I just want you to remember how precious you are to me and that you are the only person I want beside me in this life. Nobody else could ever take your place." }
+    ],
+    signoff: "Always yours,\nDodo",                  // under the last slide's text
+    counter: "{n} / {total}",
+    back: "\u2190 Back",
+    next: "Next \u2192",
+    enter: "Enter Our Space"
+  },
+  // ---- v36: "Previous Letter" on Home, above the archive: the Fresh Start cards and the six-page letter that used to pop up, word for word
+  //      (their text stays below in freshStart and welcomeBack; enabled: false = hide the section) ----
+  previousLetter: {
+    enabled: true,
+    title: "Previous Letter \u2014 Everything I Meant to Say",
+    subtitle: "So you can read it anytime you want",
+    open: "Read the letter",
+    close: "Close the letter",
+    parts: ["I. Our Fresh Start", "II. Welcome Back, My Mimi"]
+  },
+  // ---- v33-v35: "Our Fresh Start" (the pop-up before v36). Since v36 its words are part I of the Previous Letter on Home ----
+  freshStart: {
     slides: [
       { title: "Our Fresh Start", text: "My Mimi, I know you are so hurt and upset right now after everything that just happened between us, and I am not going to pretend it wasn't heavy or try to brush past it." },
       { title: "I Miss Us", text: "Seeing us fight like this and feeling how much we have changed lately breaks my heart more than I know how to put into words. I am hurting too, Mimi, because I miss us so much—I miss our laughs, our closeness, and the effortless comfort we always had." },
@@ -2476,19 +2501,9 @@ const CONFIG = {
       { title: "Take My Hand", text: "I am not asking you to magically forget the pain today or force yourself to feel okay before you're ready. I am just asking you to take my hand, open a brand-new page with me, and let me prove to you every single day through my actions that we can come back stronger than ever." },
       { title: "My Promise to You", text: "I promise you, Mimi, that I am not going anywhere. I will keep trying, I will keep choosing you, and I will never, ever walk away from you or leave you behind." }
     ],
-    signoff: "Always yours,\nDodo",                // under the last slide's text
-    counter: "{n} / {total}",
-    back: "\u2190 Back",
-    next: "Next \u2192",
-    signLabel: "Sign with your finger to seal our new page, Mimi",
-    clear: "Clear",
-    seal: "Seal & Open Our New Page",
-    later: "I'll sign it a little later",          // "" = no skip link: she has to sign to enter. Skipping sends nothing; the cards come back next visit
-    toast: "Our new chapter starts now, Mimi.",
-    subject: "[MARIAM SIGNED THE FRESH START PACT]",
-    showAgainAfterSigning: false                  // false = once she has signed on her phone, later visits go straight to Home (?pact=1 shows it anyway)
+    signoff: "Always yours,\nDodo"
   },
-  // ---- v30: the six-page welcome letter. Since v33 it opens only from "Read My Letter Again" while freshStart is on (enabled: false = no letter) ----
+  // ---- v30: the six-page welcome letter. Since v36 its words are part II of the Previous Letter on Home (it only pops up again if missYou is switched off) ----
   welcomeBack: {
     enabled: true,
     pages: [
@@ -3308,8 +3323,7 @@ function enterSite(){
 }
 function unlock(){
   enterSite();
-  if (pactOn()){ openPact(); setTimeout(() => go(pages.indexOf($("#home"))), reduceMotion ? 0 : 2600); return; }   // v33: the Fresh Start pact comes first, Home waits behind it
-  if (CONFIG.freshStart && CONFIG.freshStart.enabled){ go(pages.indexOf($("#home"))); npStartSong(); return; }      // v33: already signed: straight to Home (the 6-page letter is on "Read My Letter Again")
+  if (pvOn()){ openPv(); setTimeout(() => go(pages.indexOf($("#home"))), reduceMotion ? 0 : 2600); return; }   // v36: the four slides come first, Home waits behind them
   if (npOn()){ openApologyPopup(); setTimeout(() => go(pages.indexOf($("#home"))), reduceMotion ? 0 : 2600); return; }   // v18: the new apology pop-up comes first, Home waits behind it (the earlier apology is a card on Home)
   if (CONFIG.pagesLetter && CONFIG.pagesLetter.autoOpen && (CONFIG.pagesLetter.everyVisit || !plSeen())) setTimeout(() => openPagesLetter(), 700);   // v14: the 5-page letter plays by itself after the PIN
 }
@@ -5322,59 +5336,50 @@ function rcOnPage(pg){
   };
 })();
 
-/* ============ v33/v34: "Our Fresh Start" (CONFIG.freshStart). Right after the PIN (until she signs it): six small frosted pearl slides
-   with a progress bar, today's date, Back / Next (and swipe). Slide 6 holds the finger-signature pad: "Seal & Open Our New Page"
-   stamps the wax seal, sends ONE email (never from an owner device unless ?test=1), closes and shows a gentle toast.
-   The 6-page letter stays on "Read My Letter Again" ============ */
-function pactOn(){
-  const F = CONFIG.freshStart;
-  if (!F || !F.enabled || !(F.slides || []).length) return false;
-  if (/[?&]pact=1(&|$)/.test(location.search)) return true;
-  try { return !!F.showAgainAfterSigning || localStorage.getItem("mimi_pact_signed") !== "true"; } catch (e){ return true; }
-}
-let pvOpenAt = 0;
-function openPact(){
+/* ============ v36: the pop-up right after the PIN (CONFIG.missYou): four calm slides with dots and "1 / 4", Back / Next (and swipe),
+   "Enter Our Space" on slide 4. It closes with display:none + pointer-events:none and lands on Home with our song.
+   "Read My Letter Again" at the bottom of Home opens it again from slide 1 ============ */
+function pvOn(){ const M = CONFIG.missYou; return !!(M && M.enabled && (M.slides || []).length); }
+let pvOpenAt = 0, pvT = 0;
+function openPv(){
   const pv = $("#pv");
-  $("#pvDate").textContent = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  if (!pvOn()) return;
+  clearTimeout(pvT);
   pv.hidden = false; pv.style.display = ""; pv.style.pointerEvents = "auto";
   pv.classList.remove("out");
   if (window.__pvShow) window.__pvShow(0, 0);
   void pv.offsetWidth;
   pv.classList.add("on");
   pvOpenAt = Date.now();
-  try { if (window.__trackEvent) window.__trackEvent("Fresh Start Pact opened"); } catch (e){}
 }
-function closePact(){
+function closePv(){
   const pv = $("#pv");
   if (pv.hidden) return;
   pv.classList.add("out");
-  if ($("#home").hidden) go(pages.indexOf($("#home")));         // the cards only open after the PIN, so she always lands on Home
+  if ($("#home").hidden) go(pages.indexOf($("#home")));         // she always lands on Home
   npStartSong();                                                // our song starts once she is in
-  setTimeout(() => { pv.hidden = true; pv.style.display = "none"; pv.style.pointerEvents = "none"; pv.classList.remove("on", "out"); }, reduceMotion ? 0 : 800);
+  clearTimeout(pvT);
+  pvT = setTimeout(() => { pv.hidden = true; pv.style.display = "none"; pv.style.pointerEvents = "none"; pv.classList.remove("on", "out"); }, reduceMotion ? 0 : 800);
 }
 (function(){
-  const F = CONFIG.freshStart;
-  if (!F || !F.enabled || !(F.slides || []).length) return;
+  if (!pvOn()) return;
+  const M = CONFIG.missYou, N = M.slides.length;
   const track = t => { try { if (window.__trackEvent) window.__trackEvent(t); } catch (e){} };
-  const ownerQuiet = () => { try { return localStorage.getItem("owner_adham") === "true" && !/[?&]test=1(&|$)/.test(location.search); } catch (e){ return false; } };
-  const deck = $("#pvDeck"), box = $("#pvBox"), later = $("#pvLater"), prog = $("#pvProg"), N = F.slides.length;
-  /* the slides */
-  const slides = F.slides.map((s, k) => {
+  const deck = $("#pvDeck"), prog = $("#pvProg"), back = $("#pvBack"), next = $("#pvNext"), enter = $("#pvEnter");
+  const slides = M.slides.map((s, k) => {
     const el = mk("section", "pv-slide" + (k === N - 1 ? " last" : ""));
     el.setAttribute("aria-hidden", "true");
-    el.append(mk("h2", "pv-title", s.title), mk("span", "pv-rule"), mk("p", "pv-text", s.text));
-    if (k === N - 1){
-      if (F.signoff) el.append(mk("p", "pv-sign", F.signoff));
-      el.append(box, $("#pvFoot"));                                    // the signature pad only on the last slide
-    }
+    el.append(mk("h2", "pv-title", s.title), mk("span", "pv-rule"));
+    String(s.text || "").split(/\n\n+/).forEach(t => el.append(mk("p", "pv-text", t)));
+    if (k === N - 1 && M.signoff) el.append(mk("p", "pv-sign", M.signoff));
     deck.append(el);
     prog.append(mk("i"));
     return el;
   });
-  const back = $("#pvBack"), next = $("#pvNext"), back6 = $("#pvBack6"), nav = $("#pvNav");
-  back.textContent = back6.textContent = F.back || "\u2190 Back";
-  next.textContent = F.next || "Next \u2192";
-  let at = -1, seen = 0;
+  back.textContent = M.back || "\u2190 Back";
+  next.textContent = M.next || "Next \u2192";
+  enter.textContent = M.enter || "Enter Our Space";
+  let at = -1, seen = 0, opens = 0;
   function show(i, dir){
     i = Math.max(0, Math.min(i, N - 1));
     const prev = slides[at], nx = slides[i];
@@ -5384,108 +5389,73 @@ function closePact(){
     nx.style.transition = ""; nx.style.transform = "";
     nx.classList.add("cur"); nx.setAttribute("aria-hidden", "false"); nx.scrollTop = 0;
     at = i;
-    [...prog.children].forEach((b, k) => b.classList.toggle("done", k <= at));
-    $("#pvCount").textContent = (F.counter || "{n} / {total}").replace("{n}", at + 1).replace("{total}", N);
+    [...prog.children].forEach((b, k) => { b.classList.toggle("done", k < at); b.classList.toggle("cur", k === at); });
+    $("#pvCount").textContent = (M.counter || "{n} / {total}").replace("{n}", at + 1).replace("{total}", N);
+    $("#pv").setAttribute("aria-label", M.slides[at].title);
     back.hidden = at === 0;
-    nav.hidden = at === N - 1;                                  // slide 6: Back sits next to the signature controls instead
-    if (at === N - 1) fit();
-    if (at + 1 > seen){ seen = at + 1; if (seen > 1) track("Fresh Start Pact: read slide " + seen + " of " + N + " (" + F.slides[at].title + ")"); }
+    next.hidden = at === N - 1;
+    enter.hidden = at !== N - 1;
+    if (at + 1 > seen){ seen = at + 1; if (seen > 1) track("Startup slides: read slide " + seen + " of " + N + " (" + M.slides[at].title + ")"); }
   }
-  window.__pvShow = (i, dir) => { seen = Math.min(seen, i); show(i, dir); };
+  window.__pvShow = (i, dir) => {
+    seen = 0; opens++;
+    track(opens === 1 ? "Startup slides opened after the PIN" : "Opened the startup slides again (Read My Letter Again)");
+    show(i, dir);
+  };
   back.onclick = () => show(at - 1, -1);
   next.onclick = () => show(at + 1, 1);
-  back6.onclick = () => show(at - 1, -1);
-  /* swipe left / right on a slide (never on the signature pad) */
+  enter.onclick = () => { track("Entered our space from the slides (" + Math.round((Date.now() - pvOpenAt) / 1000) + "s on the slides)"); closePv(); };
+  /* swipe left / right on a slide */
   let sx = 0, sy = 0, st = 0;
-  deck.addEventListener("touchstart", e => { if (e.target.closest && e.target.closest(".pv-pad")){ st = 0; return; } if (e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); } }, { passive: true });
+  deck.addEventListener("touchstart", e => { if (e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); } }, { passive: true });
   deck.addEventListener("touchend", e => {
     const t = e.changedTouches[0]; if (!t || !st) return;
     const dx = t.clientX - sx, dy = t.clientY - sy; st = 0;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) show(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
   }, { passive: true });
-  /* while the cards are open, swipes and arrow keys turn the cards only, never the site's own pages behind them */
+  /* while the slides are open, swipes and arrow keys turn the slides only, never the site's own pages behind them */
   $("#pv").addEventListener("touchstart", e => e.stopPropagation(), { passive: true });
   window.addEventListener("keydown", e => {
     if ($("#pv").hidden || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
     e.stopImmediatePropagation();
     if (e.key === "ArrowRight") show(at + 1, 1); else show(at - 1, -1);
   }, true);
-  /* the finger-signature pad (slide 6) */
-  $("#pvLabel").textContent = F.signLabel || "";
-  const pad = $("#pvPad"), ctx = pad.getContext("2d"), clear = $("#pvClear"), seal = $("#pvSeal"), wax = $("#pvWax");
-  clear.textContent = F.clear || "Clear";
-  seal.textContent = F.seal || "Seal";
-  if (F.later){ later.textContent = F.later; later.hidden = false; }
-  let W = 0, H = 0, drawing = false, drawn = false, moves = 0, lx = 0, ly = 0, mx = 0, my = 0, sealing = false;
-  const INK = "#3B3032";
-  function fit(){
-    const r = pad.getBoundingClientRect();
-    if (!r.width || !r.height || drawn || (Math.round(r.width) === W && Math.round(r.height) === H)) return;
-    W = Math.round(r.width); H = Math.round(r.height);
-    const d = Math.min(window.devicePixelRatio || 1, 3);
-    pad.width = Math.round(r.width * d); pad.height = Math.round(r.height * d);
-    ctx.setTransform(d, 0, 0, d, 0, 0);
-  }
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(pad);
-  window.addEventListener("resize", fit);
-  const pos = (x, y) => { const r = pad.getBoundingClientRect(); return [(x - r.left) * (W / r.width || 1), (y - r.top) * (H / r.height || 1)]; };
-  function down(x, y){
-    if (sealing) return;
-    if (!W) fit();
-    [lx, ly] = pos(x, y); mx = lx; my = ly; drawing = true;
-    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(lx, ly, 1.3, 0, Math.PI * 2); ctx.fill();
-  }
-  function move(x, y){
-    if (!drawing) return;
-    const [nx, ny] = pos(x, y), cx = (lx + nx) / 2, cy = (ly + ny) / 2;
-    ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.lineCap = ctx.lineJoin = "round";
-    ctx.beginPath(); ctx.moveTo(mx, my); ctx.quadraticCurveTo(lx, ly, cx, cy); ctx.stroke();
-    mx = cx; my = cy; lx = nx; ly = ny;
-    if (++moves > 3 && !drawn){ drawn = true; seal.disabled = false; box.classList.add("inked"); track("Started signing the Fresh Start Pact"); }
-  }
-  function up(){
-    if (!drawing) return;
-    drawing = false;
-    ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(lx, ly); ctx.stroke();
-  }
-  pad.addEventListener("touchstart", e => { e.preventDefault(); const t = e.touches[0]; down(t.clientX, t.clientY); }, { passive: false });
-  pad.addEventListener("touchmove", e => { e.preventDefault(); const t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: false });
-  pad.addEventListener("touchend", up);
-  pad.addEventListener("touchcancel", up);
-  pad.addEventListener("mousedown", e => down(e.clientX, e.clientY));
-  window.addEventListener("mousemove", e => { if (drawing) move(e.clientX, e.clientY); });
-  window.addEventListener("mouseup", up);
-  pad.addEventListener("contextmenu", e => e.preventDefault());
-  clear.onclick = () => {
-    if (sealing) return;
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, pad.width, pad.height); ctx.restore();
-    drawn = false; moves = 0; seal.disabled = true; box.classList.remove("inked");
-    W = H = 0; fit();                                          // the screen may have turned meanwhile
-  };
-  seal.onclick = () => {
-    if (!drawn || sealing) return;
-    sealing = true; seal.disabled = true; clear.disabled = true; back6.disabled = true; later.hidden = true;
-    const secs = Math.round((Date.now() - pvOpenAt) / 1000);
-    try { localStorage.setItem("mimi_pact_signed", "true"); localStorage.setItem("mimi_pact_signed_at", new Date().toISOString()); } catch (e){}
-    track("Signed and sealed the Fresh Start Pact (" + secs + "s after it opened)");
-    if (!ownerQuiet()) notifyAdham(F.subject || "[MARIAM SIGNED THE FRESH START PACT]", {
-      "What happened": "Mariam read the Fresh Start slides, signed with her finger and sealed it",
-      "Time with the pact open before sealing": secs + "s"
+  /* "Read My Letter Again" at the bottom of Home opens the slides again from slide 1 */
+  const again = $("#lpReplay");
+  $("#lpReplayText").textContent = (CONFIG.welcomeBack && CONFIG.welcomeBack.replay) || "Read My Letter Again";
+  again.hidden = false;
+  again.onclick = () => openPv();
+})();
+
+/* ============ v36: "Previous Letter" on Home above the archive (CONFIG.previousLetter): the Fresh Start cards (CONFIG.freshStart)
+   and the six-page letter (CONFIG.welcomeBack) that used to pop up, word for word, in one collapsible section ============ */
+(function(){
+  const P = CONFIG.previousLetter, wrap = $("#prvWrap");
+  if (!P || !P.enabled){ wrap.hidden = true; return; }
+  const F = CONFIG.freshStart || {}, W = CONFIG.welcomeBack || {}, body = $("#prvBody"), btn = $("#prvToggle"), parts = P.parts || [];
+  const track = t => { try { if (window.__trackEvent) window.__trackEvent(t); } catch (e){} };
+  $("#prvTitle").textContent = P.title || "";
+  $("#prvSub").textContent = P.subtitle || "";
+  const part = (label, list, signoff) => {
+    if (!(list || []).length) return;
+    if (label) body.append(mk("p", "prv-step", label));
+    list.forEach(s => {
+      const sec = mk("section", "prv-sec");
+      sec.append(mk("h4", "prv-head", s.title));
+      String(s.text || "").split(/\n\n+/).forEach(t => sec.append(mk("p", "prv-text", t)));
+      body.append(sec);
     });
-    wax.classList.remove("stamp"); void wax.getBoundingClientRect(); wax.classList.add("stamp");
-    setTimeout(() => {
-      closePact();
-      const t = $("#pvToast");
-      t.textContent = F.toast || "";
-      t.hidden = false; void t.offsetWidth; t.classList.add("on");
-      setTimeout(() => { t.classList.remove("on"); setTimeout(() => { t.hidden = true; }, 700); }, 4200);
-    }, reduceMotion ? 400 : 1300);
+    if (signoff) body.append(mk("p", "prv-sign", signoff));
   };
-  later.onclick = () => {
-    if (sealing) return;
-    track("Closed the Fresh Start Pact without signing (\"" + (F.later || "later") + "\", " + Math.round((Date.now() - pvOpenAt) / 1000) + "s)");
-    closePact();
+  part(parts[0], F.slides, F.signoff);
+  part(parts[1], W.pages, W.signoff);
+  const set = open => { body.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); btn.textContent = open ? (P.close || "Close") : (P.open || "Read"); };
+  set(false);
+  btn.onclick = () => {
+    const open = body.hidden;
+    set(open);
+    if (open) track("Opened the Previous Letter on Home");
+    else wrap.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
   };
 })();
 
@@ -5567,7 +5537,8 @@ function closeApologyPopup(){
     else if (e.key === "ArrowRight") lpShow(lpAt + 1, 1);
     else if (e.key === "ArrowLeft") lpShow(lpAt - 1, -1);
   });
-  /* "Read My Letter Again" at the bottom of Home */
+  /* "Read My Letter Again" at the bottom of Home (v36: only while the four slides are off; otherwise it opens the slides) */
+  if (pvOn()) return;
   const again = $("#lpReplay");
   $("#lpReplayText").textContent = W.replay || "Read My Letter Again";
   again.hidden = false;
