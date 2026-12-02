@@ -1243,52 +1243,44 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
 .cth-w.x{display:none}
 .cth-cap{position:absolute;left:50%;width:86%;margin:0;transform:translate(-50%,8px);text-align:center;font:italic 500 clamp(1.08rem,4.8vw,1.3rem)/1.35 "Cormorant Garamond",Georgia,serif;color:#E8C690;text-shadow:0 0 12px rgba(232,198,144,.45);opacity:0;transition:opacity 1s ease,transform 1s ease;pointer-events:none}
 .cth.cap .cth-cap{opacity:1;transform:translate(-50%,0)}
-/* v38: the pop-up right after the PIN (CONFIG.missYou): a small kawaii sticker card. Cream paper with a cocoa outline, a pink polka-dot
-   scalloped band, a little bunny peeking over the top with a red bow, strawberry / star / heart stickers, heart dots, bubbly titles,
-   round handwriting and chunky pill buttons. Warm colours only (prefix pv) */
-.pv{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:radial-gradient(circle,rgba(255,214,224,.2) 2px,transparent 2.6px) 0 0/22px 22px,rgba(91,59,65,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .6s ease;-webkit-tap-highlight-color:transparent}
+/* v41: the pop-up right after the PIN (CONFIG.missYou): the blush/cream coquette card with a dotted lace edge, an original little peach
+   tabby kitten peeking over the top and holding the edge with both paws (dusty-rose bow, gentle idle tilt), "1 / 4" dots below her,
+   Caveat body and Cormorant italic titles. Warm colours only (prefix pv) */
+.pv{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:rgba(78,52,57,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .8s ease;-webkit-tap-highlight-color:transparent}
 .pv[hidden]{display:none}
 .pv.on{opacity:1}
 .pv.on.out{opacity:0}
-.pv-card{position:relative;display:flex;flex-direction:column;width:88%;max-width:340px;max-height:calc(86vh - 60px);max-height:calc(86svh - 60px);margin-top:58px;padding:40px 20px 16px;border-radius:26px;border:2.5px solid #5B3B41;background:#FFF8F1;box-shadow:0 6px 0 #F2AFC0,0 22px 40px rgba(78,52,57,.28);color:#4E3439;transform:translateY(16px) scale(.92);transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.pv-card{position:relative;display:flex;flex-direction:column;width:90%;max-width:390px;max-height:calc(88vh - 66px);max-height:calc(88svh - 66px);margin-top:64px;padding:24px 24px 16px;border-radius:28px;border:1.5px solid rgba(216,154,168,.55);background:linear-gradient(145deg,#FBECEF 0%,#F6DFE4 52%,#F3E5DC 100%);box-shadow:0 20px 50px rgba(78,52,57,.2),0 0 80px rgba(246,223,228,.3);color:#4E3439;transform:translateY(14px) scale(.985);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pv-card::before{content:"";position:absolute;inset:7px;border:1.5px dotted rgba(216,154,168,.55);border-radius:22px;pointer-events:none}
 .pv.on .pv-card{transform:none}
-.pv-card::before{content:"";position:absolute;left:0;right:0;top:0;height:28px;border-radius:23px 23px 0 0;background:radial-gradient(circle,#F6B9C7 1.8px,transparent 2.3px) 0 0/12px 12px,#FCE3E9;pointer-events:none}
-.pv-card::after{content:"";position:absolute;left:4px;right:4px;top:28px;height:7px;background:radial-gradient(circle at 50% 0,#FCE3E9 6px,transparent 6.5px) 0 0/14px 7px repeat-x;pointer-events:none}
-.pv-bun{position:absolute;left:50%;top:-70px;width:96px;height:73px;transform:translateX(-50%);pointer-events:none;overflow:visible}
-.pv-ear{transform-box:fill-box;transform-origin:50% 100%;animation:pvEar 3.2s ease-in-out infinite}
-.pv-ear.r{animation-delay:-1.6s}
-@keyframes pvEar{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
-.pv-stk{position:absolute;pointer-events:none;filter:drop-shadow(0 1.5px 0 rgba(91,59,65,.25))}
-.pv-stk.st1{top:-10px;left:14px;width:30px;height:32px;transform:rotate(-14deg)}
-.pv-stk.st2{top:-9px;right:16px;width:27px;height:27px;transform:rotate(12deg)}
-.pv-stk.st3{top:5px;right:52px;width:13px;height:12px;transform:rotate(-10deg)}
-.pv-top{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;flex:none;margin:0 2px 8px}
-.pv-prog{display:flex;align-items:center;gap:7px}
-.pv-prog i{display:block;width:11px;height:10px;background:#F3C6D0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5C5 16 0 11.6 0 6.6 0 2.9 2.9 0 6.5 0 8.9 0 10.9 1.3 12 3.2 13.1 1.3 15.1 0 17.5 0 21.1 0 24 2.9 24 6.6 24 11.6 19 16 12 21.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5C5 16 0 11.6 0 6.6 0 2.9 2.9 0 6.5 0 8.9 0 10.9 1.3 12 3.2 13.1 1.3 15.1 0 17.5 0 21.1 0 24 2.9 24 6.6 24 11.6 19 16 12 21.5Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:background .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
-.pv-prog i.done{background:#EE9AAE}
-.pv-prog i.cur{background:#D23F58;transform:scale(1.3)}
-.pv-count{font:500 .8rem/1 "Fredoka","Lora",sans-serif;letter-spacing:.08em;color:rgba(78,52,57,.65)}
+.pv-kit{position:absolute;left:50%;top:-71px;width:112px;height:80px;transform:translateX(-50%);overflow:visible;pointer-events:none}
+.pv-kh{transform-box:view-box;transform-origin:56px 74px;animation:pvKit 3.8s ease-in-out infinite}
+@keyframes pvKit{0%,100%{transform:rotate(-2.6deg)}50%{transform:translateY(-1.5px) rotate(2.6deg)}}
+.pv-top{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;flex:none;margin:0 2px 6px}
+.pv-prog{display:flex;align-items:center;gap:8px}
+.pv-prog i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(194,123,139,.24);transition:background .45s ease,transform .45s ease}
+.pv-prog i.done{background:rgba(194,123,139,.55)}
+.pv-prog i.cur{background:#C27B8B;transform:scale(1.3)}
+.pv-count{font:400 .76rem/1 "Lora",Georgia,serif;letter-spacing:.14em;color:rgba(78,52,57,.62)}
 .pv-deck{position:relative;display:grid;grid-template-rows:minmax(0,1fr);flex:1 1 auto;min-height:0;touch-action:pan-y}
-.pv-slide{grid-area:1/1;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:2px 4px 4px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
-.pv-slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .4s ease,visibility 0s}
+.pv-slide{grid-area:1/1;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:2px 4px 4px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.pv-slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
 .pv-slide > :first-child{margin-top:auto}
 .pv-slide > :last-child{margin-bottom:auto}
-.pv-title{margin:0;text-align:center;font:600 clamp(1.08rem,min(5.4vw,3.4vh),1.3rem)/1.22 "Fredoka","Lora",sans-serif;color:#D23F58;letter-spacing:.01em}
-.pv-rule{display:block;flex:none;width:44px;height:6px;margin:8px auto 10px;background:radial-gradient(circle,#F2AFC0 2.2px,transparent 2.7px) 0 50%/11px 6px repeat-x}
-.pv-text{margin:0;font:400 clamp(.98rem,min(4.7vw,2.85vh),1.1rem)/1.45 "Patrick Hand","Caveat",cursive;color:#4E3439}
-.pv-text + .pv-text{margin-top:8px}
-.pv-sign{margin:10px 2px 0;text-align:right;white-space:pre-line;font:400 clamp(1rem,min(4.8vw,2.9vh),1.12rem)/1.25 "Patrick Hand","Caveat",cursive;color:#D23F58}
-.pv-nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:12px}
-.pv-link{flex:none;min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid #5B3B41;background:#FCE3E9;color:#5B3B41;font:600 .98rem/1 "Fredoka","Lora",sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #5B3B41;transition:transform .1s,box-shadow .1s}
-.pv-link#pvBack{background:#FFF8F1}
-.pv-link:active,.pv-enter:active{transform:translateY(2px);box-shadow:0 1px 0 #5B3B41}
+.pv-title{margin:0;text-align:center;font:italic 500 clamp(1.25rem,min(6vw,3.7vh),1.7rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#C27B8B}
+.pv-rule{display:block;flex:none;width:64px;height:1px;margin:9px auto 12px;background:linear-gradient(90deg,transparent,rgba(194,123,139,.75),transparent)}
+.pv-text{margin:0;font:500 clamp(1rem,min(5vw,2.95vh),1.3rem)/1.38 "Caveat","Cormorant Garamond",cursive;color:#4E3439}
+.pv-text + .pv-text{margin-top:10px}
+.pv-sign{margin:10px 2px 0;text-align:right;white-space:pre-line;font:600 clamp(1.04rem,min(5vw,3vh),1.3rem)/1.2 "Caveat","Cormorant Garamond",cursive;color:#4E3439}
+.pv-nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:8px;padding-top:6px;border-top:1.5px dotted rgba(216,154,168,.55)}
+.pv-link{flex:none;min-height:44px;padding:6px 4px;border:0;background:none;color:#C27B8B;font:italic 600 clamp(1.02rem,4.6vw,1.12rem)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .pv-link[hidden]{display:inline-block;visibility:hidden}
 .pv-link.pv-next[hidden]{display:none}
-.pv-enter{flex:none;min-height:42px;padding:6px 18px;border-radius:999px;border:2px solid #5B3B41;background:#D23F58;color:#FFF4EC;font:600 .98rem/1 "Fredoka","Lora",sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #5B3B41;transition:transform .1s,box-shadow .1s}
+.pv-enter{flex:none;min-height:44px;padding:8px 22px;border-radius:999px;border:1px solid rgba(194,123,139,.55);background:linear-gradient(135deg,#F8DDE4,#F0C8D3);color:#4E3439;font:italic 600 clamp(1.02rem,4.6vw,1.1rem)/1.1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 18px -12px rgba(78,52,57,.55);transition:transform .15s}
 .pv-enter[hidden]{display:none}
-@media (max-width:360px){.pv-nav{gap:8px}.pv-link{padding:6px 12px;font-size:.92rem}.pv-enter{padding:6px 13px;font-size:.92rem}}
-@media (max-height:600px){.pv-card{margin-top:50px;padding:36px 16px 12px;max-height:calc(90svh - 52px)}.pv-bun{top:-62px;width:84px;height:64px}.pv-rule{margin:6px auto 8px}.pv-text{line-height:1.38}.pv-nav{margin-top:8px}.pv-link,.pv-enter{min-height:38px}}
-@media (prefers-reduced-motion:reduce){.pv,.pv-card,.pv-slide,.pv-slide.cur,.pv-prog i{transition:none}.pv-ear{animation:none}}
+.pv-enter:active{transform:scale(.97)}
+@media (max-height:600px){.pv-card{margin-top:56px;padding:20px 18px 12px;max-height:calc(92svh - 58px)}.pv-kit{top:-62px;width:98px;height:70px}.pv-rule{margin:6px auto 9px}.pv-text{line-height:1.3}.pv-sign{margin-top:6px}.pv-link,.pv-enter{min-height:40px}}
+@media (prefers-reduced-motion:reduce){.pv,.pv-card,.pv-slide,.pv-slide.cur,.pv-prog i{transition:none}.pv-kh{animation:none}}
 /* v36: "Previous Letter" on Home above the archive (CONFIG.previousLetter): the Fresh Start cards and the six-page letter that used to pop up,
    word for word, on warm blush paper; collapsible so Home stays calm (prefix prv) */
 .prv{position:relative;width:min(560px,100%);margin:10px auto 0;padding:26px 16px 20px;border-radius:24px;border:1px solid rgba(212,175,118,.45);background:linear-gradient(145deg,#F8EAE4 0%,#F3DFD7 52%,#EFE2D6 100%);box-shadow:0 18px 40px -26px rgba(74,53,51,.45);text-align:center;color:#4A3533}
@@ -1310,6 +1302,62 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
 .prv-text{margin:0 0 10px;font:500 clamp(1.1rem,4.8vw,1.28rem)/1.48 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
 .prv-sign{margin:2px 4px 10px;text-align:right;white-space:pre-line;font:600 clamp(1.12rem,4.8vw,1.26rem)/1.25 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
 @media (prefers-reduced-motion:reduce){.prv-body{animation:none}}
+/* v42: "A little note for today" on Home above the date cards (CONFIG.dailyNotes): a sealed envelope with today's note, and a 6x5 grid
+   of all 30 days (opened ones can be re-read, later ones are locked until their day). Warm coquette colours only (prefix dly) */
+.dly{position:relative;width:min(560px,100%);margin:10px auto 0;padding:24px 18px 18px;border-radius:24px;border:1.5px solid rgba(216,154,168,.55);background:linear-gradient(145deg,#FDF5F0 0%,#FBECEF 55%,#F5E8E0 100%);box-shadow:0 18px 40px -26px rgba(78,52,57,.45);text-align:center;color:#4E3439}
+.dly[hidden]{display:none}
+.dly::before{content:"";position:absolute;inset:7px;border:1.5px dotted rgba(216,154,168,.5);border-radius:18px;pointer-events:none}
+.dly-kick{position:relative;margin:0;font:italic 500 clamp(1.4rem,6vw,1.7rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#4E3439}
+.dly-day{position:relative;margin:6px 0 0;font:500 .74rem/1.4 "Lora",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#C27B8B}
+.dly-env{position:relative;display:block;width:min(230px,72%);aspect-ratio:3/2;margin:18px auto 34px;padding:0;border:1.5px solid rgba(194,123,139,.5);border-radius:10px;background:linear-gradient(160deg,#F9E4E9,#F2D3DB);box-shadow:0 14px 26px -16px rgba(78,52,57,.5);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.dly-env[hidden]{display:none}
+.dly-env:active{transform:scale(.98)}
+.dly-env::before{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(194,123,139,.32) 50%,transparent calc(50% + 1px)) left bottom/50% 100% no-repeat,linear-gradient(to top left,transparent calc(50% - 1px),rgba(194,123,139,.32) 50%,transparent calc(50% + 1px)) right bottom/50% 100% no-repeat;pointer-events:none}
+.dly-flap{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,#F7DCE3,#EFC9D2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .6s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 1.5px 0 rgba(194,123,139,.45))}
+.dly-seal{position:absolute;left:50%;top:60%;display:grid;place-items:center;width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 32%,#D4949F,#B36A7B 70%);box-shadow:0 3px 6px rgba(78,52,57,.3),inset 0 0 0 3px rgba(179,106,123,.6);transition:opacity .3s}
+.dly-seal svg{width:15px;height:14px;fill:#F6DFE4}
+.dly-hint{position:absolute;left:0;right:0;bottom:-26px;font:italic 500 1rem/1 "Cormorant Garamond",Georgia,serif;color:rgba(78,52,57,.62)}
+.dly-env.open .dly-flap{transform:rotateX(180deg)}
+.dly-env.open .dly-seal{opacity:0}
+.dly-note{position:relative;margin:16px 4px 4px;padding:18px 18px 12px;border-radius:14px;border:1px solid rgba(216,154,168,.45);background:#FFF8F3;box-shadow:0 12px 24px -18px rgba(78,52,57,.5);transform:rotate(-.6deg);text-align:left;animation:dlyIn .6s ease}
+.dly-note[hidden]{display:none}
+@keyframes dlyIn{from{opacity:0;transform:translateY(14px) rotate(-.6deg)}to{opacity:1;transform:rotate(-.6deg)}}
+.dly-nday{margin:0 0 6px;font:500 .7rem/1 "Lora",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#C27B8B}
+.dly-text{margin:0;font:500 clamp(1.2rem,5.2vw,1.4rem)/1.4 "Caveat","Cormorant Garamond",cursive;color:#4E3439}
+.dly-sign{margin:6px 2px 0;text-align:right;white-space:pre-line;font:600 clamp(1.08rem,4.8vw,1.22rem)/1.2 "Caveat","Cormorant Garamond",cursive;color:#4E3439}
+.dly-sub{position:relative;margin:18px 0 8px;font:italic 400 .95rem/1.3 "Lora",Georgia,serif;color:rgba(78,52,57,.62)}
+.dly-grid{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:300px;margin:0 auto}
+.dly-c{position:relative;display:grid;place-items:center;aspect-ratio:1;min-height:36px;padding:0;border-radius:50%;border:1.5px solid rgba(194,123,139,.45);background:#FBE9EE;color:#4E3439;font:600 .8rem/1 "Lora",Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.dly-c:active{transform:scale(.92)}
+.dly-c.seen{background:#F2CFD8}
+.dly-c.today{background:#C27B8B;border-color:#B36A7B;color:#FFF6F0;box-shadow:0 0 0 4px rgba(194,123,139,.2)}
+.dly-c.lock{background:transparent;border-style:dashed;border-color:rgba(194,123,139,.35);color:rgba(78,52,57,.38)}
+.dly-c.lock::after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#EFD9DE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='3' y='5.2' width='6' height='4.6' rx='1' fill='%23B36A7B'/%3E%3Cpath d='M4.4 5.4V4a1.6 1.6 0 0 1 3.2 0v1.4' fill='none' stroke='%23B36A7B' stroke-width='1.1'/%3E%3C/svg%3E") center/10px no-repeat}
+.dly-c.reading{outline:2px solid #C27B8B;outline-offset:2px}
+.dly-msg{position:relative;min-height:1.3em;margin:10px 0 0;font:italic 500 1rem/1.3 "Cormorant Garamond",Georgia,serif;color:#B36A7B}
+@media (prefers-reduced-motion:reduce){.dly-flap,.dly-seal{transition:none}.dly-note{animation:none}}
+/* v41: "Previous Note - From My Heart" on Home, first of the letters above the archive (CONFIG.previousNote): last night's four slides,
+   word for word, on a soft coquette-ivory card with the same dotted lace edge and little bow; collapsible (prefix pnt) */
+.pnt{position:relative;width:min(560px,100%);margin:10px auto 0;padding:30px 16px 22px;border-radius:24px;border:1.5px solid rgba(216,154,168,.55);background:linear-gradient(145deg,#FDF5F0 0%,#FBECEF 55%,#F5E8E0 100%);box-shadow:0 18px 40px -26px rgba(78,52,57,.45);text-align:center;color:#4E3439}
+.pnt[hidden]{display:none}
+.pnt::before{content:"";position:absolute;inset:7px;border:1.5px dotted rgba(216,154,168,.5);border-radius:18px;pointer-events:none}
+.pnt-bow{position:relative;display:block;width:52px;height:30px;margin:-12px auto 8px}
+.pnt-spark{position:absolute;width:10px;height:10px;fill:rgba(194,123,139,.48);pointer-events:none}
+.pnt-spark.s1{top:24px;left:26px}
+.pnt-spark.s2{top:34px;right:30px;width:13px;height:13px;fill:rgba(194,123,139,.34)}
+.pnt-title{position:relative;margin:0 6px;font:italic 500 clamp(1.4rem,6vw,1.75rem)/1.25 "Cormorant Garamond",Georgia,serif;color:#4E3439}
+.pnt-sub{position:relative;margin:8px 6px 18px;font:italic 400 clamp(.95rem,3.9vw,1.02rem)/1.5 "Lora",Georgia,serif;color:rgba(78,52,57,.68)}
+.pnt-toggle{position:relative;min-height:46px;padding:10px 24px;border-radius:999px;border:1px solid rgba(194,123,139,.55);background:linear-gradient(135deg,#F8DDE4,#F0C8D3);color:#4E3439;font:italic 500 1.1rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 18px -12px rgba(78,52,57,.5)}
+.pnt-toggle::after{content:"";display:inline-block;width:7px;height:7px;margin-left:11px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .3s}
+.pnt-toggle[aria-expanded="true"]::after{transform:translateY(1px) rotate(-135deg)}
+.pnt-body{position:relative;margin-top:16px;padding:0 4px;text-align:left;animation:pntIn .6s ease}
+.pnt-body[hidden]{display:none}
+@keyframes pntIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pnt-sec{padding:14px 2px 2px;border-top:1.5px dotted rgba(216,154,168,.5)}
+.pnt-head{margin:0 0 8px;text-align:center;font:italic 500 clamp(1.16rem,5vw,1.36rem)/1.25 "Cormorant Garamond",Georgia,serif;color:#C27B8B}
+.pnt-text{margin:0 0 10px;font:500 clamp(1.1rem,4.8vw,1.28rem)/1.48 "Caveat","Cormorant Garamond",cursive;color:#4E3439}
+.pnt-sign{margin:2px 4px 10px;text-align:right;white-space:pre-line;font:600 clamp(1.12rem,4.8vw,1.26rem)/1.25 "Caveat","Cormorant Garamond",cursive;color:#4E3439}
+@media (prefers-reduced-motion:reduce){.pnt-body{animation:none}}
 /* v37: "Earlier Today - My Promise to You" on Home above the Previous Letter (CONFIG.earlierToday): this morning's four slides,
    word for word, on a soft coquette-ivory card with the same dotted lace edge and little bow; collapsible (prefix etd) */
 .etd{position:relative;width:min(560px,100%);margin:10px auto 0;padding:30px 16px 22px;border-radius:24px;border:1.5px solid rgba(216,154,168,.55);background:linear-gradient(145deg,#FDF5F0 0%,#FBECEF 55%,#F5E8E0 100%);box-shadow:0 18px 40px -26px rgba(78,52,57,.45);text-align:center;color:#4E3439}
@@ -1516,6 +1564,16 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
     <div class="hm-acts"><button id="anBtn" type="button"></button><button class="sky-btn" id="skyBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M3.5 16.5L8 9.5l5 3.5 7.5-8" opacity=".55"/><circle cx="3.5" cy="16.5" r="1.1" fill="currentColor"/><circle cx="8" cy="9.5" r="1.1" fill="currentColor"/><circle cx="20.5" cy="5" r="1.1" fill="currentColor"/><path d="M13 9.2l.8 2.9 2.9.9-2.9.9-.8 2.9-.8-2.9-2.9-.9 2.9-.9z" fill="currentColor" stroke="none"/></svg><span>Our Sky</span></button></div>
     <small id="anCap"></small>
   </div>
+  <!-- v42: "A little note for today", one of 30 short notes unlocks each day (CONFIG.dailyNotes). Built by JS -->
+  <div class="dly" id="dlyWrap">
+    <p class="dly-kick" id="dlyKick"></p>
+    <p class="dly-day" id="dlyDay"></p>
+    <button class="dly-env" id="dlyEnv" type="button" aria-label="Open today's note"><span class="dly-flap"></span><span class="dly-seal"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.5C5 16 0 11.6 0 6.6 0 2.9 2.9 0 6.5 0 8.9 0 10.9 1.3 12 3.2 13.1 1.3 15.1 0 17.5 0 21.1 0 24 2.9 24 6.6 24 11.6 19 16 12 21.5Z"/></svg></span><span class="dly-hint" id="dlyHint"></span></button>
+    <div class="dly-note" id="dlyNote" hidden><p class="dly-nday" id="dlyNday"></p><p class="dly-text" id="dlyText"></p><p class="dly-sign" id="dlySign"></p></div>
+    <p class="dly-sub" id="dlySub"></p>
+    <div class="dly-grid" id="dlyGrid"></div>
+    <p class="dly-msg" id="dlyMsg" aria-live="polite"></p>
+  </div>
   <!-- v23: "Pick Our Celebration Date", four flip cards (CONFIG.dateCards). The first time each card is opened, Adham gets an email -->
   <div class="dp" id="dpCard">
     <h3 class="dp-title" id="dpTitle"></h3>
@@ -1549,6 +1607,15 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
       <p class="mw-pct" id="mwPct" aria-live="polite"></p>
       <p class="mw-say" id="mwSay"></p>
     </div>
+  </div>
+  <!-- v41: "Previous Note - From My Heart", last night's four slides, word for word (CONFIG.previousNote) -->
+  <div class="pnt" id="pntWrap">
+    <svg class="pnt-spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z"/></svg><svg class="pnt-spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z"/></svg>
+    <svg class="pnt-bow" viewBox="0 0 64 36" aria-hidden="true"><g fill="rgba(194,123,139,.13)" stroke="#C27B8B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 16C27 8.5 16 2.5 10.5 5.8C5.2 9 7.6 19 15.6 19.2C21.6 19.4 27.6 17.4 32 16Z"/><path d="M32 16C37 8.5 48 2.5 53.5 5.8C58.8 9 56.4 19 48.4 19.2C42.4 19.4 36.4 17.4 32 16Z"/><path d="M30.4 17.6C28.6 23.6 25 28.6 19.6 32.6L23.8 32.2L24.6 35.4C29 30 31.4 24 32.6 18Z"/><path d="M33.6 17.6C35.4 23.6 39 28.6 44.4 32.6L40.2 32.2L39.4 35.4C35 30 32.6 24 31.4 18Z"/><path d="M29.4 14.6C24.6 11.4 18.6 8.8 14.4 9.6M34.6 14.6C39.4 11.4 45.4 8.8 49.6 9.6" fill="none" stroke-width="1.1" opacity=".7"/><rect x="28.8" y="12.6" width="6.4" height="7" rx="2.8" fill="#F6DFE4"/></g></svg>
+    <h3 class="pnt-title" id="pntTitle"></h3>
+    <p class="pnt-sub" id="pntSub"></p>
+    <button class="pnt-toggle" id="pntToggle" type="button" aria-expanded="false" aria-controls="pntBody"></button>
+    <div class="pnt-body" id="pntBody" hidden></div>
   </div>
   <!-- v37: "Earlier Today - My Promise to You", this morning's four slides, word for word (CONFIG.earlierToday) -->
   <div class="etd" id="etdWrap">
@@ -2200,12 +2267,11 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
   <div class="cth-stage" id="cthStage"><div class="cth-heart" id="cthHeart"></div></div>
   <p class="cth-cap" id="cthCap"></p>
 </div>
-<!-- v38: the pop-up right after the PIN, a small kawaii sticker card with a peeking bunny, four slides (CONFIG.missYou). Slides are built by JS.
+<!-- v41: the pop-up right after the PIN, the coquette card with a little kitten holding its top edge, four slides (CONFIG.missYou). Slides are built by JS.
      "Enter Our Space" on slide 4 closes it (display:none + pointer-events:none); "Read My Letter Again" on Home opens it again from slide 1 -->
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="I Miss You">
   <article class="pv-card" id="pvCard">
-    <svg class="pv-bun" viewBox="0 0 100 76" aria-hidden="true"><g stroke="#5B3B41" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="pv-ear"><path d="M33 44C26 30 25 12 31 6C37 1 43 14 43 38" fill="#FFF8F1"/><path d="M34 36C31 26 31 15 33.5 11C36.5 9 39 18 39.5 34" fill="#F7B8C6" stroke="none"/></g><g class="pv-ear r"><path d="M67 44C74 30 75 12 69 6C63 1 57 14 57 38" fill="#FFF8F1"/><path d="M66 36C69 26 69 15 66.5 11C63.5 9 61 18 60.5 34" fill="#F7B8C6" stroke="none"/></g><path d="M16 72C16 49 31 36 50 36C69 36 84 49 84 72" fill="#FFF8F1"/><circle cx="40" cy="55" r="2.8" fill="#5B3B41" stroke="none"/><circle cx="60" cy="55" r="2.8" fill="#5B3B41" stroke="none"/><circle cx="41" cy="54" r=".9" fill="#FFF4EC" stroke="none"/><circle cx="61" cy="54" r=".9" fill="#FFF4EC" stroke="none"/><ellipse cx="32" cy="61" rx="5.2" ry="3.2" fill="#F7A9B9" stroke="none" opacity=".85"/><ellipse cx="68" cy="61" rx="5.2" ry="3.2" fill="#F7A9B9" stroke="none" opacity=".85"/><path d="M46 59.5Q48 62.5 50 59.5Q52 62.5 54 59.5" fill="none" stroke-width="1.7"/><ellipse cx="29" cy="68.5" rx="8.5" ry="5.5" fill="#FFF8F1"/><ellipse cx="71" cy="68.5" rx="8.5" ry="5.5" fill="#FFF8F1"/><path d="M26 67.5v2.6M30.5 67.5v2.6M69.5 67.5v2.6M74 67.5v2.6" stroke-width="1.3"/><g transform="translate(66 30) rotate(18)"><path d="M0 0L-10 -7C-13 -2 -13 3 -10 7Z" fill="#E0475F"/><path d="M0 0L10 -7C13 -2 13 3 10 7Z" fill="#E0475F"/><circle r="3.4" fill="#D23F58"/></g></g></svg>
-    <svg class="pv-stk st1" viewBox="0 0 24 26" aria-hidden="true"><g stroke="#5B3B41" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 25C6 22 2.5 16.5 3 11.5C3.4 8 6.6 6.4 12 6.4S20.6 8 21 11.5C21.5 16.5 18 22 12 25Z" fill="#E8566B"/><g fill="#FFE39A" stroke="none"><ellipse cx="8.6" cy="12" rx=".9" ry="1.2"/><ellipse cx="15.4" cy="12" rx=".9" ry="1.2"/><ellipse cx="12" cy="15.6" rx=".9" ry="1.2"/><ellipse cx="8.4" cy="17.6" rx=".9" ry="1.2"/><ellipse cx="15.6" cy="17.6" rx=".9" ry="1.2"/><ellipse cx="12" cy="21" rx=".9" ry="1.2"/></g><path d="M6.5 7.6Q9 3.6 12 6Q15 3.6 17.5 7.6Q12 9.8 6.5 7.6Z" fill="#9FD8B9"/><path d="M12 6V2.4" fill="none"/></g></svg><svg class="pv-stk st2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.4 1.4-6.8L2.2 8.9l6.9-.8z" fill="#FFDA7B" stroke="#5B3B41" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="pv-stk st3" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.5C5 16 0 11.6 0 6.6 0 2.9 2.9 0 6.5 0 8.9 0 10.9 1.3 12 3.2 13.1 1.3 15.1 0 17.5 0 21.1 0 24 2.9 24 6.6 24 11.6 19 16 12 21.5Z" fill="#A9CFEF" stroke="#5B3B41" stroke-width="1.6"/></svg>
+    <svg class="pv-kit" viewBox="0 0 112 80" aria-hidden="true"><g stroke="#4E3439" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><g class="pv-kh"><path d="M26 44L24 16Q25 10.5 30 13L45 29" fill="#FBE3D3"/><path d="M86 44L88 16Q87 10.5 82 13L67 29" fill="#FBE3D3"/><path d="M29.5 36L28.4 19.5L39.5 30.5Z" fill="#F4C3CE" stroke="none"/><path d="M82.5 36L83.6 19.5L72.5 30.5Z" fill="#F4C3CE" stroke="none"/><path d="M12 76C10 50 29 30 56 30C83 30 102 50 100 76" fill="#FBE3D3"/><path d="M51 33.5v5.5M56 32.5v7M61 33.5v5.5" stroke="#D99A82" stroke-width="2.2"/><path d="M18 56l7 1.5M17 62.5l7.5-.5M94 56l-7 1.5M95 62.5l-7.5-.5" stroke-width="1.2" opacity=".75"/><ellipse cx="43" cy="55" rx="2.9" ry="3.4" fill="#4E3439" stroke="none"/><ellipse cx="69" cy="55" rx="2.9" ry="3.4" fill="#4E3439" stroke="none"/><circle cx="44" cy="53.8" r="1" fill="#FFF4EC" stroke="none"/><circle cx="70" cy="53.8" r="1" fill="#FFF4EC" stroke="none"/><ellipse cx="33.5" cy="62" rx="5.5" ry="3.2" fill="#F2A8B8" stroke="none" opacity=".8"/><ellipse cx="78.5" cy="62" rx="5.5" ry="3.2" fill="#F2A8B8" stroke="none" opacity=".8"/><path d="M54 59.5h4l-2 2.4Z" fill="#E59AAE" stroke-width="1"/><path d="M52 63.5Q54 66 56 63.5Q58 66 60 63.5" fill="none" stroke-width="1.5"/><g transform="translate(56 27.5)"><path d="M0 0L-10.5 -6.5C-13.5 -2 -13.5 2.5 -10.5 6.5Z" fill="#C27B8B"/><path d="M0 0L10.5 -6.5C13.5 -2 13.5 2.5 10.5 6.5Z" fill="#C27B8B"/><path d="M-7 -2.5L-3 -.5M7 -2.5L3 -.5" stroke="#F4C3CE" stroke-width="1.1"/><circle r="3.2" fill="#B36A7B"/></g></g><ellipse cx="34" cy="73" rx="9" ry="6" fill="#FBE3D3"/><ellipse cx="78" cy="73" rx="9" ry="6" fill="#FBE3D3"/><path d="M30.5 72v2.8M35.5 72v2.8M74.5 72v2.8M79.5 72v2.8" stroke-width="1.2"/></g></svg>
     <div class="pv-top"><div class="pv-prog" id="pvProg" aria-hidden="true"></div><span class="pv-count" id="pvCount" aria-live="polite"></span></div>
     <div class="pv-deck" id="pvDeck"></div>
     <nav class="pv-nav" id="pvNav"><button class="pv-link" id="pvBack" type="button"></button><button class="pv-link pv-next" id="pvNext" type="button"></button><button class="pv-enter" id="pvEnter" type="button" hidden></button></nav>
@@ -2567,20 +2633,80 @@ const CONFIG = {
       "Iart\u0103-m\u0103, te iubesc", "Perdona'm, t'estimo", "\u0645\u062a\u0627\u0633\u0641\u0645\u060c \u062f\u0648\u0633\u062a\u062a \u062f\u0627\u0631\u0645", "Patawad, mahal kita"
     ]
   },
-  // ---- v37: the pop-up right after the PIN, four coquette slides, every visit (enabled: false = straight to Home). "Read My Letter Again" on Home opens it again ----
+  // ---- v41: the pop-up right after the PIN (after the crash-to-heart intro), four slides, every visit (enabled: false = straight to Home). "Read My Letter Again" on Home opens it again ----
   missYou: {
     enabled: true,
     slides: [
-      { title: "You Are My Whole World", text: "My Mimi, I am completely, hopelessly in love with you, and all I want in this entire life is you and only you. You are my whole world, and there is truly no girl on this earth more beautiful than you\u2014you are genuinely the prettiest, softest, and most delicate soul God ever created, and nobody could ever come close to you." },
-      { title: "I Know You're Scared, And I'm Right Here", text: "I know how scared and guarded your heart feels right now, and I want you to know that I am staying right here beside you to make you feel completely safe again. I love you more than anyone in this entire universe, I don't love anyone except you, and I will stay with you forever proving that every single day." },
-      { title: "You Never Deserved Any Pain", text: "You never deserved a single tear or any sadness from me, and I am so angry and disappointed in myself for hurting you like this\u2014may God forgive me for ever making you feel upset. You deserve nothing from me except every single good, gentle, and happy thing in this world, and I swear I am going to give you all of it." },
-      { title: "Let's Just Be Us Again", text: "I don't ever want us to fight like this again, Mimi. All I want is to make things right with you and get back to being us\u2014laughing, peaceful, and close just like we used to be. Take my hand whenever your heart is ready, because my heart belongs only to you." }
+      { title: "I Am Still the Exact Same Dodo", text: "My Mimi, I want you to read this and feel it deep inside your heart\u2014I am still the exact same Dodo who fell completely in love with you from the very beginning. Not a single piece of my heart has changed, and the way I love you has never faded for even one second. Every time I look at you, my eyes still light up the exact same way, and my heart still beats for you like it's the very first day." },
+      { title: "You Are Still My Biggest Crush", text: "To me, you are still the exact same girl who stole my entire heart and soul. I am still completely mesmerized by you, still hopelessly infatuated with every little detail about you, and you are still my biggest crush in this whole world. No matter how much time passes, my admiration for you only grows deeper and stronger every single day." },
+      { title: "The Prettiest Soul in the Universe", text: "When I look at the entire universe, I genuinely don't see anyone who comes even close to you\u2014you are truly the prettiest, softest, kindest, and most breathtaking girl God ever created. There are no eyes in this world as magical as yours, and there is no heart as pure and warm as yours. To me, you are perfection in every possible way." },
+      { title: "You Are My Whole Lifetime", text: "You are not just someone I love, Mimi\u2014you are my whole life, my whole future, and my entire world. I don't want anyone else beside me in this lifetime except you, and I will keep loving you, choosing you, and cherishing you the exact same way today, tomorrow, and forever." }
     ],
     signoff: "Always yours,\nDodo",                  // under the last slide's text
     counter: "{n} / {total}",
     back: "\u2190 Back",
     next: "Next \u2192",
     enter: "Enter Our Space"
+  },
+  // ---- v42: "A little note for today" on Home: one note unlocks each day from start (YYYY-MM-DD, her phone's date); enabled: false = hide ----
+  dailyNotes: {
+    enabled: true,
+    start: "2026-12-02",
+    title: "A little note for today",
+    dayLabel: "Day {n} of {total}",
+    hint: "tap to open",
+    gridLabel: "All your little notes",
+    lockedMsg: "Day {n} opens on {date}",
+    doneTitle: "All your little notes",
+    signoff: "Dodo",
+    lastSignoff: "Always yours,\nDodo",
+    notes: [
+      "Good morning, Mimi. Just so you know, you were the first thing on my mind today. You always are.",
+      "I still smile like an idiot every time your name shows up on my phone.",
+      "If I could keep one moment forever, it would be any moment where you're laughing.",
+      "You don't have to do anything today to be loved. You already are, completely.",
+      "Your eyes are still my favorite place in the whole world.",
+      "Somewhere today, someone will be lucky enough to see you smile. I hope it's me.",
+      "One week of little notes, and I haven't run out of reasons. I never will.",
+      "I love the way your face lights up when you talk about the things you love. I could listen for hours.",
+      "Drink some water, eat something nice, and remember that someone out there adores you.",
+      "You make ordinary days feel like something worth remembering.",
+      "I don't need a perfect life. I just need you in it.",
+      "Every love song suddenly makes sense when I think of you.",
+      "Fun fact: my heart still does that little jump when I see you. Every single time.",
+      "The 14th will always be my favorite day of every month, because it's the day I got you.",
+      "Halfway through the month, and you're still the best part of every single day.",
+      "If today feels heavy, put it down for a second and let me carry some of it for you.",
+      "You are soft and strong at the same time, and I admire that about you so much.",
+      "I love you in the loud moments, and I love you in the quiet ones too.",
+      "I'm so proud of you. Not for anything big, just for being you.",
+      "Twenty notes in, and every single one is still true.",
+      "Seeing you is still my favorite part of any day.",
+      "I have a whole list of places I want to see, and in every single one, you're next to me.",
+      "Close your eyes for a second. That warm feeling? That's me thinking about you.",
+      "Some people search their whole lives for what I found in you.",
+      "You never have to be anyone but yourself. That girl is exactly the one I love.",
+      "If our song comes on today, think of me. I'll be thinking of you.",
+      "Even on the days we're apart, my heart never feels far from you.",
+      "Thank you for being exactly who you are. The world is softer because you're in it.",
+      "Tomorrow is the last note of this month, but I'll never stop finding new ways to love you.",
+      "Thirty days, thirty notes, one truth: I love you, Mimi. Today, tomorrow, and every day after."
+    ]
+  },
+  // ---- v41: "Previous Note" on Home, first of the letters above the archive: last night's four slides (the v37-v40 pop-up), word for word (enabled: false = hide it) ----
+  previousNote: {
+    enabled: true,
+    title: "Previous Note \u2014 From My Heart",
+    subtitle: "Last night's letter, kept here for you",
+    open: "Read my note",
+    close: "Close my note",
+    slides: [
+      { title: "You Are My Whole World", text: "My Mimi, I am completely, hopelessly in love with you, and all I want in this entire life is you and only you. You are my whole world, and there is truly no girl on this earth more beautiful than you\u2014you are genuinely the prettiest, softest, and most delicate soul God ever created, and nobody could ever come close to you." },
+      { title: "I Know You're Scared, And I'm Right Here", text: "I know how scared and guarded your heart feels right now, and I want you to know that I am staying right here beside you to make you feel completely safe again. I love you more than anyone in this entire universe, I don't love anyone except you, and I will stay with you forever proving that every single day." },
+      { title: "You Never Deserved Any Pain", text: "You never deserved a single tear or any sadness from me, and I am so angry and disappointed in myself for hurting you like this\u2014may God forgive me for ever making you feel upset. You deserve nothing from me except every single good, gentle, and happy thing in this world, and I swear I am going to give you all of it." },
+      { title: "Let's Just Be Us Again", text: "I don't ever want us to fight like this again, Mimi. All I want is to make things right with you and get back to being us\u2014laughing, peaceful, and close just like we used to be. Take my hand whenever your heart is ready, because my heart belongs only to you." }
+    ],
+    signoff: "Always yours,\nDodo"
   },
   // ---- v37: "Earlier Today" on Home, above the Previous Letter: this morning's four slides (the v36 pop-up), word for word (enabled: false = hide it) ----
   earlierToday: {
@@ -5647,6 +5773,89 @@ function closePv(){
   $("#lpReplayText").textContent = (CONFIG.welcomeBack && CONFIG.welcomeBack.replay) || "Read My Letter Again";
   again.hidden = false;
   again.onclick = () => openPv();
+})();
+
+/* ============ v42: "A little note for today" on Home (CONFIG.dailyNotes). Day n = days since start + 1 on her phone's calendar.
+   Today's note waits in a sealed envelope; the grid shows all days (opened = re-read, today = glowing, later = locked with its date).
+   Opened days are remembered on her phone. ?noteday=N previews day N ============ */
+(function(){
+  const D = CONFIG.dailyNotes, wrap = $("#dlyWrap");
+  if (!D || !D.enabled || !(D.notes || []).length){ wrap.hidden = true; return; }
+  const N = D.notes.length, track = t => { try { if (window.__trackEvent) window.__trackEvent(t); } catch (e){} };
+  const [sy, sm, sd] = String(D.start).split("-").map(Number), start = new Date(sy, sm - 1, sd);
+  const now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let idx = Math.round((today0 - start) / 864e5);
+  const pv = new URLSearchParams(location.search).get("noteday");
+  if (pv && +pv >= 1) idx = Math.min(+pv, N) - 1;
+  if (idx < 0){ wrap.hidden = true; return; }                       // nothing to show before the first day
+  const cur = Math.min(idx, N - 1), done = idx >= N;
+  const fmt = k => { const d = new Date(start); d.setDate(d.getDate() + k); return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); };
+  const KEY = "dly_seen_" + D.start;
+  let seen = []; try { seen = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e){}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e){} };
+  const env = $("#dlyEnv"), note = $("#dlyNote"), grid = $("#dlyGrid"), msg = $("#dlyMsg");
+  $("#dlyKick").textContent = done ? (D.doneTitle || D.title) : (D.title || "");
+  $("#dlyDay").textContent = done ? "" : (D.dayLabel || "Day {n} of {total}").replace("{n}", cur + 1).replace("{total}", N) + " \u00b7 " + fmt(cur);
+  $("#dlyHint").textContent = D.hint || "";
+  $("#dlySub").textContent = D.gridLabel || "";
+  const cells = D.notes.map((t, k) => {
+    const c = mk("button", "dly-c", String(k + 1)); c.type = "button";
+    c.setAttribute("aria-label", "Day " + (k + 1));
+    grid.append(c);
+    return c;
+  });
+  const paint = (reading) => cells.forEach((c, k) => {
+    c.className = "dly-c" + (k > cur ? " lock" : k === cur && !done ? " today" : seen.includes(k + 1) ? " seen" : "") + (k === reading ? " reading" : "");
+  });
+  function show(k){
+    $("#dlyNday").textContent = (D.dayLabel || "Day {n} of {total}").replace("{n}", k + 1).replace("{total}", N);
+    $("#dlyText").textContent = D.notes[k];
+    $("#dlySign").textContent = k === N - 1 ? (D.lastSignoff || D.signoff) : (D.signoff || "");
+    note.hidden = false; note.style.animation = "none"; void note.offsetWidth; note.style.animation = "";
+    if (!seen.includes(k + 1)){ seen.push(k + 1); save(); }
+    msg.textContent = "";
+    paint(k);
+  }
+  const todaySeen = seen.includes(cur + 1);
+  if (todaySeen || done){ env.hidden = true; show(cur); }
+  else paint(-1);
+  env.onclick = () => {
+    if (env.classList.contains("open")) return;
+    env.classList.add("open");
+    track("Opened today's little note (day " + (cur + 1) + " of " + N + ")");
+    setTimeout(() => { env.hidden = true; show(cur); }, reduceMotion ? 0 : 650);
+  };
+  cells.forEach((c, k) => c.onclick = () => {
+    if (k > cur){ msg.textContent = (D.lockedMsg || "Day {n} opens on {date}").replace("{n}", k + 1).replace("{date}", fmt(k)); track("Tapped a locked little note (day " + (k + 1) + ")"); return; }
+    if (k === cur && !env.hidden){ env.click(); return; }
+    show(k);
+    if (k !== cur) track("Re-read little note day " + (k + 1));
+  });
+})();
+
+/* ============ v41: "Previous Note - From My Heart" on Home above Earlier Today (CONFIG.previousNote):
+   last night's four slides, word for word, in one collapsible coquette card ============ */
+(function(){
+  const E = CONFIG.previousNote, wrap = $("#pntWrap");
+  if (!E || !E.enabled || !(E.slides || []).length){ wrap.hidden = true; return; }
+  const body = $("#pntBody"), btn = $("#pntToggle");
+  $("#pntTitle").textContent = E.title || "";
+  $("#pntSub").textContent = E.subtitle || "";
+  E.slides.forEach(s => {
+    const sec = mk("section", "pnt-sec");
+    sec.append(mk("h4", "pnt-head", s.title));
+    String(s.text || "").split(/\n\n+/).forEach(t => sec.append(mk("p", "pnt-text", t)));
+    body.append(sec);
+  });
+  if (E.signoff) body.append(mk("p", "pnt-sign", E.signoff));
+  const set = open => { body.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); btn.textContent = open ? (E.close || "Close") : (E.open || "Read"); };
+  set(false);
+  btn.onclick = () => {
+    const open = body.hidden;
+    set(open);
+    if (open){ try { if (window.__trackEvent) window.__trackEvent("Opened Previous Note (From My Heart) on Home"); } catch (e){} }
+    else wrap.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+  };
 })();
 
 /* ============ v37: "Earlier Today - My Promise to You" on Home above the Previous Letter (CONFIG.earlierToday):
