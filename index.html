@@ -1243,6 +1243,246 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
 .cth-w.x{display:none}
 .cth-cap{position:absolute;left:50%;width:86%;margin:0;transform:translate(-50%,8px);text-align:center;font:italic 500 clamp(1.08rem,4.8vw,1.3rem)/1.35 "Cormorant Garamond",Georgia,serif;color:#E8C690;text-shadow:0 0 12px rgba(232,198,144,.45);opacity:0;transition:opacity 1s ease,transform 1s ease;pointer-events:none}
 .cth.cap .cth-cap{opacity:1;transform:translate(-50%,0)}
+/* v44: the video pop-up right after the PIN (CONFIG.letterFlow): a calm dark-warm blurred backdrop, a softly rounded frame,
+   a barely-there "Continue" underneath. Fades in and out (prefix lfv) */
+.lfv{position:fixed;inset:0;z-index:340;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 14px);background:radial-gradient(120% 90% at 50% 42%,rgba(58,40,44,.8),rgba(24,16,19,.92));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;transition:opacity .9s ease;-webkit-tap-highlight-color:transparent}
+.lfv[hidden]{display:none}
+.lfv.on{opacity:1}
+.lfv.on.out{opacity:0}
+.lfv-frame{position:relative;--arw:9;--arh:16;aspect-ratio:var(--arw)/var(--arh);width:min(92vw,calc((100vh - 130px) * var(--arw) / var(--arh)));width:min(92vw,calc((100svh - 130px) * var(--arw) / var(--arh)));border-radius:24px;overflow:hidden;background:#1E1518;box-shadow:0 30px 80px -24px rgba(0,0,0,.65),0 0 0 1px rgba(246,223,228,.1);transform:scale(.97);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.lfv.on .lfv-frame{transform:none}
+.lfv-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#1E1518}
+.lfv-skip{min-height:44px;padding:8px 20px;border:0;background:none;color:rgba(246,223,228,.4);font:italic 500 1rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .3s}
+.lfv-skip:active{color:rgba(246,223,228,.75)}
+@media (prefers-reduced-motion:reduce){.lfv,.lfv-frame{transition:none}}
+/* v44b: "A Letter From Dodo" as a vintage handwritten journal (page #dletter, CONFIG.letterFlow.letter): aged ruled paper with a
+   faded margin line and a soft binding shadow, Caveat ink, one page at a time (Back / Next, swipe). Text only, no photos (prefix dl) */
+.dl{justify-content:flex-start;gap:14px}
+.dl-top{display:flex;width:min(620px,100%)}
+.dl-home,.dl-done{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 16px;border-radius:999px;border:1px solid rgba(154,122,98,.32);background:rgba(247,239,225,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#6E5444;font:italic 600 1rem/1 "Cormorant Garamond",Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.dl-home:active,.dl-done:active{transform:scale(.97)}
+.dl-kick{margin:4px 0 0;font:500 .72rem/1.3 "Lora",Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#9A7A62}
+.dl-book{position:relative;width:min(620px,100%)}
+.dl-pg{display:none;position:relative;box-sizing:border-box;min-height:60vh;padding:22px 18px 30px 44px;border-radius:5px 16px 16px 5px;
+  background:linear-gradient(90deg,rgba(110,70,48,.2) 0,rgba(110,70,48,.06) 9px,rgba(110,70,48,0) 22px),
+    repeating-linear-gradient(180deg,rgba(126,100,80,0) 0,rgba(126,100,80,0) 33px,rgba(126,100,80,.2) 33px,rgba(126,100,80,.2) 34px),
+    radial-gradient(130% 100% at 55% 35%,#F7EFE1 0%,#F0E4CD 62%,#E4D1B1 100%);
+  background-position:0 0,0 13px,0 0;
+  box-shadow:inset 0 0 44px rgba(150,110,70,.18),0 1px 0 #E3D2B4,0 3px 0 #EBDDC4,0 4px 0 #D9C3A0,0 28px 50px -30px rgba(60,40,28,.55);
+  color:#3A2D27;text-align:left}
+.dl-pg.cur{display:block;animation:dlIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlIn{from{opacity:0;transform:translateX(var(--dx,0px))}}
+.dl-pg::before{content:"";position:absolute;top:0;bottom:0;left:32px;width:1.5px;background:rgba(170,96,92,.3)}
+.dl-no{margin:0 0 6px;height:28px;text-align:right;font:italic 500 .95rem/28px "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;color:#9A7A62}
+.dl-greet{margin:0;font:600 2.05rem/68px "Caveat",cursive;color:#3A2D27}
+.dl-p{margin:0 0 34px;font:500 1.36rem/34px "Caveat",cursive;color:#3A2D27}
+.dl-end{margin:0;text-align:center}
+.dl-plea{margin:0;font:700 1.8rem/68px "Caveat",cursive;color:#8A4B55}
+.dl-moon{margin:0;font:500 1.4rem/34px "Caveat",cursive;color:#3A2D27}
+.dl-sign{margin:34px 0 0;text-align:right;white-space:pre-line;font:600 1.6rem/34px "Caveat",cursive;color:#3A2D27}
+.dl-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(620px,100%)}
+.dl-prev,.dl-next{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(154,122,98,.35);background:rgba(247,239,225,.82);color:#6E5444;font:italic 600 1.06rem/1 "Cormorant Garamond",Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .3s}
+.dl-prev{border-color:transparent;background:none}
+.dl-prev:active,.dl-next:active{transform:scale(.97)}
+.dl-prev.off,.dl-next.off{visibility:hidden}
+.dl-count{font:italic 500 .95rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;color:#9A7A62}
+.dl-final{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(620px,100%)}
+.dl-final[hidden]{display:none}
+.dl-last{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border:0;background:none;color:#7E5E4E;font:italic 600 1.28rem/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity 1.6s ease,transform 1.6s ease}
+.dl-last i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgba(126,94,78,.4)}
+.dl-last svg{width:12px;height:12px;margin-left:2px}
+.dl-last.on{opacity:1;transform:none;pointer-events:auto}
+.dl-last.on i{animation:dlBreath 3.2s ease-in-out 1.6s infinite}
+@keyframes dlBreath{50%{box-shadow:0 0 0 7px rgba(126,94,78,.08)}}
+.dl-done{opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity 1.2s ease,transform 1.2s ease,background .2s}
+.dl-done.on{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.dl-pg.cur,.dl-last.on i{animation:none}.dl-last,.dl-done{transition:none}}
+/* v44: the way back to the letter, first card on Home (prefix dlc) */
+.dlc{display:flex;align-items:center;gap:14px;width:min(560px,100%);box-sizing:border-box;margin:4px auto 0;padding:15px 16px;border-radius:22px;border:1px solid rgba(168,111,124,.3);background:linear-gradient(135deg,#FBF6F1,#F6EAE6);box-shadow:0 18px 36px -26px rgba(63,47,51,.5);color:#3F2F33;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.dlc[hidden]{display:none}
+.dlc:active{transform:scale(.985)}
+.dlc-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#F1DDE0;color:#8E5462}
+.dlc-ic svg{width:22px;height:22px}
+.dlc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dlc-tx b{font:italic 600 clamp(1.18rem,5vw,1.32rem)/1.2 "Cormorant Garamond",Georgia,serif}
+.dlc-tx span{font:400 .84rem/1.35 "Lora",Georgia,serif;color:rgba(63,47,51,.62)}
+.dlc-go{flex:none;font:500 1.6rem/1 "Cormorant Garamond",Georgia,serif;color:#A86F7C}
+/* v44: inside the archive, every earlier pop-up as a card that opens it again in its original look (prefix rpa) */
+.rpa{margin:2px 0 20px;text-align:center}
+.rpa[hidden]{display:none}
+.rpa-title{margin:4px 0 0;font:italic 600 clamp(1.25rem,5.6vw,1.45rem)/1.25 "Cormorant Garamond",Georgia,serif;color:#3A1220}
+.rpa-sub{margin:6px 8px 14px;font:italic 400 .9rem/1.4 "Lora",Georgia,serif;color:rgba(58,18,32,.6)}
+.rpa-list{display:grid;gap:10px}
+.rpa-item{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:62px;padding:11px 14px;border-radius:18px;border:1px solid rgba(212,175,118,.55);background:linear-gradient(135deg,#FCF8F3,#F7EDE7);box-shadow:0 12px 24px -20px rgba(58,18,32,.5);color:#3A1220;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.rpa-item:active{transform:scale(.985)}
+.rpa-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.rpa-ic svg{width:20px;height:20px}
+.rpa-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rpa-t{font:italic 600 clamp(1.04rem,4.6vw,1.14rem)/1.2 "Cormorant Garamond",Georgia,serif}
+.rpa-d{font:500 .66rem/1.3 "Lora",Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#A0727C}
+.rpa-go{flex:none;font:500 1.5rem/1 "Cormorant Garamond",Georgia,serif;color:#C9A26B}
+/* v44: replay copy of the pop-up from the morning of 1 December (v36, warm blush-to-champagne card), exactly as it was (prefix pva); opened from the archive */
+.pva{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:rgba(58,44,42,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .8s ease;-webkit-tap-highlight-color:transparent}
+.pva[hidden]{display:none}
+.pva.on{opacity:1}
+.pva.on.out{opacity:0}
+.pva-card{position:relative;display:flex;flex-direction:column;width:90%;max-width:390px;height:min(620px,88vh);height:min(620px,88svh);padding:28px 24px 20px;border-radius:28px;border:1px solid rgba(212,175,118,.45);background:linear-gradient(145deg,#F8EAE4 0%,#F3DFD7 52%,#EFE2D6 100%);box-shadow:0 20px 50px rgba(74,53,51,.18),0 0 80px rgba(243,223,215,.28);color:#4A3533;overflow:hidden;transform:translateY(14px) scale(.985);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pva.on .pva-card{transform:none}
+.pva-top{display:flex;align-items:center;justify-content:center;gap:12px;flex:none;margin:0 2px 6px}
+.pva-prog{display:flex;align-items:center;gap:8px}
+.pva-prog i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(184,132,107,.24);transition:background .45s ease,transform .45s ease}
+.pva-prog i.done{background:rgba(184,132,107,.55)}
+.pva-prog i.cur{background:#B8846B;transform:scale(1.3)}
+.pva-count{font:400 .76rem/1 "Lora",Georgia,serif;letter-spacing:.14em;color:rgba(74,53,51,.62)}
+.pva-deck{position:relative;flex:1 1 auto;min-height:0;margin-top:4px;touch-action:pan-y}
+.pva-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:4px 4px 6px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.pva-slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.pva-slide > :first-child{margin-top:auto}
+.pva-slide > :last-child{margin-bottom:auto}
+.pva-title{margin:0;text-align:center;font:italic 500 clamp(1.3rem,min(6.2vw,3.9vh),1.8rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#B8846B}
+.pva-rule{display:block;flex:none;width:56px;height:1px;margin:10px auto 14px;background:linear-gradient(90deg,transparent,rgba(184,132,107,.75),transparent)}
+.pva-text{margin:0;font:500 clamp(1rem,min(5.2vw,3.05vh),1.36rem)/1.4 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
+.pva-text + .pva-text{margin-top:10px}
+.pva-sign{margin:12px 2px 0;text-align:right;white-space:pre-line;font:600 clamp(1.04rem,min(5vw,3vh),1.32rem)/1.2 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
+.pva-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:8px;padding-top:6px;border-top:1px solid rgba(212,175,118,.3)}
+.pva-link{flex:none;min-height:44px;padding:6px 4px;border:0;background:none;color:#B8846B;font:italic 600 clamp(1.02rem,4.6vw,1.12rem)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pva-link[hidden]{display:inline-block;visibility:hidden}
+.pva-link.pva-next[hidden]{display:none}
+.pva-enter{flex:none;min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid rgba(184,132,107,.55);background:linear-gradient(135deg,#EFD6CB,#E4C2B3);color:#4A3533;font:italic 600 clamp(1.02rem,4.6vw,1.1rem)/1.1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 18px -12px rgba(74,53,51,.55);transition:transform .15s}
+.pva-enter[hidden]{display:none}
+.pva-enter:active{transform:scale(.97)}
+@media (max-height:600px){.pva-card{padding:20px 18px 14px}.pva-rule{margin:6px auto 10px}.pva-text{line-height:1.33}.pva-sign{margin-top:8px}.pva-link,.pva-enter{min-height:40px}}
+@media (prefers-reduced-motion:reduce){.pva,.pva-card,.pva-slide,.pva-slide.cur,.pva-prog i{transition:none}}
+/* v44: replay copy of the pop-up from the night of 1 December (v38, kawaii card with the peeking bunny; played after the crash-to-heart intro), exactly as it was (prefix pvb); opened from the archive */
+.pvb{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:radial-gradient(circle,rgba(255,214,224,.2) 2px,transparent 2.6px) 0 0/22px 22px,rgba(91,59,65,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .6s ease;-webkit-tap-highlight-color:transparent}
+.pvb[hidden]{display:none}
+.pvb.on{opacity:1}
+.pvb.on.out{opacity:0}
+.pvb-card{position:relative;display:flex;flex-direction:column;width:88%;max-width:340px;max-height:calc(86vh - 60px);max-height:calc(86svh - 60px);margin-top:58px;padding:40px 20px 16px;border-radius:26px;border:2.5px solid #5B3B41;background:#FFF8F1;box-shadow:0 6px 0 #F2AFC0,0 22px 40px rgba(78,52,57,.28);color:#4E3439;transform:translateY(16px) scale(.92);transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.pvb.on .pvb-card{transform:none}
+.pvb-card::before{content:"";position:absolute;left:0;right:0;top:0;height:28px;border-radius:23px 23px 0 0;background:radial-gradient(circle,#F6B9C7 1.8px,transparent 2.3px) 0 0/12px 12px,#FCE3E9;pointer-events:none}
+.pvb-card::after{content:"";position:absolute;left:4px;right:4px;top:28px;height:7px;background:radial-gradient(circle at 50% 0,#FCE3E9 6px,transparent 6.5px) 0 0/14px 7px repeat-x;pointer-events:none}
+.pvb-bun{position:absolute;left:50%;top:-70px;width:96px;height:73px;transform:translateX(-50%);pointer-events:none;overflow:visible}
+.pvb-ear{transform-box:fill-box;transform-origin:50% 100%;animation:pvbEar 3.2s ease-in-out infinite}
+.pvb-ear.r{animation-delay:-1.6s}
+@keyframes pvbEar{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+.pvb-stk{position:absolute;pointer-events:none;filter:drop-shadow(0 1.5px 0 rgba(91,59,65,.25))}
+.pvb-stk.st1{top:-10px;left:14px;width:30px;height:32px;transform:rotate(-14deg)}
+.pvb-stk.st2{top:-9px;right:16px;width:27px;height:27px;transform:rotate(12deg)}
+.pvb-stk.st3{top:5px;right:52px;width:13px;height:12px;transform:rotate(-10deg)}
+.pvb-top{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;flex:none;margin:0 2px 8px}
+.pvb-prog{display:flex;align-items:center;gap:7px}
+.pvb-prog i{display:block;width:11px;height:10px;background:#F3C6D0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5C5 16 0 11.6 0 6.6 0 2.9 2.9 0 6.5 0 8.9 0 10.9 1.3 12 3.2 13.1 1.3 15.1 0 17.5 0 21.1 0 24 2.9 24 6.6 24 11.6 19 16 12 21.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5C5 16 0 11.6 0 6.6 0 2.9 2.9 0 6.5 0 8.9 0 10.9 1.3 12 3.2 13.1 1.3 15.1 0 17.5 0 21.1 0 24 2.9 24 6.6 24 11.6 19 16 12 21.5Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:background .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.pvb-prog i.done{background:#EE9AAE}
+.pvb-prog i.cur{background:#D23F58;transform:scale(1.3)}
+.pvb-count{font:500 .8rem/1 "Fredoka","Lora",sans-serif;letter-spacing:.08em;color:rgba(78,52,57,.65)}
+.pvb-deck{position:relative;display:grid;grid-template-rows:minmax(0,1fr);flex:1 1 auto;min-height:0;touch-action:pan-y}
+.pvb-slide{grid-area:1/1;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:2px 4px 4px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
+.pvb-slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .4s ease,visibility 0s}
+.pvb-slide > :first-child{margin-top:auto}
+.pvb-slide > :last-child{margin-bottom:auto}
+.pvb-title{margin:0;text-align:center;font:600 clamp(1.08rem,min(5.4vw,3.4vh),1.3rem)/1.22 "Fredoka","Lora",sans-serif;color:#D23F58;letter-spacing:.01em}
+.pvb-rule{display:block;flex:none;width:44px;height:6px;margin:8px auto 10px;background:radial-gradient(circle,#F2AFC0 2.2px,transparent 2.7px) 0 50%/11px 6px repeat-x}
+.pvb-text{margin:0;font:400 clamp(.98rem,min(4.7vw,2.85vh),1.1rem)/1.45 "Patrick Hand","Caveat",cursive;color:#4E3439}
+.pvb-text + .pvb-text{margin-top:8px}
+.pvb-sign{margin:10px 2px 0;text-align:right;white-space:pre-line;font:400 clamp(1rem,min(4.8vw,2.9vh),1.12rem)/1.25 "Patrick Hand","Caveat",cursive;color:#D23F58}
+.pvb-nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:12px}
+.pvb-link{flex:none;min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid #5B3B41;background:#FCE3E9;color:#5B3B41;font:600 .98rem/1 "Fredoka","Lora",sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #5B3B41;transition:transform .1s,box-shadow .1s}
+.pvb-link#pvbBack{background:#FFF8F1}
+.pvb-link:active,.pvb-enter:active{transform:translateY(2px);box-shadow:0 1px 0 #5B3B41}
+.pvb-link[hidden]{display:inline-block;visibility:hidden}
+.pvb-link.pvb-next[hidden]{display:none}
+.pvb-enter{flex:none;min-height:42px;padding:6px 18px;border-radius:999px;border:2px solid #5B3B41;background:#D23F58;color:#FFF4EC;font:600 .98rem/1 "Fredoka","Lora",sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #5B3B41;transition:transform .1s,box-shadow .1s}
+.pvb-enter[hidden]{display:none}
+@media (max-width:360px){.pvb-nav{gap:8px}.pvb-link{padding:6px 12px;font-size:.92rem}.pvb-enter{padding:6px 13px;font-size:.92rem}}
+@media (max-height:600px){.pvb-card{margin-top:50px;padding:36px 16px 12px;max-height:calc(90svh - 52px)}.pvb-bun{top:-62px;width:84px;height:64px}.pvb-rule{margin:6px auto 8px}.pvb-text{line-height:1.38}.pvb-nav{margin-top:8px}.pvb-link,.pvb-enter{min-height:38px}}
+@media (prefers-reduced-motion:reduce){.pvb,.pvb-card,.pvb-slide,.pvb-slide.cur,.pvb-prog i{transition:none}.pvb-ear{animation:none}}
+/* v44: replay copy of the pop-up from 2 December (v41, coquette card held by the little kitten), exactly as it was (prefix pvk); opened from the archive */
+.pvk{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:rgba(78,52,57,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .8s ease;-webkit-tap-highlight-color:transparent}
+.pvk[hidden]{display:none}
+.pvk.on{opacity:1}
+.pvk.on.out{opacity:0}
+.pvk-card{position:relative;display:flex;flex-direction:column;width:90%;max-width:390px;max-height:calc(88vh - 66px);max-height:calc(88svh - 66px);margin-top:64px;padding:24px 24px 16px;border-radius:28px;border:1.5px solid rgba(216,154,168,.55);background:linear-gradient(145deg,#FBECEF 0%,#F6DFE4 52%,#F3E5DC 100%);box-shadow:0 20px 50px rgba(78,52,57,.2),0 0 80px rgba(246,223,228,.3);color:#4E3439;transform:translateY(14px) scale(.985);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pvk-card::before{content:"";position:absolute;inset:7px;border:1.5px dotted rgba(216,154,168,.55);border-radius:22px;pointer-events:none}
+.pvk.on .pvk-card{transform:none}
+.pvk-kit{position:absolute;left:50%;top:-71px;width:112px;height:80px;transform:translateX(-50%);overflow:visible;pointer-events:none}
+.pvk-kh{transform-box:view-box;transform-origin:56px 74px;animation:pvkKit 3.8s ease-in-out infinite}
+@keyframes pvkKit{0%,100%{transform:rotate(-2.6deg)}50%{transform:translateY(-1.5px) rotate(2.6deg)}}
+.pvk-top{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;flex:none;margin:0 2px 6px}
+.pvk-prog{display:flex;align-items:center;gap:8px}
+.pvk-prog i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(194,123,139,.24);transition:background .45s ease,transform .45s ease}
+.pvk-prog i.done{background:rgba(194,123,139,.55)}
+.pvk-prog i.cur{background:#C27B8B;transform:scale(1.3)}
+.pvk-count{font:400 .76rem/1 "Lora",Georgia,serif;letter-spacing:.14em;color:rgba(78,52,57,.62)}
+.pvk-deck{position:relative;display:grid;grid-template-rows:minmax(0,1fr);flex:1 1 auto;min-height:0;touch-action:pan-y}
+.pvk-slide{grid-area:1/1;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:2px 4px 4px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.pvk-slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.pvk-slide > :first-child{margin-top:auto}
+.pvk-slide > :last-child{margin-bottom:auto}
+.pvk-title{margin:0;text-align:center;font:italic 500 clamp(1.25rem,min(6vw,3.7vh),1.7rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#C27B8B}
+.pvk-rule{display:block;flex:none;width:64px;height:1px;margin:9px auto 12px;background:linear-gradient(90deg,transparent,rgba(194,123,139,.75),transparent)}
+.pvk-text{margin:0;font:500 clamp(1rem,min(5vw,2.95vh),1.3rem)/1.38 "Caveat","Cormorant Garamond",cursive;color:#4E3439}
+.pvk-text + .pvk-text{margin-top:10px}
+.pvk-sign{margin:10px 2px 0;text-align:right;white-space:pre-line;font:600 clamp(1.04rem,min(5vw,3vh),1.3rem)/1.2 "Caveat","Cormorant Garamond",cursive;color:#4E3439}
+.pvk-nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:8px;padding-top:6px;border-top:1.5px dotted rgba(216,154,168,.55)}
+.pvk-link{flex:none;min-height:44px;padding:6px 4px;border:0;background:none;color:#C27B8B;font:italic 600 clamp(1.02rem,4.6vw,1.12rem)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pvk-link[hidden]{display:inline-block;visibility:hidden}
+.pvk-link.pvk-next[hidden]{display:none}
+.pvk-enter{flex:none;min-height:44px;padding:8px 22px;border-radius:999px;border:1px solid rgba(194,123,139,.55);background:linear-gradient(135deg,#F8DDE4,#F0C8D3);color:#4E3439;font:italic 600 clamp(1.02rem,4.6vw,1.1rem)/1.1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 18px -12px rgba(78,52,57,.55);transition:transform .15s}
+.pvk-enter[hidden]{display:none}
+.pvk-enter:active{transform:scale(.97)}
+@media (max-height:600px){.pvk-card{margin-top:56px;padding:20px 18px 12px;max-height:calc(92svh - 58px)}.pvk-kit{top:-62px;width:98px;height:70px}.pvk-rule{margin:6px auto 9px}.pvk-text{line-height:1.3}.pvk-sign{margin-top:6px}.pvk-link,.pvk-enter{min-height:40px}}
+@media (prefers-reduced-motion:reduce){.pvk,.pvk-card,.pvk-slide,.pvk-slide.cur,.pvk-prog i{transition:none}.pvk-kh{animation:none}}
+/* v44: replay copy of the pop-up from the Fresh Start pact of 30 November (v33-v35, six keepsake cards, finger signature and wax seal), exactly as it was (prefix pvp); opened from the archive */
+.pvp{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:rgba(58,44,42,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .8s ease;-webkit-tap-highlight-color:transparent}
+.pvp[hidden]{display:none}
+.pvp.on{opacity:1}
+.pvp.on.out{opacity:0}
+.pvp-card{position:relative;display:flex;flex-direction:column;width:90%;max-width:390px;height:min(620px,88vh);height:min(620px,88svh);padding:28px 24px;border-radius:28px;border:1px solid rgba(212,175,118,.45);background:linear-gradient(145deg,#F8EAE4 0%,#F3DFD7 52%,#EFE2D6 100%);box-shadow:0 20px 50px rgba(74,53,51,.18),0 0 80px rgba(243,223,215,.28);color:#4A3533;overflow:hidden;transform:translateY(14px) scale(.985);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pvp.on .pvp-card{transform:none}
+.pvp-prog{display:flex;gap:5px;flex:none;margin:2px 2px 10px}
+.pvp-prog i{position:relative;flex:1;height:2px;border-radius:2px;background:rgba(184,132,107,.22);overflow:hidden}
+.pvp-prog i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#B8846B,#D4AF76);transform:scaleX(0);transform-origin:left;transition:transform .55s ease}
+.pvp-prog i.done::after{transform:scaleX(1)}
+.pvp-meta{display:flex;justify-content:space-between;align-items:baseline;flex:none;margin:0 2px;font:400 .76rem/1.2 "Lora",Georgia,serif;letter-spacing:.1em;color:rgba(74,53,51,.62)}
+.pvp-deck{position:relative;flex:1 1 auto;min-height:0;margin-top:6px;touch-action:pan-y}
+.pvp-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:4px 4px 6px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.pvp-slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.pvp-slide.last{justify-content:flex-start}
+.pvp-title{margin:0;text-align:center;font:italic 500 clamp(1.4rem,min(6.4vw,4.2vh),1.85rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#B8846B}
+.pvp-rule{display:block;flex:none;width:56px;height:1px;margin:10px auto 16px;background:linear-gradient(90deg,transparent,rgba(184,132,107,.75),transparent)}
+.pvp-slide.last .pvp-rule{margin:6px auto 8px}
+.pvp-text{margin:0;font:500 clamp(1.08rem,min(5.5vw,3.3vh),1.42rem)/1.45 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
+.pvp-slide.last .pvp-text{font-size:clamp(1rem,min(4.9vw,2.9vh),1.26rem);line-height:1.34}
+.pvp-sign{margin:2px 2px 8px;text-align:right;white-space:pre-line;font:600 clamp(1.08rem,min(5.1vw,3.1vh),1.36rem)/1.2 "Caveat","Cormorant Garamond",cursive;color:#4A3533}
+.pvp-box{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:10px 10px 8px;border-radius:18px;background:rgba(235,213,204,.55);box-shadow:inset 0 2px 7px rgba(74,53,51,.1),inset 0 0 0 1px rgba(212,175,118,.25)}
+.pvp-padw{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.pvp-padw .pvp-pad{flex:1 1 auto}
+.pvp-label{position:absolute;left:10px;right:10px;top:50%;z-index:1;margin:0;transform:translateY(-50%);pointer-events:none;transition:opacity .4s ease;text-align:center;font:italic 500 clamp(.95rem,min(4.3vw,2.7vh),1.05rem)/1.3 "Cormorant Garamond",Georgia,serif;color:rgba(74,53,51,.82)}
+.pvp-pad{display:block;flex:1 1 auto;width:100%;min-height:64px;max-height:170px;border-radius:12px;background:rgba(250,238,232,.62);border:1px dashed rgba(184,132,107,.5);touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.pvp-acts{display:flex;align-items:center;gap:8px;flex:none;margin-top:8px}
+.pvp-btn{min-height:42px;padding:8px 14px;border-radius:999px;font:italic 600 1.02rem/1.1 "Cormorant Garamond",Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .3s,background .3s,transform .15s}
+.pvp-clear{flex:none;border:1px solid rgba(184,132,107,.45);background:transparent;color:rgba(74,53,51,.78)}
+.pvp-seal{flex:1;min-width:0;border:1px solid rgba(184,132,107,.55);background:linear-gradient(135deg,#EFD6CB,#E4C2B3);color:#4A3533;box-shadow:0 8px 18px -12px rgba(74,53,51,.55)}
+.pvp-btn:disabled{opacity:.42;cursor:default;box-shadow:none}
+.pvp-btn:active:not(:disabled){transform:scale(.97)}
+.pvp-link{flex:none;min-height:44px;padding:6px 4px;border:0;background:none;color:#B8846B;font:italic 600 clamp(1.02rem,4.6vw,1.12rem)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pvp-nav{display:flex;justify-content:space-between;align-items:center;flex:none;margin-top:6px;padding-top:4px;border-top:1px solid rgba(212,175,118,.3)}
+.pvp-nav[hidden]{display:none}
+.pvp-link[hidden]{display:inline-block;visibility:hidden}
+.pvp-later{display:block;flex:none;min-height:34px;margin:4px auto 0;padding:4px 10px;border:0;background:none;font:italic 500 .95rem/1 "Cormorant Garamond",Georgia,serif;color:rgba(74,53,51,.58);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(184,132,107,.5);cursor:pointer;touch-action:manipulation}
+.pvp-later[hidden]{display:none}
+.pvp-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;margin-top:4px}
+.pvp-foot .pvp-later{margin:0;min-height:44px;padding:4px 2px;text-align:right}
+.pvp-box.inked .pvp-label{opacity:0}
+@media (max-height:600px){.pvp-card{padding:20px 18px}.pvp-slide.last .pvp-rule{display:none}.pvp-slide.last .pvp-title{margin-bottom:6px}.pvp-foot .pvp-link,.pvp-foot .pvp-later{min-height:34px}}
+.pvp-wax{position:absolute;right:12px;bottom:12px;z-index:2;width:76px;height:76px;pointer-events:none;opacity:0;filter:drop-shadow(0 6px 10px rgba(74,53,51,.35))}
+.pvp-wax.stamp{animation:pvpStamp 1s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes pvpStamp{0%{opacity:0;transform:scale(1.8) rotate(-20deg)}55%{opacity:1;transform:scale(.92) rotate(-6deg)}75%{transform:scale(1.04) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+.pvp-toast{position:fixed;left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 112px);z-index:320;width:max-content;max-width:calc(100% - 40px);padding:12px 22px;border-radius:999px;border:1px solid rgba(212,175,118,.45);background:linear-gradient(145deg,#F8EAE4,#F3DFD7 52%,#EFE2D6);color:#4A3533;font:italic 500 1.12rem/1.3 "Cormorant Garamond",Georgia,serif;text-align:center;box-shadow:0 14px 34px -14px rgba(74,53,51,.4);opacity:0;transform:translate(-50%,10px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.pvp-toast[hidden]{display:none}
+.pvp-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.pvp,.pvp-card,.pvp-toast,.pvp-slide,.pvp-slide.cur,.pvp-prog i::after{transition:none}.pvp-wax.stamp{animation:none;opacity:1;transform:rotate(-8deg)}}
 /* v43: the pop-up right after the PIN (CONFIG.missYou), "3rd of December - Sweater Day": a cozy oat-cream / toasted-caramel knit card
    with a stitched dashed inner border, a little knit sweater sitting on the top edge, two faint snowflakes, Caveat body, Cormorant
    italic titles, and on the last slide a gift box she taps to unwrap a sweater voucher. Warm colours only (prefix pv) */
@@ -1613,6 +1853,8 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
     <div class="hm-acts"><button id="anBtn" type="button"></button><button class="sky-btn" id="skyBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M3.5 16.5L8 9.5l5 3.5 7.5-8" opacity=".55"/><circle cx="3.5" cy="16.5" r="1.1" fill="currentColor"/><circle cx="8" cy="9.5" r="1.1" fill="currentColor"/><circle cx="20.5" cy="5" r="1.1" fill="currentColor"/><path d="M13 9.2l.8 2.9 2.9.9-2.9.9-.8 2.9-.8-2.9-2.9-.9 2.9-.9z" fill="currentColor" stroke="none"/></svg><span>Our Sky</span></button></div>
     <small id="anCap"></small>
   </div>
+  <!-- v44: "A Letter From Dodo", the way back to the letter page, first card on Home (CONFIG.letterFlow.homeCard) -->
+  <button class="dlc" id="dlcCard" type="button"><span class="dlc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></span><span class="dlc-tx"><b id="dlcTitle"></b><span id="dlcSub"></span></span><span class="dlc-go" aria-hidden="true">›</span></button>
   <!-- v42: "A little note for today", one of 30 short notes unlocks each day (CONFIG.dailyNotes). Built by JS -->
   <div class="dly" id="dlyWrap">
     <p class="dly-kick" id="dlyKick"></p>
@@ -1699,6 +1941,12 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
     <p class="ar-sub" id="arSub"></p>
     <button class="ar-toggle" id="arToggle" type="button" aria-expanded="false" aria-controls="arBody"></button>
     <div class="ar-body" id="arBody" hidden>
+    <!-- v44: every earlier pop-up, opened again in its original look (CONFIG.popupArchive). Built by JS -->
+    <div class="rpa" id="rpaWrap">
+      <p class="rpa-title" id="rpaTitle"></p>
+      <p class="rpa-sub" id="rpaSub"></p>
+      <div class="rpa-list" id="rpaList"></div>
+    </div>
   <p class="ar-step" id="arStep1"></p>
   <!-- v18: the earlier apology (video, voice note, letter, promises) as a regular card on Home; it no longer pops up (CONFIG.reconcile) -->
   <div class="rc-home" id="rcHome">
@@ -2192,6 +2440,19 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
 </section>
 <section id="apology" class="stage page" hidden><article class="apology-page"><h2 class="script">Can we make this right? 💗</h2><p>I am truly sorry from the bottom of my heart. Seeing you upset hurts me deeply, especially knowing that my actions may have caused it. You are the most important person in my world, and I never want you to feel that your feelings do not matter.</p><p>I know loving you means more than saying beautiful things. It means listening to you, understanding how my actions affected you, and taking responsibility instead of making excuses. You deserved more care from me, and I am truly sorry that I hurt you. I may not always express myself well or make the right choices, but I want to learn from this and show you through my actions that I can do better.</p><p>You mean everything to me, and I care so much about your happiness and your smile. I don’t want to leave things unresolved while you’re hurting. Can we talk and try to figure this out together now, if you’re willing? I’ll listen and do my best to understand what you need.</p><section class="questions"><h3 class="script">Can you forgive me, at least for trying? 💗</h3><div class="choices"><button data-q="forgive" data-a="yes">Yes 💗</button><button data-q="forgive" data-a="no">No</button></div><p class="answer" id="forgiveAnswer" aria-live="polite"></p><h3 class="script">Do you still love me? 💞</h3><div class="choices"><button data-q="love" data-a="yes">Yes 💗</button><button data-q="love" data-a="no">No</button></div><p class="answer" id="loveAnswer" aria-live="polite"></p></section><img class="apology-photo" src="9.jpg" alt="A favorite memory of us together"><p>i love you to the moon and back marioumty. im truly sorry, hbibty.</p><p class="sign">With all my love 💗</p><div class="sweet-gift"><h3 class="script">A little something for you</h3><button id="chocoGift" type="button" aria-expanded="false"><span class="choco" aria-hidden="true">🍫</span><span>Open your chocolate gift</span></button><div id="ringReveal" hidden><svg class="ring-art" viewBox="0 0 220 180" role="img" aria-label="Cartoon silver ring with pink stones"><ellipse cx="110" cy="110" rx="37" ry="57" fill="none" stroke="#b9bcc5" stroke-width="13"/><ellipse cx="110" cy="110" rx="27" ry="48" fill="none" stroke="#fff" stroke-width="5"/><path d="M76 56Q110 43 144 56" fill="none" stroke="#aeb2bd" stroke-width="8" stroke-linecap="round"/><path d="M79 51L88 36M141 51L132 36" stroke="#aeb2bd" stroke-width="5"/><path d="M88 33l9-10 9 10-9 10zM112 33l9-10 9 10-9 10z" fill="#ff91b5" stroke="#dc638c" stroke-width="3"/><circle cx="97" cy="31" r="3" fill="#fff"/><circle cx="121" cy="31" r="3" fill="#fff"/></svg><p class="ring-caption">Here is your ring, baby 💍<br>I love you so much</p></div></div></article><button class="apology-back" type="button" id="backApology">‹ Back to your surprise</button></section>
 
+<!-- v44b: "A Letter From Dodo", a vintage handwritten journal (CONFIG.letterFlow.letter). She lands here right after the PIN (after video 1);
+     at the end of the last page a quiet "One last thing..." plays video 2, then the way to Home appears. Home is always one tap away -->
+<section id="dletter" class="stage page dl" hidden>
+  <div class="dl-top"><button class="dl-home" id="dlHome" type="button"><span aria-hidden="true">←</span><span id="dlHomeText"></span></button></div>
+  <p class="dl-kick" id="dlKick"></p>
+  <div class="dl-book" id="dlBook" aria-live="polite"></div>
+  <nav class="dl-nav" id="dlNav"><button class="dl-prev" id="dlPrev" type="button"></button><span class="dl-count" id="dlCount"></span><button class="dl-next" id="dlNext" type="button"></button></nav>
+  <div class="dl-final" id="dlFinal" hidden>
+    <button class="dl-last" id="dlLast" type="button"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></i><span id="dlLastText"></span></button>
+    <button class="dl-done" id="dlDone" type="button"></button>
+  </div>
+</section>
+
 <!-- v7: 11/11 • 11:11 Special Edition: dreamy backdrop, particles, shimmer wave, top pill, announcement modal -->
 <div id="elBg" aria-hidden="true"></div>
 <div id="elFx" aria-hidden="true"></div>
@@ -2319,6 +2580,56 @@ body:has(#ow:not([hidden])) #cfHint,body:has(#lb:not([hidden])) #cfHint{display:
 </div>
 <!-- v39: "Crash-to-Heart" intro right after the PIN (CONFIG.crashIntro). It sits above the four slides and fades out onto them;
      a tap anywhere skips it. Phrases, heart and caption are built by JS -->
+<!-- v44: the video pop-up right after the PIN (CONFIG.letterFlow): calm dark-warm blur, a softly rounded frame, "Continue" underneath.
+     playsinline so an iPhone plays it in place; it starts on the PIN tap itself and fades away by itself when the video ends -->
+<div class="lfv" id="lfv" hidden role="dialog" aria-modal="true" aria-label="A video for you">
+  <div class="lfv-frame" id="lfvFrame"><video id="lfvVideo" playsinline webkit-playsinline preload="metadata"></video></div>
+  <button class="lfv-skip" id="lfvSkip" type="button"></button>
+</div>
+<!-- v44: replay copy of the pop-up from the morning of 1 December (v36, warm blush-to-champagne card) (prefix pva), opened from the archive -->
+<div class="pva" id="pva" hidden role="dialog" data-replay="1" aria-modal="true" aria-label="I Miss You">
+  <article class="pva-card" id="pvaCard">
+    <div class="pva-top"><div class="pva-prog" id="pvaProg" aria-hidden="true"></div><span class="pva-count" id="pvaCount" aria-live="polite"></span></div>
+    <div class="pva-deck" id="pvaDeck"></div>
+    <nav class="pva-nav" id="pvaNav"><button class="pva-link" id="pvaBack" type="button"></button><button class="pva-link pva-next" id="pvaNext" type="button"></button><button class="pva-enter" id="pvaEnter" type="button" hidden></button></nav>
+  </article>
+</div>
+<!-- v44: replay copy of the pop-up from the night of 1 December (v38, kawaii card with the peeking bunny; played after the crash-to-heart intro) (prefix pvb), opened from the archive -->
+<div class="pvb" id="pvb" hidden role="dialog" data-replay="1" aria-modal="true" aria-label="I Miss You">
+  <article class="pvb-card" id="pvbCard">
+    <svg class="pvb-bun" viewBox="0 0 100 76" aria-hidden="true"><g stroke="#5B3B41" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="pvb-ear"><path d="M33 44C26 30 25 12 31 6C37 1 43 14 43 38" fill="#FFF8F1"/><path d="M34 36C31 26 31 15 33.5 11C36.5 9 39 18 39.5 34" fill="#F7B8C6" stroke="none"/></g><g class="pvb-ear r"><path d="M67 44C74 30 75 12 69 6C63 1 57 14 57 38" fill="#FFF8F1"/><path d="M66 36C69 26 69 15 66.5 11C63.5 9 61 18 60.5 34" fill="#F7B8C6" stroke="none"/></g><path d="M16 72C16 49 31 36 50 36C69 36 84 49 84 72" fill="#FFF8F1"/><circle cx="40" cy="55" r="2.8" fill="#5B3B41" stroke="none"/><circle cx="60" cy="55" r="2.8" fill="#5B3B41" stroke="none"/><circle cx="41" cy="54" r=".9" fill="#FFF4EC" stroke="none"/><circle cx="61" cy="54" r=".9" fill="#FFF4EC" stroke="none"/><ellipse cx="32" cy="61" rx="5.2" ry="3.2" fill="#F7A9B9" stroke="none" opacity=".85"/><ellipse cx="68" cy="61" rx="5.2" ry="3.2" fill="#F7A9B9" stroke="none" opacity=".85"/><path d="M46 59.5Q48 62.5 50 59.5Q52 62.5 54 59.5" fill="none" stroke-width="1.7"/><ellipse cx="29" cy="68.5" rx="8.5" ry="5.5" fill="#FFF8F1"/><ellipse cx="71" cy="68.5" rx="8.5" ry="5.5" fill="#FFF8F1"/><path d="M26 67.5v2.6M30.5 67.5v2.6M69.5 67.5v2.6M74 67.5v2.6" stroke-width="1.3"/><g transform="translate(66 30) rotate(18)"><path d="M0 0L-10 -7C-13 -2 -13 3 -10 7Z" fill="#E0475F"/><path d="M0 0L10 -7C13 -2 13 3 10 7Z" fill="#E0475F"/><circle r="3.4" fill="#D23F58"/></g></g></svg>
+    <svg class="pvb-stk st1" viewBox="0 0 24 26" aria-hidden="true"><g stroke="#5B3B41" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 25C6 22 2.5 16.5 3 11.5C3.4 8 6.6 6.4 12 6.4S20.6 8 21 11.5C21.5 16.5 18 22 12 25Z" fill="#E8566B"/><g fill="#FFE39A" stroke="none"><ellipse cx="8.6" cy="12" rx=".9" ry="1.2"/><ellipse cx="15.4" cy="12" rx=".9" ry="1.2"/><ellipse cx="12" cy="15.6" rx=".9" ry="1.2"/><ellipse cx="8.4" cy="17.6" rx=".9" ry="1.2"/><ellipse cx="15.6" cy="17.6" rx=".9" ry="1.2"/><ellipse cx="12" cy="21" rx=".9" ry="1.2"/></g><path d="M6.5 7.6Q9 3.6 12 6Q15 3.6 17.5 7.6Q12 9.8 6.5 7.6Z" fill="#9FD8B9"/><path d="M12 6V2.4" fill="none"/></g></svg><svg class="pvb-stk st2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.4 1.4-6.8L2.2 8.9l6.9-.8z" fill="#FFDA7B" stroke="#5B3B41" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="pvb-stk st3" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.5C5 16 0 11.6 0 6.6 0 2.9 2.9 0 6.5 0 8.9 0 10.9 1.3 12 3.2 13.1 1.3 15.1 0 17.5 0 21.1 0 24 2.9 24 6.6 24 11.6 19 16 12 21.5Z" fill="#A9CFEF" stroke="#5B3B41" stroke-width="1.6"/></svg>
+    <div class="pvb-top"><div class="pvb-prog" id="pvbProg" aria-hidden="true"></div><span class="pvb-count" id="pvbCount" aria-live="polite"></span></div>
+    <div class="pvb-deck" id="pvbDeck"></div>
+    <nav class="pvb-nav" id="pvbNav"><button class="pvb-link" id="pvbBack" type="button"></button><button class="pvb-link pvb-next" id="pvbNext" type="button"></button><button class="pvb-enter" id="pvbEnter" type="button" hidden></button></nav>
+  </article>
+</div>
+<!-- v44: replay copy of the pop-up from 2 December (v41, coquette card held by the little kitten) (prefix pvk), opened from the archive -->
+<div class="pvk" id="pvk" hidden role="dialog" data-replay="1" aria-modal="true" aria-label="I Miss You">
+  <article class="pvk-card" id="pvkCard">
+    <svg class="pvk-kit" viewBox="0 0 112 80" aria-hidden="true"><g stroke="#4E3439" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><g class="pvk-kh"><path d="M26 44L24 16Q25 10.5 30 13L45 29" fill="#FBE3D3"/><path d="M86 44L88 16Q87 10.5 82 13L67 29" fill="#FBE3D3"/><path d="M29.5 36L28.4 19.5L39.5 30.5Z" fill="#F4C3CE" stroke="none"/><path d="M82.5 36L83.6 19.5L72.5 30.5Z" fill="#F4C3CE" stroke="none"/><path d="M12 76C10 50 29 30 56 30C83 30 102 50 100 76" fill="#FBE3D3"/><path d="M51 33.5v5.5M56 32.5v7M61 33.5v5.5" stroke="#D99A82" stroke-width="2.2"/><path d="M18 56l7 1.5M17 62.5l7.5-.5M94 56l-7 1.5M95 62.5l-7.5-.5" stroke-width="1.2" opacity=".75"/><ellipse cx="43" cy="55" rx="2.9" ry="3.4" fill="#4E3439" stroke="none"/><ellipse cx="69" cy="55" rx="2.9" ry="3.4" fill="#4E3439" stroke="none"/><circle cx="44" cy="53.8" r="1" fill="#FFF4EC" stroke="none"/><circle cx="70" cy="53.8" r="1" fill="#FFF4EC" stroke="none"/><ellipse cx="33.5" cy="62" rx="5.5" ry="3.2" fill="#F2A8B8" stroke="none" opacity=".8"/><ellipse cx="78.5" cy="62" rx="5.5" ry="3.2" fill="#F2A8B8" stroke="none" opacity=".8"/><path d="M54 59.5h4l-2 2.4Z" fill="#E59AAE" stroke-width="1"/><path d="M52 63.5Q54 66 56 63.5Q58 66 60 63.5" fill="none" stroke-width="1.5"/><g transform="translate(56 27.5)"><path d="M0 0L-10.5 -6.5C-13.5 -2 -13.5 2.5 -10.5 6.5Z" fill="#C27B8B"/><path d="M0 0L10.5 -6.5C13.5 -2 13.5 2.5 10.5 6.5Z" fill="#C27B8B"/><path d="M-7 -2.5L-3 -.5M7 -2.5L3 -.5" stroke="#F4C3CE" stroke-width="1.1"/><circle r="3.2" fill="#B36A7B"/></g></g><ellipse cx="34" cy="73" rx="9" ry="6" fill="#FBE3D3"/><ellipse cx="78" cy="73" rx="9" ry="6" fill="#FBE3D3"/><path d="M30.5 72v2.8M35.5 72v2.8M74.5 72v2.8M79.5 72v2.8" stroke-width="1.2"/></g></svg>
+    <div class="pvk-top"><div class="pvk-prog" id="pvkProg" aria-hidden="true"></div><span class="pvk-count" id="pvkCount" aria-live="polite"></span></div>
+    <div class="pvk-deck" id="pvkDeck"></div>
+    <nav class="pvk-nav" id="pvkNav"><button class="pvk-link" id="pvkBack" type="button"></button><button class="pvk-link pvk-next" id="pvkNext" type="button"></button><button class="pvk-enter" id="pvkEnter" type="button" hidden></button></nav>
+  </article>
+</div>
+<!-- v44: replay copy of the pop-up from the Fresh Start pact of 30 November (v33-v35, six keepsake cards, finger signature and wax seal) (prefix pvp), opened from the archive -->
+<div class="pvp" id="pvp" hidden role="dialog" data-replay="1" aria-modal="true" aria-label="Our Fresh Start">
+  <article class="pvp-card" id="pvpCard">
+    <div class="pvp-prog" id="pvpProg" aria-hidden="true"></div>
+    <div class="pvp-meta"><span id="pvpDate"></span><span id="pvpCount" aria-live="polite"></span></div>
+    <div class="pvp-deck" id="pvpDeck">
+      <div class="pvp-box" id="pvpBox">
+        <div class="pvp-padw"><p class="pvp-label" id="pvpLabel"></p><canvas class="pvp-pad" id="pvpPad" role="img" aria-label="Signature pad"></canvas></div>
+        <div class="pvp-acts"><button class="pvp-btn pvp-clear" id="pvpClear" type="button"></button><button class="pvp-btn pvp-seal" id="pvpSeal" type="button" disabled></button></div>
+      </div>
+      <div class="pvp-foot" id="pvpFoot"><button class="pvp-link" id="pvpBack6" type="button"></button><button class="pvp-later" id="pvpLater" type="button" hidden></button></div>
+    </div>
+    <nav class="pvp-nav" id="pvpNav"><button class="pvp-link" id="pvpBack" type="button"></button><button class="pvp-link" id="pvpNext" type="button"></button></nav>
+    <svg class="pvp-wax" id="pvpWax" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="pvpWaxG" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#E6C3C0"/><stop offset=".55" stop-color="#C49A9A"/><stop offset="1" stop-color="#A27779"/></radialGradient></defs><path d="M95.7 50.0 L96.8 54.9 L94.0 59.4 L91.8 63.6 L90.8 68.2 L88.1 72.0 L84.3 74.9 L81.4 78.3 L78.5 81.6 L75.3 84.8 L72.9 89.6 L69.6 94.1 L64.3 94.0 L58.8 91.3 L54.3 90.9 L50.0 92.2 L45.5 92.8 L40.8 93.5 L35.8 93.7 L31.7 91.2 L27.9 88.2 L23.4 86.6 L19.7 83.6 L18.6 78.3 L17.3 73.8 L13.5 71.1 L9.3 68.1 L6.1 64.3 L3.7 59.8 L4.2 54.8 L7.7 50.0 L9.2 45.7 L7.9 41.1 L8.1 36.4 L10.4 32.4 L11.9 28.0 L13.1 23.2 L16.0 19.4 L19.6 16.2 L23.6 13.6 L28.9 13.4 L33.8 13.7 L37.1 10.3 L40.5 5.2 L45.1 3.4 L50.0 4.2 L54.7 5.2 L59.0 7.4 L63.0 10.0 L67.4 10.8 L71.9 12.0 L75.1 15.4 L78.6 18.2 L84.0 19.4 L88.5 22.0 L89.7 27.1 L89.7 32.3 L89.8 37.1 L89.8 41.5 L91.7 45.6Z" fill="url(#pvpWaxG)"/><circle cx="50" cy="50" r="31" fill="none" stroke="#D4AF76" stroke-width="1.5" opacity=".9"/><circle cx="50" cy="50" r="27" fill="none" stroke="#FBEFEA" stroke-width=".8" opacity=".45"/><path d="M50 63C40.5 56.6 35 51.8 35 45.6 35 41.5 38.2 38.4 42.1 38.4c3.2 0 5.9 1.8 7.9 4.6 2-2.8 4.7-4.6 7.9-4.6 3.9 0 7.1 3.1 7.1 7.2 0 6.2-5.5 11-14.9 17.4Z" fill="#F6E4D4" opacity=".88"/></svg>
+  </article>
+</div>
+<div class="pvp-toast" id="pvpToast" role="status" aria-live="polite" hidden></div>
 <div class="cth" id="cth" hidden aria-hidden="true">
   <span class="cth-bar" style="--t:18%;--h:7px;--d:.02s"></span><span class="cth-bar" style="--t:47%;--h:14px;--d:.12s"></span><span class="cth-bar" style="--t:73%;--h:5px;--d:.2s"></span>
   <p class="cth-msg" id="cthMsg"></p>
@@ -2424,16 +2735,17 @@ const CONFIG = {
   ],
   // The mp3 files live in the "songs" folder next to index.html, with exactly these names
   songs: [
-    // TEMPORARY FOR DEC 3 - REVERT DEFAULT TRACK WHEN REQUESTED: the first song is the one that starts on entry. To go back, delete the Heather line;
-    // the original default ("Zay Manty") is right below it. fallbackNext: if songs/heather.mp3 is missing, play the next song instead of an error
-    { title: "Heather", artist: "Conan Gray", file: "songs/heather.mp3", fallbackNext: true },
+    // v44: the first song (index 0) is the one that starts with the letter. fallbackNext: until songs/wehyati-khaliki.mp3 is uploaded, the next song plays instead
+    // start: the second the song begins from (71.6 = where Amr Diab starts singing "wehyati khaliki"); delete start to play it from the top
+    { title: "Wehyati Khaliki", artist: "Amr Diab", file: "songs/wehyati-khaliki.mp3", start: 71.6, fallbackNext: true },
     { title: "Zay Manty", artist: "Amr Diab", file: "songs/zay-manty.mp3" },
     { title: "Nefsy Ahebk", artist: "Cairokee", file: "songs/nefsy-ahebk.mp3" },
     { title: "Shoft Kalam", artist: "Marwan Pablo, Lege-Cy & Hatem Bas", file: "songs/Shoft kalam.mp3" },
     { title: "Habibty Malak", artist: "Amr Diab", file: "songs/Habibty malak.mp3" },
     { title: "Lovesong", artist: "Adele", file: "songs/Lovesong.mp3" },
     { title: "Helm Baeed", artist: "Mahmoud El Esseily", file: "songs/helm-baeed.mp3" },
-    { title: "Amarain", artist: "Amr Diab", file: "songs/amarain.mp3" }
+    { title: "Amarain", artist: "Amr Diab", file: "songs/amarain.mp3" },
+    { title: "Heather", artist: "Conan Gray", file: "songs/heather.mp3" }
   ],
   // Optional: your own sticker pictures (PNG with transparent background) in the "stickers" folder
   // ---- v3 extras: edit all the new text here ----
@@ -2610,7 +2922,7 @@ const CONFIG = {
   // pages = everything that belongs to the tab ("museum" = all museum rooms). Pages listed nowhere belong to the tab with rest: true.
   // A tab whose screen is a menu (Memories, Love Notes) shows one card for each part of the site in the "dock" list above that belongs to it.
   tabs: [
-    { icon: "🎀", label: "Home", page: "home" },
+    { icon: "🎀", label: "Home", page: "home", pages: ["home", "dletter"] },   // v44: the letter page belongs to Home
     { icon: "🖼️", label: "Memories", page: "memories", pages: ["memories", "museum", "us"], title: "Our Memories 🖼️", sub: "Every photo of us has a room here." },
     { icon: "🧸", label: "Comfort", page: "comfort" },
     { icon: "💌", label: "Love Notes", page: "notes", rest: true, title: "Love Notes 💌", sub: "Everything I wrote for you, all in one place.",
@@ -2714,6 +3026,75 @@ const CONFIG = {
     next: "Next \u2192",
     enter: "Enter Our Space"
   },
+  // ---- v44: after the PIN: video 1 in a calm pop-up -> "A Letter From Dodo" as handwritten journal pages -> at the end of the last page
+  //      a quiet "One last thing..." plays video 2 -> the way to Home. sound: true = the video has its own sound, so our song (CONFIG.songs[0])
+  //      steps aside while it plays and comes back for the letter; sound: false = the video plays muted and the song keeps going.
+  //      ratio = the video's width and height (the pop-up takes that shape). src: "" switches a video off ----
+  letterFlow: {
+    enabled: true,
+    intro: { src: "videos/letter-intro.mp4", sound: true, ratio: [1080, 1920] },   // "the little moments..." (Habibty Malak edit v2)
+    outro: { src: "videos/letter-outro.mp4", sound: true, ratio: [768, 576] },     // the one from 3:58 AM
+    skip: "Continue",
+    homeCard: { title: "A Letter From Dodo", subtitle: "Every word I need you to read, Mariam" },
+    letter: {
+      kicker: "A letter from Dodo",
+      pageLabel: "Page {n} of {total}",
+      greeting: "Mariam,",
+      pages: [                                     // each [...] is one journal page
+        [
+          "I've been sitting here trying to write this for so long and I honestly don't even know where to start, because my head won't stop spinning and my chest feels so heavy just thinking that I might actually lose you right now. I'm not writing this to make excuses for myself or to act like what I did wasn't that bad. It was bad. I messed up really badly and I hurt you, and knowing that you're upset and that your heart hurts because of me is genuinely the worst feeling I've ever felt in my whole life.",
+          "You're not crazy and you're not overreacting. You have every right to be this mad at me and to not even want to look at me right now. If I was in your place I'd be hurt too. I'm not gonna sit here with any ego or act stubborn and tell you \"this is just who I am, deal with it.\" No. I was 100% wrong, and I want to be 100% honest with you, not 99%. I hate myself for making you cry when I'm supposed to be the one person who protects you from everything. If I could take every single bit of pain you're feeling right now and put it all on myself just so you could feel okay again, walahy I'd do it in a second."
+        ],
+        [
+          "Please don't leave me. I'm literally begging you right now, please don't walk away from us. I don't care about pride and I don't care about looking weak, I only care about you. I know I don't have the right to ask you to forget what happened or act like nothing broke, and I'm not asking you to do that. Be mad at me for as long as you want. Take your space. Don't even talk to me normally until you feel ready. Punish me however you want, just please don't end this. Don't close the door on us and throw away everything we built together over these years because of my stupid mistake. I honestly can't even picture waking up tomorrow and you not being my Mimi anymore.",
+          "And walahy I'm not just saying sorry because I'm scared to lose you. I'm sorry because you never deserved to be hurt like this, especially not by me. What I really want you to believe is that I genuinely want to change from the inside, not just say nice words to make the fight end. If there's anything in me or in the way I act that hurts you even 1%, tell me and I want it gone. Changing something in my personality for your sake is literally nothing compared to what I'd do for you. I would say hadr in a heartbeat. Nothing in my ego or my habits is ever gonna be more important to me than your heart and seeing you safe and happy with me."
+        ],
+        [
+          "You know how I was before you. I was never good at sharing my life or talking about my feelings or letting anyone actually see who I am. Even the people closest to me don't know me half as much as you do. I only learned how to open up because of you. I grew up because of you. I was never this emotionally mature before you came into my life. I learned so much just to be with you and to be better for you, and I'm still ready to learn more, to do more, to give more, and to love you more every single day, cuz you've always been enough for me. You've always been more than enough.",
+          "I'm so, so, so in love with you, Mariam, and it's not even something I try to show anymore, it just shows on me without me even realizing it. Everyone around me can tell in five minutes, not just that I love you, but how much I love you. Even my own family knows that if something is for Mariam, I'd do it in a second without thinking twice. Even guys at uni that I've literally only known for two months swear by your name when they want something from me, and one of them straight up told me it was the first time he's ever seen someone love someone like this. And I never lied to you once when I said that if they put the whole world or every girl in the world on one side and put Mariam on the other, I'd pick you every single time with zero hesitation."
+        ],
+        [
+          "I genuinely don't know how to do normal life without you anymore. Nothing feels right when we're not okay. I keep wanting to text you about random dumb things in my day and then I remember we're like this and my chest just drops. Even on normal days at uni when we're completely fine, I miss you so much sometimes that I literally have to walk away from everyone and sit alone somewhere quiet just to catch my breath, because I feel like I can't breathe properly when you're not around. So imagine what it feels like right now when you're actually slipping away from me. Everything feels empty and wrong. I really can't function without my Mariam.",
+          "That's literally the whole reason I even made this website for you in the first place, and why I keep coming back to add our pics, our voice notes, and the songs that remind me of you. Cuz honestly sometimes a normal text just isn't enough for everything I feel for you, so I wanted us to have something that's just ours where all our memories stay. And it actually kills me that we're not okay right now after everything we've been through together."
+        ],
+        [
+          "You're not just my girlfriend. You're my family, my home, my safe place, my best friend, my favorite person on this entire earth. I love every single detail about you, even the tiny stuff you probably don't notice. I love your soul and how pure and kind your heart is. I love your eyes when you're happy, your cheeks, your laugh that fixes my whole mood in two seconds, all the little cute things you get excited about. I keep thinking about every late night we stayed up talking, every memory we made, every 11:11 where I never even had to think for a second about what to wish for because it was always just you. And it kills me thinking about all the things we still haven't done yet and the future we always talked about, where it's finally just me and you for real, no distance, no screens, no having to say goodnight from far away. I don't want any of that with anyone else. I only ever wanted it with you.",
+          "I know we're human and we mess up and hurt each other sometimes, just like families do. I get upset too sometimes, and there are things I keep inside and let go of because you're my family and I love you way too much to let anything come between us. There's just way too much real love between us, Mariam, and too much history and too many years of our hearts in this to let my mistake be the reason everything ends."
+        ],
+        [
+          "I'm not forcing you and I'm not rushing you at all. Take all the time you need to breathe and think. I'm only pouring all of this out right now because I don't know if this is the last time I get to tell you how much you mean to me or not, and deep down I'm praying so hard that it isn't the last time. Because I still have so much left to say to you, and so much love and so many feelings I need to share with you, and it physically hurts when I can't. Walahy I'm not lying about a single word I wrote here. You mean the world to me. You literally mean everything to me, and losing you feels like losing my whole life because I really don't know who I am without my Mimi.",
+          "Please Mariam... wehyati khaliki. Don't go. Don't let go of my hand completely. Stay with me, even if you're still hurting right now, and give me one chance to actually prove all of this with my actions and not just my words. Let me fix what I broke, let me make up for every tear I caused you, and let me spend every single day after this making sure I never hurt your heart like this again."
+        ]
+      ],
+      closing: ["Please stay.", "I love you to the moon and back. Always."],
+      signoff: "Your Dodo,\nAdham",
+      back: "\u2190 Back",
+      next: "Next page \u2192",
+      oneLast: "One last thing\u2026",
+      home: "Home",
+      explore: "Explore our home \u2192"
+    }
+  },
+  // ---- v44: inside the archive on Home, every earlier pop-up as a card that opens it again exactly as it first appeared (enabled: false = hide the list) ----
+  popupArchive: {
+    enabled: true,
+    title: "Every Pop-Up, Kept for You",
+    subtitle: "Tap any of them to open it again, exactly the way it first appeared",
+    items: [                                       // key: which pop-up; tone: [icon background, icon colour]
+      { key: "video",   icon: "play",    title: "The Little Moments",                          date: "December 5 \u00b7 before the letter", tone: ["#ECDDDF", "#6D3F4A"] },
+      { key: "video2",  icon: "play",    title: "One Last Thing",                              date: "December 5 \u00b7 after the letter",  tone: ["#E6DCCB", "#7E5E4E"] },
+      { key: "sweater", icon: "sweater", title: "3rd of December \u2014 Sweater Day",           date: "December 3",                  tone: ["#EFDCC8", "#A36647"] },
+      { key: "kitten",  icon: "kitten",  title: "December 2nd \u2014 Still the Exact Same Dodo", date: "December 2",                  tone: ["#F7DFE4", "#C27B8B"] },
+      { key: "bunny",   icon: "bunny",   title: "From My Heart",                               date: "The night of December 1st",   tone: ["#FCE3E9", "#C2485E"] },
+      { key: "morning", icon: "heart",   title: "My Promise to You",                           date: "The morning of December 1st", tone: ["#F3DFD7", "#B8846B"] },
+      { key: "pact",    icon: "seal",    title: "Our Fresh Start",                             date: "November 30",                 tone: ["#EFE2D6", "#A27779"] },
+      { key: "letter6", icon: "letter",  title: "The Six-Page Letter",                         date: "November 29",                 tone: ["#F3E6D8", "#9E7B56"] },
+      { key: "1111",    icon: "star",    title: "The 11:11 Letter",                            date: "November 11",                 tone: ["#E9E3F3", "#8A72B0"] }
+    ],
+    // the Fresh Start pact as it was on 30 November; signing it again only plays the seal (no email)
+    pact: { date: "November 30, 2026", counter: "{n} / {total}", back: "\u2190 Back", next: "Next \u2192", signLabel: "Sign with your finger to seal our new page, Mimi",
+            clear: "Clear", seal: "Seal & Open Our New Page", later: "Close", toast: "Our new chapter starts now, Mimi." }
+  },
   // ---- v42: "A little note for today" on Home: one note unlocks each day from start (YYYY-MM-DD, her phone's date); enabled: false = hide ----
   dailyNotes: {
     enabled: true,
@@ -2761,7 +3142,7 @@ const CONFIG = {
   },
   // ---- v43: "December 2nd" on Home, first of the letters above the archive: the 2 December kitten slides (the v41-v42 pop-up), word for word (enabled: false = hide it) ----
   decemberSecond: {
-    enabled: true,
+    enabled: false,                                    // v44: off; this pop-up now opens again in its original look from the archive
     title: "December 2nd \u2014 Still the Exact Same Dodo",
     subtitle: "Yesterday's letter, kept here for you",
     open: "Read it again",
@@ -2776,7 +3157,7 @@ const CONFIG = {
   },
   // ---- v41: "Previous Note" on Home, first of the letters above the archive: last night's four slides (the v37-v40 pop-up), word for word (enabled: false = hide it) ----
   previousNote: {
-    enabled: true,
+    enabled: false,                                    // v44: off; this pop-up now opens again in its original look from the archive
     title: "Previous Note \u2014 From My Heart",
     subtitle: "The night of December 1st, kept here for you",
     open: "Read my note",
@@ -2791,7 +3172,7 @@ const CONFIG = {
   },
   // ---- v37: "Earlier Today" on Home, above the Previous Letter: this morning's four slides (the v36 pop-up), word for word (enabled: false = hide it) ----
   earlierToday: {
-    enabled: true,
+    enabled: false,                                    // v44: off; this pop-up now opens again in its original look from the archive
     title: "Earlier Today \u2014 My Promise to You",
     subtitle: "Every word I meant on the morning of December 1st",
     open: "Read my promise",
@@ -2807,7 +3188,7 @@ const CONFIG = {
   // ---- v36: "Previous Letter" on Home, above the archive: the Fresh Start cards and the six-page letter that used to pop up, word for word
   //      (their text stays below in freshStart and welcomeBack; enabled: false = hide the section) ----
   previousLetter: {
-    enabled: true,
+    enabled: false,                                    // v44: off; this pop-up now opens again in its original look from the archive
     title: "Previous Letter \u2014 Everything I Meant to Say",
     subtitle: "So you can read it anytime you want",
     open: "Read the letter",
@@ -3505,7 +3886,7 @@ function press(k){
   msg.textContent = "";
   renderDots();
   if (entered.length !== CONFIG.pin.length) return;
-  if (entered === CONFIG.pin) setTimeout(unlock, 250);
+  if (entered === CONFIG.pin){ try { if (lfOn()) lfStart("intro", "pin"); } catch (e){} setTimeout(unlock, 250); }   // v44: the video starts on this very tap (iPhone autoplay)
   else {
     dotsEl.classList.add("shake");
     msg.textContent = "That’s not it. Try again.";
@@ -3551,6 +3932,10 @@ CONFIG.stickers.forEach((src, i) => {
 /* Music: floating Control Center, with two players so one song can melt into the next */
 const players = [new Audio(), new Audio()];
 players.forEach(a => { a.preload = "none"; a.setAttribute("playsinline", ""); });
+players.forEach(a => a.addEventListener("loadedmetadata", () => {   // v44c: jump to the song's start second as soon as it is known
+  const s = a._startAt; a._startAt = 0;
+  if (s && a.currentTime < s - 1) try { a.currentTime = s; } catch (e){}
+}));
 let audio = players[0];                 // the player that is "now playing"
 let cur = -1, srcTry = 0;
 /* iPhones ignore volume changes, so a crossfade there would just be two songs at once: detect it and switch instantly instead */
@@ -3565,6 +3950,8 @@ function loadTrack(i, k){
   const list = songSources(CONFIG.songs[i]);
   if (k >= list.length) return false;
   srcTry = k;
+  const st = +CONFIG.songs[i].start || 0;                         // v44c: a song can begin part-way in (CONFIG.songs[i].start)
+  audio._startAt = st;
   audio.src = list[k];
   return true;
 }
@@ -3624,8 +4011,9 @@ players.forEach(a => {
   a.onended = () => { if (a === audio) playTrack((cur + 1) % CONFIG.songs.length, true); };
   a.onerror = () => {
     if (a !== audio) return;
+    if (a._priming){ a._priming = false; return; }                // v44: the silent iPhone unlock on the PIN tap, not a real play
     if (cur >= 0 && loadTrack(cur, srcTry + 1)){ safePlay(audio); return; }
-    if (cur >= 0 && CONFIG.songs[cur].fallbackNext && CONFIG.songs.length > 1){ playTrack((cur + 1) % CONFIG.songs.length, true); return; }   // TEMPORARY FOR DEC 3 - REVERT DEFAULT TRACK WHEN REQUESTED
+    if (cur >= 0 && CONFIG.songs[cur].fallbackNext && CONFIG.songs.length > 1){ playTrack((cur + 1) % CONFIG.songs.length, true); return; }   // a song marked fallbackNext that is not uploaded hands over to the next one
     $("#note").textContent = "I couldn't find " + (cur >= 0 ? CONFIG.songs[cur].file : "this song") + ". Check that it is uploaded in the songs folder with exactly that name.";
   };
 });
@@ -3642,12 +4030,12 @@ function enterSite(){
   fx();
   $("#cc").hidden = false;
   document.body.classList.add("cc-on");
-  if (cur < 0 && !npOn()) playTrack(0, true);   // v16: with the apology theme on, our song waits until she enters the site
+  if (cur < 0 && !npOn() && !lfHold()) playTrack(0, true);   // v16: with the apology theme on, our song waits until she enters the site
   activate1111();                      // 11/11 special edition: theme shift, shimmer wave, announcement card
 }
 function unlock(){
   enterSite();
-  if (pvOn()){ if (!playCth(openPv)) openPv(); setTimeout(() => go(pages.indexOf($("#home"))), reduceMotion ? 0 : 2600); return; }   // v39: crash-to-heart intro, then the four slides; Home waits behind them
+  if (lfOn()){ lfStart("intro", "pin"); go(pages.indexOf($("#dletter"))); if (dlShow) dlShow(0, 0, true); if (!lfActive) lfSongStart(); return; }   // v44: straight to the letter (under the video pop-up when there is one); the 3rd of December slides no longer pop up
   if (npOn()){ openApologyPopup(); setTimeout(() => go(pages.indexOf($("#home"))), reduceMotion ? 0 : 2600); return; }   // v18: the new apology pop-up comes first, Home waits behind it (the earlier apology is a card on Home)
   if (CONFIG.pagesLetter && CONFIG.pagesLetter.autoOpen && (CONFIG.pagesLetter.everyVisit || !plSeen())) setTimeout(() => openPagesLetter(), 700);   // v14: the 5-page letter plays by itself after the PIN
 }
@@ -5854,7 +6242,7 @@ function closePv(){
   window.__pvShow = (i, dir) => {
     seen = 0; opens++;
     gifts.forEach(g => { g.open = false; g.w.classList.remove("open"); g.v.setAttribute("aria-hidden", "true"); });   // v43: wrapped again each time
-    track(opens === 1 ? "Startup slides opened after the PIN" : "Opened the startup slides again (Read My Letter Again)");
+    track("Opened the 3rd of December slides from the archive");
     show(i, dir);
   };
   back.onclick = () => show(at - 1, -1);
@@ -6551,6 +6939,439 @@ function arOpen(){ const b = $("#arBody"); return !!b && !b.hidden; }
   new MutationObserver(check).observe($("#home"), { attributes: true, attributeFilter: ["hidden"] });
 })();
 /* ===== END TEMPORARY WELCOME BACK THEME ===== */
+
+/* ============ v44b: "A Letter From Dodo" (CONFIG.letterFlow). PIN -> video 1 in a calm pop-up (started on the PIN tap itself, plays
+   inline, fades into page 1 when it ends) -> the handwritten journal, page by page -> a quiet "One last thing..." once she reaches the
+   end of the last page (or swipes past it) -> video 2 in the same pop-up -> the way to Home. Our song (CONFIG.songs[0]) steps aside
+   while a video with its own sound plays and comes back for the letter; with silent videos it plays the whole way through ============ */
+function lfOn(){ const L = CONFIG.letterFlow; return !!(L && L.enabled); }
+const lfBad = {};
+function lfVid(k){ const x = (CONFIG.letterFlow || {})[k]; return x && x.src ? x : null; }
+function lfVideoOn(k){ return lfOn() && !!lfVid(k || "intro") && !lfBad[k || "intro"] && !!document.getElementById("lfvVideo"); }
+let lfActive = false, lfWhich = "", lfMode = "", lfDucked = false, lfT = 0, lfAt = 0, lfAfter = null, dlShow = null;
+const lfTrack = t => { try { if (window.__trackEvent) window.__trackEvent(t); } catch (e){} };
+function lfHold(){ return lfActive && lfMode === "pin"; }
+function lfSongStart(){ try { audio._priming = false; if (cur < 0) playTrack(0, true); } catch (e){} }
+function lfPrime(){                                    // play + pause our song on the PIN tap, so the iPhone lets it start later by itself
+  try {
+    if (cur >= 0) return;
+    const a = audio; a._priming = true; a.src = songSources(CONFIG.songs[0])[0];
+    const p = a.play(); a.pause(); if (p && p.catch) p.catch(() => {});
+  } catch (e){}
+}
+function lfDuck(){                                     // our song steps aside for a video with its own sound
+  try {
+    if (cur < 0 || audio.paused) return;
+    lfDucked = true; const a = audio;
+    if (canFade) ramp(a, 0, 600, () => { a.pause(); a.volume = 1; }); else a.pause();
+  } catch (e){}
+}
+function lfUnduck(){                                   // ...and comes back softly afterwards
+  if (!lfDucked) return;
+  lfDucked = false;
+  try { const a = audio; clearInterval(a._ramp); if (canFade){ a.volume = 0; safePlay(a); ramp(a, 1, 1400); } else safePlay(a); } catch (e){}
+}
+function lfSrc(k){
+  const v = $("#lfvVideo"), x = lfVid(k), f = $("#lfvFrame");
+  if (!x) return;
+  if (v.dataset.k !== k){ v.dataset.k = k; v.src = x.src; }
+  const r = x.ratio || [9, 16];
+  f.style.setProperty("--arw", r[0]); f.style.setProperty("--arh", r[1]);
+}
+function lfStart(k, mode){                             // mode "pin": right after the PIN; "tap": "One last thing..." or the archive
+  if (!lfVideoOn(k)) return false;
+  if (lfActive) return true;
+  const x = lfVid(k), ov = $("#lfv"), v = $("#lfvVideo"), sound = x.sound !== false;
+  lfActive = true; lfWhich = k; lfMode = mode; lfAt = Date.now(); clearTimeout(lfT);
+  lfSrc(k);
+  if (mode === "pin"){ if (sound) lfPrime(); else lfSongStart(); }
+  else if (sound) lfDuck();
+  try { v.currentTime = 0; } catch (e){}
+  v.muted = !sound;
+  ov.hidden = false; ov.style.display = ""; ov.style.pointerEvents = "auto"; ov.classList.remove("out");
+  const p = v.play();
+  if (p && p.catch) p.catch(() => {                    // sound was blocked: play it muted, with our song over it
+    if (!lfActive || lfWhich !== k) return;
+    v.muted = true;
+    const q = v.play(); if (q && q.catch) q.catch(() => lfEnd("blocked"));
+    if (mode === "pin") lfSongStart(); else lfUnduck();
+  });
+  void ov.offsetWidth; ov.classList.add("on");
+  lfTrack((k === "intro" ? "Video 1" : "Video 2") + (mode === "pin" ? " opened right after the PIN" : lfMode === "tap" && dlOutroAsked ? " opened from \"One last thing\"" : " opened from the archive"));
+  return true;
+}
+let dlOutroAsked = false;
+function lfEnd(why){
+  if (!lfActive) return;
+  const k = lfWhich, mode = lfMode, ov = $("#lfv"), v = $("#lfvVideo"), name = k === "intro" ? "video 1" : "video 2";
+  lfActive = false; dlOutroAsked = false;
+  if (why === "error") lfBad[k] = true;
+  const secs = Math.round((Date.now() - lfAt) / 1000);
+  lfTrack(why === "ended" ? "Watched " + name + " to the end (" + secs + "s)" : why === "skip" ? "Tapped Continue on " + name + " after " + secs + "s" : name + " could not play (" + why + ")");
+  ov.classList.add("out");
+  if (mode === "pin") lfSongStart(); else lfUnduck();
+  clearTimeout(lfT);
+  lfT = setTimeout(() => { try { v.pause(); } catch (e){} ov.hidden = true; ov.style.display = "none"; ov.style.pointerEvents = "none"; ov.classList.remove("on", "out"); }, reduceMotion ? 0 : 900);
+  const f = lfAfter; lfAfter = null;
+  if (f) setTimeout(f, reduceMotion ? 0 : 600);
+}
+(function(){
+  const L = CONFIG.letterFlow, v = $("#lfvVideo"), letter = $("#dletter");
+  if (!lfOn()){ $("#dlcCard").hidden = true; return; }
+  const toLetter = () => go(pages.indexOf(letter)), toHome = () => go(pages.indexOf($("#home")));
+  /* the video pop-up */
+  v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  v.preload = "metadata";
+  if (lfVid("intro")) lfSrc("intro");
+  $("#lfvSkip").textContent = L.skip || "Continue";
+  $("#lfvSkip").onclick = () => lfEnd("skip");
+  v.addEventListener("ended", () => lfEnd("ended"));
+  v.addEventListener("error", () => { if (lfActive) lfEnd("error"); else if (v.dataset.k) lfBad[v.dataset.k] = true; });
+  $("#lfv").addEventListener("touchstart", e => e.stopPropagation(), { passive: true });
+  /* the journal */
+  const T = L.letter || {}, P = T.pages || [], N = P.length, book = $("#dlBook");
+  const prevB = $("#dlPrev"), nextB = $("#dlNext"), fin = $("#dlFinal"), last = $("#dlLast"), done = $("#dlDone");
+  $("#dlKick").textContent = T.kicker || "";
+  $("#dlHomeText").textContent = T.home || "Home";
+  prevB.textContent = T.back || "\u2190 Back";
+  nextB.textContent = T.next || "Next \u2192";
+  $("#dlLastText").textContent = T.oneLast || "One last thing\u2026";
+  done.textContent = T.explore || "Home \u2192";
+  let sign = null;
+  const els = P.map((paras, k) => {
+    const el = mk("article", "dl-pg");
+    el.setAttribute("aria-hidden", "true");
+    el.append(mk("p", "dl-no", (T.pageLabel || "{n} / {total}").replace("{n}", k + 1).replace("{total}", N)));
+    if (k === 0 && T.greeting) el.append(mk("h2", "dl-greet", T.greeting));
+    paras.forEach(t => el.append(mk("p", "dl-p", t)));
+    if (k === N - 1){
+      const end = mk("div", "dl-end"), cl = T.closing || [];
+      cl.forEach((t, i) => end.append(mk("p", i === 0 && cl.length > 1 ? "dl-plea" : "dl-moon", t)));
+      sign = mk("p", "dl-sign", T.signoff || "");
+      el.append(end, sign);
+    }
+    book.append(el);
+    return el;
+  });
+  let at = -1, endSeen = false, outroSeen = false, opened = 0;
+  const reveal = el => { el.hidden = false; void el.offsetWidth; el.classList.add("on"); };
+  function finalState(){
+    const canOutro = lfVideoOn("outro") && !outroSeen;
+    last.hidden = !canOutro; last.classList.toggle("on", canOutro && endSeen);
+    if (!canOutro && endSeen) reveal(done); else if (!outroSeen){ done.classList.remove("on"); done.hidden = true; }
+  }
+  function show(i, dir, quiet){
+    i = Math.max(0, Math.min(i, N - 1));
+    if (i === at) return;
+    const prev = els[at], nx = els[i];
+    if (prev){ prev.classList.remove("cur"); prev.setAttribute("aria-hidden", "true"); }
+    nx.style.setProperty("--dx", (dir > 0 ? 22 : dir < 0 ? -22 : 0) + "px");
+    nx.classList.add("cur"); nx.setAttribute("aria-hidden", "false");
+    at = i;
+    $("#dlCount").textContent = (T.pageLabel || "{n} / {total}").replace("{n}", at + 1).replace("{total}", N);
+    prevB.classList.toggle("off", at === 0); prevB.disabled = at === 0;
+    nextB.classList.toggle("off", at === N - 1); nextB.disabled = at === N - 1;
+    fin.hidden = at !== N - 1;
+    if (at === N - 1){
+      finalState();
+      if (!lfActive && lfVideoOn("outro")) lfSrc("outro");                 // video 2 starts loading while she reads the last page
+    }
+    if (!quiet){
+      const top = book.getBoundingClientRect().top + window.scrollY - 96;
+      if (window.scrollY > top + 4) window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+      lfTrack("Turned to page " + (at + 1) + " of " + N + " of the letter");
+    }
+  }
+  dlShow = show;
+  prevB.onclick = () => show(at - 1, -1);
+  nextB.onclick = () => show(at + 1, 1);
+  function playOutro(how){
+    if (!lfVideoOn("outro") || lfActive) return;
+    lfTrack("Opened the last video from the letter (" + how + ")");
+    dlOutroAsked = true;
+    lfAfter = () => {
+      outroSeen = true; last.classList.remove("on"); last.hidden = true; reveal(done);
+      setTimeout(() => { try { done.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); } catch (e){} }, 300);
+    };
+    if (!lfStart("outro", "tap")){ lfAfter = null; dlOutroAsked = false; outroSeen = true; finalState(); }
+  }
+  last.onclick = () => playOutro("\"" + (T.oneLast || "One last thing") + "\"");
+  done.onclick = () => { lfTrack("Went from the end of the letter to Home"); toHome(); };
+  $("#dlHome").onclick = () => { lfTrack("Went from the letter to Home (page " + (at + 1) + ")"); toHome(); };
+  /* swipe between pages (the site's own page swipe stays out of the letter); swiping past the last page opens video 2 */
+  let sx = 0, sy = 0, st = 0;
+  letter.addEventListener("touchstart", e => {
+    e.stopPropagation(); st = 0;
+    if (e.touches.length !== 1 || (e.target.closest && e.target.closest("button"))) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+  }, { passive: true });
+  letter.addEventListener("touchend", e => {
+    e.stopPropagation();
+    const t = e.changedTouches[0]; if (!t || !st) return;
+    const dx = t.clientX - sx, dy = t.clientY - sy, dt = Date.now() - st; st = 0;
+    if (dt > 800 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    if (dx < 0 && at === N - 1){ if (endSeen && last.classList.contains("on")) playOutro("swiped past the last page"); return; }
+    show(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  }, { passive: true });
+  window.addEventListener("keydown", e => {
+    if (letter.hidden || lfActive || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    if (document.querySelector(".pv:not([hidden]), .pva:not([hidden]), .pvb:not([hidden]), .pvk:not([hidden]), .pvp:not([hidden])")) return;
+    e.stopImmediatePropagation();
+    if (e.key === "ArrowRight") show(at + 1, 1); else show(at - 1, -1);
+  }, true);
+  show(0, 0, true);
+  /* the card on Home and "Read My Letter Again" both open the letter */
+  const H = L.homeCard || {};
+  $("#dlcTitle").textContent = H.title || "";
+  $("#dlcSub").textContent = H.subtitle || "";
+  $("#dlcCard").onclick = () => { lfTrack("Opened the letter from Home"); toLetter(); };
+  const again = $("#lpReplay");
+  if (again){ again.hidden = false; again.onclick = () => { lfTrack("Opened the letter (Read My Letter Again)"); toLetter(); }; }
+  /* how far she reads: the end of the last page brings out "One last thing..." */
+  new MutationObserver(() => { if (!letter.hidden && !opened) opened = Date.now(); }).observe(letter, { attributes: true, attributeFilter: ["hidden"] });
+  const seeEnd = () => {
+    if (endSeen || letter.hidden || at !== N - 1) return;
+    endSeen = true;
+    lfTrack("Reached the end of the letter (" + Math.round((Date.now() - (opened || Date.now())) / 1000) + "s after it opened)");
+    setTimeout(finalState, reduceMotion ? 0 : 700);
+  };
+  if (window.IntersectionObserver && sign) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) seeEnd(); }), { threshold: .9 }).observe(sign);
+  else endSeen = true;
+})();
+
+/* ============ v44: the archive's pop-up list (CONFIG.popupArchive). Each card opens that pop-up again in its original look:
+   the earlier slide decks are exact copies under their own prefixes (pva, pvb, pvk), the pact keeps its signature pad and wax
+   seal (pvp, no email on replay), the 3rd of December, the six-page letter, the 11:11 letter and the video use the real ones ============ */
+function rpDeck(P, cfg){
+  const root = document.getElementById(P);
+  if (!root || !cfg || !(cfg.slides || []).length) return null;
+  const U = CONFIG.missYou || {}, N = cfg.slides.length, g = s => document.getElementById(P + s);
+  const deck = g("Deck"), prog = g("Prog"), back = g("Back"), next = g("Next"), enter = g("Enter"), count = g("Count");
+  const slides = cfg.slides.map((s, k) => {
+    const el = mk("section", P + "-slide" + (k === N - 1 ? " last" : ""));
+    el.setAttribute("aria-hidden", "true");
+    el.append(mk("h2", P + "-title", s.title), mk("span", P + "-rule"));
+    String(s.text || "").split(/\n\n+/).forEach(t => el.append(mk("p", P + "-text", t)));
+    if (k === N - 1 && cfg.signoff) el.append(mk("p", P + "-sign", cfg.signoff));
+    deck.append(el); prog.append(mk("i"));
+    return el;
+  });
+  back.textContent = U.back || "\u2190 Back"; next.textContent = U.next || "Next \u2192"; enter.textContent = U.enter || "Enter Our Space";
+  let at = -1, closeT = 0;
+  function show(i, dir){
+    i = Math.max(0, Math.min(i, N - 1));
+    const prev = slides[at], nx = slides[i];
+    if (prev && prev !== nx){ prev.classList.remove("cur"); prev.setAttribute("aria-hidden", "true"); prev.style.transform = "translateX(" + (dir > 0 ? -18 : 18) + "px)"; }
+    nx.style.transition = "none"; nx.style.transform = "translateX(" + (dir > 0 ? 18 : dir < 0 ? -18 : 0) + "px)";
+    void nx.offsetWidth;
+    nx.style.transition = ""; nx.style.transform = "";
+    nx.classList.add("cur"); nx.setAttribute("aria-hidden", "false"); nx.scrollTop = 0;
+    at = i;
+    [...prog.children].forEach((b, k) => { b.classList.toggle("done", k < at); b.classList.toggle("cur", k === at); });
+    count.textContent = (U.counter || "{n} / {total}").replace("{n}", at + 1).replace("{total}", N);
+    root.setAttribute("aria-label", cfg.slides[at].title);
+    back.hidden = at === 0; next.hidden = at === N - 1; enter.hidden = at !== N - 1;
+  }
+  function open(){
+    clearTimeout(closeT);
+    root.hidden = false; root.style.display = ""; root.style.pointerEvents = "auto"; root.classList.remove("out");
+    slides.forEach(s => { s.classList.remove("cur"); s.setAttribute("aria-hidden", "true"); });
+    at = -1; show(0, 0);
+    void root.offsetWidth; root.classList.add("on");
+  }
+  function close(){
+    if (root.hidden) return;
+    root.classList.add("out");
+    closeT = setTimeout(() => { root.hidden = true; root.style.display = "none"; root.style.pointerEvents = "none"; root.classList.remove("on", "out"); }, reduceMotion ? 0 : 800);
+  }
+  back.onclick = () => show(at - 1, -1);
+  next.onclick = () => show(at + 1, 1);
+  enter.onclick = close;
+  let sx = 0, sy = 0, st = 0;
+  deck.addEventListener("touchstart", e => { if (e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); } }, { passive: true });
+  deck.addEventListener("touchend", e => {
+    const t = e.changedTouches[0]; if (!t || !st) return;
+    const dx = t.clientX - sx, dy = t.clientY - sy; st = 0;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) show(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  }, { passive: true });
+  root.addEventListener("touchstart", e => e.stopPropagation(), { passive: true });
+  window.addEventListener("keydown", e => {
+    if (root.hidden || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    e.stopImmediatePropagation();
+    if (e.key === "ArrowRight") show(at + 1, 1); else show(at - 1, -1);
+  }, true);
+  return { open, close };
+}
+/* the Fresh Start pact, replayed: the same six cards, signature pad and wax seal; sealing again sends nothing and saves nothing */
+const rpPact = (function(){
+  const F = Object.assign({}, CONFIG.freshStart || {}, (CONFIG.popupArchive || {}).pact || {});
+  const root = $("#pvp");
+  if (!root || !(F.slides || []).length) return null;
+  const track = t => { try { if (window.__trackEvent) window.__trackEvent(t); } catch (e){} };
+  const deck = $("#pvpDeck"), box = $("#pvpBox"), later = $("#pvpLater"), prog = $("#pvpProg"), N = F.slides.length;
+  const slides = F.slides.map((s, k) => {
+    const el = mk("section", "pvp-slide" + (k === N - 1 ? " last" : ""));
+    el.setAttribute("aria-hidden", "true");
+    el.append(mk("h2", "pvp-title", s.title), mk("span", "pvp-rule"), mk("p", "pvp-text", s.text));
+    if (k === N - 1){
+      if (F.signoff) el.append(mk("p", "pvp-sign", F.signoff));
+      el.append(box, $("#pvpFoot"));
+    }
+    deck.append(el); prog.append(mk("i"));
+    return el;
+  });
+  const back = $("#pvpBack"), next = $("#pvpNext"), back6 = $("#pvpBack6"), nav = $("#pvpNav");
+  back.textContent = back6.textContent = F.back || "\u2190 Back";
+  next.textContent = F.next || "Next \u2192";
+  let at = -1, openAt = 0, closeT = 0;
+  function show(i, dir){
+    i = Math.max(0, Math.min(i, N - 1));
+    const prev = slides[at], nx = slides[i];
+    if (prev && prev !== nx){ prev.classList.remove("cur"); prev.setAttribute("aria-hidden", "true"); prev.style.transform = "translateX(" + (dir > 0 ? -18 : 18) + "px)"; }
+    nx.style.transition = "none"; nx.style.transform = "translateX(" + (dir > 0 ? 18 : dir < 0 ? -18 : 0) + "px)";
+    void nx.offsetWidth;
+    nx.style.transition = ""; nx.style.transform = "";
+    nx.classList.add("cur"); nx.setAttribute("aria-hidden", "false"); nx.scrollTop = 0;
+    at = i;
+    [...prog.children].forEach((b, k) => b.classList.toggle("done", k <= at));
+    $("#pvpCount").textContent = (F.counter || "{n} / {total}").replace("{n}", at + 1).replace("{total}", N);
+    back.hidden = at === 0;
+    nav.hidden = at === N - 1;
+    if (at === N - 1) fit();
+  }
+  back.onclick = () => show(at - 1, -1);
+  next.onclick = () => show(at + 1, 1);
+  back6.onclick = () => show(at - 1, -1);
+  let sx = 0, sy = 0, st = 0;
+  deck.addEventListener("touchstart", e => { if (e.target.closest && e.target.closest(".pvp-pad")){ st = 0; return; } if (e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); } }, { passive: true });
+  deck.addEventListener("touchend", e => {
+    const t = e.changedTouches[0]; if (!t || !st) return;
+    const dx = t.clientX - sx, dy = t.clientY - sy; st = 0;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) show(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  }, { passive: true });
+  root.addEventListener("touchstart", e => e.stopPropagation(), { passive: true });
+  window.addEventListener("keydown", e => {
+    if (root.hidden || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    e.stopImmediatePropagation();
+    if (e.key === "ArrowRight") show(at + 1, 1); else show(at - 1, -1);
+  }, true);
+  $("#pvpLabel").textContent = F.signLabel || "";
+  const pad = $("#pvpPad"), ctx = pad.getContext("2d"), clear = $("#pvpClear"), seal = $("#pvpSeal"), wax = $("#pvpWax");
+  clear.textContent = F.clear || "Clear";
+  seal.textContent = F.seal || "Seal";
+  later.textContent = F.later || "Close";
+  let W = 0, H = 0, drawing = false, drawn = false, moves = 0, lx = 0, ly = 0, mx = 0, my = 0, sealing = false;
+  const INK = "#3B3032";
+  function fit(){
+    const r = pad.getBoundingClientRect();
+    if (!r.width || !r.height || drawn || (Math.round(r.width) === W && Math.round(r.height) === H)) return;
+    W = Math.round(r.width); H = Math.round(r.height);
+    const d = Math.min(window.devicePixelRatio || 1, 3);
+    pad.width = Math.round(r.width * d); pad.height = Math.round(r.height * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(pad);
+  window.addEventListener("resize", fit);
+  const pos = (x, y) => { const r = pad.getBoundingClientRect(); return [(x - r.left) * (W / r.width || 1), (y - r.top) * (H / r.height || 1)]; };
+  function down(x, y){
+    if (sealing) return;
+    if (!W) fit();
+    [lx, ly] = pos(x, y); mx = lx; my = ly; drawing = true;
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(lx, ly, 1.3, 0, Math.PI * 2); ctx.fill();
+  }
+  function move(x, y){
+    if (!drawing) return;
+    const [nx, ny] = pos(x, y), cx = (lx + nx) / 2, cy = (ly + ny) / 2;
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.lineCap = ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(mx, my); ctx.quadraticCurveTo(lx, ly, cx, cy); ctx.stroke();
+    mx = cx; my = cy; lx = nx; ly = ny;
+    if (++moves > 3 && !drawn){ drawn = true; seal.disabled = false; box.classList.add("inked"); }
+  }
+  function up(){
+    if (!drawing) return;
+    drawing = false;
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(lx, ly); ctx.stroke();
+  }
+  pad.addEventListener("touchstart", e => { e.preventDefault(); const t = e.touches[0]; down(t.clientX, t.clientY); }, { passive: false });
+  pad.addEventListener("touchmove", e => { e.preventDefault(); const t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: false });
+  pad.addEventListener("touchend", up);
+  pad.addEventListener("touchcancel", up);
+  pad.addEventListener("mousedown", e => down(e.clientX, e.clientY));
+  window.addEventListener("mousemove", e => { if (drawing) move(e.clientX, e.clientY); });
+  window.addEventListener("mouseup", up);
+  pad.addEventListener("contextmenu", e => e.preventDefault());
+  function wipe(){
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, pad.width, pad.height); ctx.restore();
+    drawn = false; moves = 0; seal.disabled = true; box.classList.remove("inked");
+  }
+  clear.onclick = () => { if (sealing) return; wipe(); W = H = 0; fit(); };
+  function close(){
+    if (root.hidden) return;
+    root.classList.add("out");
+    clearTimeout(closeT);
+    closeT = setTimeout(() => { root.hidden = true; root.style.display = "none"; root.style.pointerEvents = "none"; root.classList.remove("on", "out"); }, reduceMotion ? 0 : 800);
+  }
+  seal.onclick = () => {
+    if (!drawn || sealing) return;
+    sealing = true; seal.disabled = true; clear.disabled = true; back6.disabled = true; later.hidden = true;
+    track("Signed and sealed the Fresh Start Pact again (replay from the archive, " + Math.round((Date.now() - openAt) / 1000) + "s)");
+    wax.classList.remove("stamp"); void wax.getBoundingClientRect(); wax.classList.add("stamp");
+    setTimeout(() => {
+      close();
+      const t = $("#pvpToast");
+      t.textContent = F.toast || "";
+      t.hidden = false; void t.offsetWidth; t.classList.add("on");
+      setTimeout(() => { t.classList.remove("on"); setTimeout(() => { t.hidden = true; }, 700); }, 4200);
+    }, reduceMotion ? 400 : 1300);
+  };
+  later.onclick = () => { if (!sealing) close(); };
+  function open(){
+    clearTimeout(closeT);
+    $("#pvpDate").textContent = F.date || new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    sealing = false; wipe(); clear.disabled = false; back6.disabled = false; later.hidden = false; wax.classList.remove("stamp");
+    root.hidden = false; root.style.display = ""; root.style.pointerEvents = "auto"; root.classList.remove("out");
+    slides.forEach(s => { s.classList.remove("cur"); s.setAttribute("aria-hidden", "true"); });
+    at = -1; show(0, 0);
+    void root.offsetWidth; root.classList.add("on");
+    openAt = Date.now(); W = H = 0;
+  }
+  return { open };
+})();
+(function(){
+  const A = CONFIG.popupArchive, wrap = $("#rpaWrap");
+  if (!A || !A.enabled){ wrap.hidden = true; return; }
+  const track = t => { try { if (window.__trackEvent) window.__trackEvent(t); } catch (e){} };
+  const D = { morning: rpDeck("pva", CONFIG.earlierToday), bunny: rpDeck("pvb", CONFIG.previousNote), kitten: rpDeck("pvk", CONFIG.decemberSecond) };
+  const ACT = {
+    video:   [() => lfVideoOn("intro"), () => lfStart("intro", "tap")],
+    video2:  [() => lfVideoOn("outro"), () => lfStart("outro", "tap")],
+    sweater: [() => pvOn(), () => openPv()],
+    kitten:  [() => !!D.kitten, () => D.kitten.open()],
+    bunny:   [() => !!D.bunny, () => { if (!playCth(() => D.bunny.open())) D.bunny.open(); }],   // it first came after the crash-to-heart intro
+    morning: [() => !!D.morning, () => D.morning.open()],
+    pact:    [() => !!rpPact, () => rpPact.open()],
+    letter6: [() => npOn(), () => openApologyPopup()],
+    "1111":  [() => elEnabled(), () => open1111()]
+  };
+  const ICONS = {"play": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 8.4v7.2l6-3.6z\" fill=\"currentColor\" stroke=\"none\"/>", "sweater": "<path d=\"M8.5 4.5L3 8.5l2.4 3.2L7 10.6V20h10v-9.4l1.6 1.1L21 8.5l-5.5-4c-.8 1.3-2 2-3.5 2s-2.7-.7-3.5-2z\"/>", "kitten": "<path d=\"M5 20c-.8-4.6.2-8 2.2-10L6.5 4l4.3 3h2.4l4.3-3-.7 6c2 2 3 5.4 2.2 10z\"/><path d=\"M9.5 14h.01M14.5 14h.01\"/>", "bunny": "<path d=\"M9.3 10.5C7.4 7 7.4 3 9.1 2.6s2.4 3.6 2.4 7.6M14.7 10.5c1.9-3.5 1.9-7.5.2-7.9s-2.4 3.6-2.4 7.6\"/><path d=\"M5 21c0-6 3.1-10.5 7-10.5S19 15 19 21z\"/>", "heart": "<path d=\"M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z\"/>", "seal": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 16.2s-3.6-2.2-3.6-5.1A2 2 0 0 1 12 9.8a2 2 0 0 1 3.6 1.3c0 2.9-3.6 5.1-3.6 5.1z\"/>", "letter": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3.5 7l8.5 6.5L20.5 7\"/>", "star": "<path d=\"M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z\"/>"};
+  $("#rpaTitle").textContent = A.title || "";
+  $("#rpaSub").textContent = A.subtitle || "";
+  (A.items || []).forEach(it => {
+    const a = ACT[it.key];
+    if (!a || !a[0]()) return;
+    const b = mk("button", "rpa-item"); b.type = "button";
+    const ic = mk("span", "rpa-ic"), tone = it.tone || [];
+    ic.style.background = tone[0] || ""; ic.style.color = tone[1] || "";
+    ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + (ICONS[it.icon] || ICONS.heart) + "</svg>";
+    const tx = mk("span", "rpa-tx");
+    tx.append(mk("span", "rpa-t", it.title), mk("span", "rpa-d", it.date || ""));
+    b.append(ic, tx, mk("span", "rpa-go", "\u203a"));
+    b.onclick = () => { track("Replayed from the archive: " + it.title); a[1](); };
+    $("#rpaList").append(b);
+  });
+  if (!$("#rpaList").children.length) wrap.hidden = true;
+})();
 
 /* ============ v19: "Us — A Sweet Memory" voice note card on Home (text in CONFIG.cuteMemory) ============ */
 (function(){
