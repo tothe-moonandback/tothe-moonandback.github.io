@@ -1969,6 +1969,125 @@ body.warm-cozy-theme .mc-cal b{color:#3C2822}
 .pl4-link:active,.pl4-fold:active{transform:scale(.97)}
 @media (min-width:700px){.pl4-paper{--lh:36px;padding:64px 32px 36px 60px}.pl4-p{font-size:1.56rem}.pl4-sign{font-size:1.8rem}.pl4-no{top:22px;right:26px;font-size:1.3rem}}
 @media (max-width:360px){.pl4-paper{--lh:30px;padding:52px 14px 24px 44px}.pl4-p{font-size:1.14rem}.pl4-link,.pl4-fold{padding-left:12px;padding-right:12px;font-size:1.12rem}}
+/* v47: the 12/12 letter (CONFIG.letter1212) on the paper-letter page. The page gets the class v1212 while it is showing: ivory stationery
+   with a champagne-gold edge and a midnight-velvet glow around it, tiny four-point stars, a 12/12 stamp in the corner, progress dots */
+.pl4-dots{display:none;justify-content:center;gap:7px;margin:2px auto 0}
+.pl4-dots i{width:6px;height:6px;border-radius:3px;background:rgba(154,122,98,.3);transition:width .3s,background .3s}
+.pl4-dots i.on{width:18px;background:#B88A5A}
+#plKick:empty{display:none}
+.pl4p.v1212 .pl4-dots{display:flex}
+.pl4p.v1212 .pl4-stack,.pl4p.v1212 .dl-top,.pl4p.v1212 .pl4-nav,.pl4p.v1212 .pl4-dots{width:min(390px,100%)}
+.pl4p.v1212 .pl4-stack{isolation:isolate;margin-top:18px}
+.pl4p.v1212 .pl4-stack::before{content:"";position:absolute;inset:-16px -14px;z-index:-1;border-radius:36px;pointer-events:none;background:rgba(46,34,64,.5);filter:blur(22px)}
+.pl4p.v1212 .pl4-stack::after{content:"";position:absolute;inset:-38px -34px;z-index:-1;pointer-events:none;
+  background:radial-gradient(1.6px 1.6px at 6% 14%,rgba(240,214,160,.95),transparent),radial-gradient(1.3px 1.3px at 95% 6%,rgba(240,214,160,.85),transparent),
+  radial-gradient(1.8px 1.8px at 97% 52%,rgba(240,214,160,.9),transparent),radial-gradient(1.3px 1.3px at 3% 66%,rgba(240,214,160,.85),transparent),
+  radial-gradient(1.5px 1.5px at 18% 98%,rgba(240,214,160,.85),transparent),radial-gradient(1.3px 1.3px at 80% 97%,rgba(240,214,160,.8),transparent),
+  radial-gradient(1.2px 1.2px at 50% 2%,rgba(240,214,160,.8),transparent),radial-gradient(1.2px 1.2px at 99% 84%,rgba(240,214,160,.75),transparent)}
+.pl4p.v1212 .pl4-sheet{border-radius:22px;border-color:rgba(232,198,144,.42);background:#EFE3D2}
+.pl4p.v1212 .pl4-paper{--lh:31px;padding:62px 24px 30px 26px;border-radius:22px;border:1px solid rgba(232,198,144,.5);color:#3B2825;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 70% at 50% 0%,rgba(232,198,144,.16),transparent 60%),#F7EFE4;
+  box-shadow:inset 0 0 0 5px rgba(247,239,228,.9),inset 0 0 0 6px rgba(232,198,144,.32),inset 0 0 40px rgba(170,128,88,.12),0 0 0 1px rgba(232,198,144,.25),0 30px 60px -26px rgba(30,22,44,.75)}
+body.warm-cozy-theme .pl4p.v1212 .pl4-paper::before{content:"\2726";left:22px;top:20px;width:auto;height:auto;background:none;font:400 15px/1 serif;color:#C9A36A;letter-spacing:9px;opacity:.85}
+.pl4p.v1212 .pl4-paper::before{content:"\2726";position:absolute;left:22px;top:20px;font:400 15px/1 serif;color:#C9A36A;opacity:.85}
+.pl4p.v1212 .pl4-paper::after{content:"\2726  \2726";position:absolute;left:24px;bottom:14px;white-space:pre;font:400 9px/1 serif;color:#C9A36A;opacity:.7}
+.pl4p.v1212 .pl4-no{top:14px;right:16px;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;box-sizing:border-box;
+  border:1.5px dashed rgba(176,136,84,.55);box-shadow:inset 0 0 0 4px rgba(247,239,228,.9),inset 0 0 0 5px rgba(176,136,84,.3);background:rgba(232,198,144,.1);
+  font:600 .98rem/1 "Cormorant Garamond","Lora",serif;letter-spacing:.06em;color:rgba(140,100,60,.78);transform:rotate(9deg)}
+.pl4p.v1212 .pl4-no::before{content:"\2726";position:absolute;top:8px;left:50%;transform:translateX(-50%);font:400 7px/1 serif;color:rgba(176,136,84,.7)}
+.pl4p.v1212 .pl4-no::after{content:"\2726";position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font:400 7px/1 serif;color:rgba(176,136,84,.7)}
+.pl4p.v1212 .pl4-pages{background:repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--lh) - 1px),rgba(176,136,84,.16) calc(var(--lh) - 1px),rgba(176,136,84,.16) var(--lh))}
+.pl4p.v1212 .pl4-p{font-size:clamp(1.16rem,5vw,1.3rem);color:#3B2825}
+.pl4p.v1212 .pl4-sign{font-size:1.5rem;color:#3B2825}
+.pl4p.v1212 .pl4-fold{border-color:#A07A4E;background:linear-gradient(135deg,#C79A66,#9A6A48);box-shadow:0 10px 22px -12px rgba(60,40,60,.8),0 0 24px rgba(232,198,144,.35)}
+@media (min-width:700px){.pl4p.v1212 .pl4-stack,.pl4p.v1212 .dl-top,.pl4p.v1212 .pl4-nav,.pl4p.v1212 .pl4-dots{width:min(460px,100%)}
+  .pl4p.v1212 .pl4-paper{--lh:34px;padding:68px 32px 34px 34px}.pl4p.v1212 .pl4-p{font-size:1.42rem}.pl4p.v1212 .pl4-sign{font-size:1.7rem}}
+@media (max-width:360px){.pl4p.v1212 .pl4-paper{--lh:29px;padding:58px 16px 26px 18px}.pl4p.v1212 .pl4-p{font-size:1.08rem}.pl4p.v1212 .pl4-no{width:54px;height:54px;font-size:.86rem}}
+/* v47b: 12/12 night. #d12Sky = the dreamy midnight room behind the letter page (body.d12on while the 12/12 letter is showing; it fades,
+   so leaving the letter feels like the lights coming back up). #d12i = the intro after video 1: the lights dim over everything, the room
+   turns dreamy, "12/12" writes itself in gold ink, then lifts away onto the letter */
+#d12Sky{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s linear 1.4s;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 110%,#3A2838 0%,rgba(58,40,56,0) 60%),linear-gradient(180deg,#120E1C 0%,#1B1428 45%,#271C33 100%)}
+#d12Sky.on{opacity:1;visibility:visible;transition:opacity 1.6s ease}
+body.d12on #pletter{z-index:6}
+.pl4p.d12wait .dl-top,.pl4p.d12wait .pl4-stack,.pl4p.d12wait .pl4-dots,.pl4p.d12wait .pl4-nav{opacity:0;transition:opacity .9s ease}
+.d12-au{position:absolute;border-radius:50%;filter:blur(60px);opacity:.9;will-change:transform}
+.d12-au.a1{width:70vmax;height:46vmax;left:-18vmax;top:-12vmax;background:radial-gradient(closest-side,rgba(143,134,184,.6),transparent);animation:d12Drift 22s ease-in-out infinite alternate}
+.d12-au.a2{width:60vmax;height:44vmax;right:-20vmax;top:18vh;background:radial-gradient(closest-side,rgba(201,138,154,.52),transparent);animation:d12Drift 26s ease-in-out -8s infinite alternate-reverse}
+.d12-au.a3{width:64vmax;height:40vmax;left:12vw;bottom:-22vmax;background:radial-gradient(closest-side,rgba(232,198,144,.42),transparent);animation:d12Drift 30s ease-in-out -4s infinite alternate}
+@keyframes d12Drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
+.d12-st{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#F3E6C8;box-shadow:0 0 6px rgba(243,230,200,.8);opacity:.2;animation:d12Tw var(--d) ease-in-out var(--w) infinite}
+.d12-st.sp{width:auto;height:auto;background:none;box-shadow:none;font:400 var(--s)/1 serif;color:#F0D9A8;text-shadow:0 0 8px rgba(240,217,168,.8)}
+@keyframes d12Tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.d12-du{position:absolute;left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:rgba(240,214,160,.8);box-shadow:0 0 8px rgba(240,214,160,.7);animation:d12Up var(--d) linear var(--w) infinite;opacity:0}
+@keyframes d12Up{0%{opacity:0;transform:translate3d(0,0,0)}12%{opacity:.85}85%{opacity:.6}100%{opacity:0;transform:translate3d(var(--dx),-104vh,0)}}
+/* the letter page at night: the sheet glows like it is lit by a candle, everything around it turns soft gold */
+body.d12on .pl4p.v1212 .pl4-stack::before{inset:-26px -22px;border-radius:44px;background:radial-gradient(closest-side,rgba(232,198,144,.34),rgba(201,138,154,.14) 70%,transparent);filter:blur(18px)}
+body.d12on .pl4p.v1212 .pl4-paper{box-shadow:inset 0 0 0 5px rgba(247,239,228,.9),inset 0 0 0 6px rgba(232,198,144,.34),inset 0 0 40px rgba(170,128,88,.12),0 0 0 1px rgba(232,198,144,.45),0 0 46px rgba(232,198,144,.3),0 0 110px rgba(201,138,154,.18),0 40px 70px -30px rgba(6,4,10,.7)}
+body.d12on .pl4p.v1212 .pl4-sheet{background:#E9DCC9;border-color:rgba(232,198,144,.5);box-shadow:0 0 30px rgba(232,198,144,.12)}
+body.d12on #pletter .dl-home{background:rgba(36,26,48,.55);border-color:rgba(232,198,144,.42);color:#EADBC4;box-shadow:0 0 18px rgba(232,198,144,.12)}
+body.d12on #pletter .pl4-link{background:rgba(36,26,48,.55);border-color:rgba(232,198,144,.42);color:#F0E2C8}
+body.d12on #pletter .pl4-prev{background:none;border-color:transparent}
+body.d12on #pletter .pl4-dots i{background:rgba(232,198,144,.3)}
+body.d12on #pletter .pl4-dots i.on{background:#E8C690;box-shadow:0 0 8px rgba(232,198,144,.7)}
+body.d12on #pletter .pl4-fold{border-color:#E8C690;background:linear-gradient(135deg,#D9B07A,#A97C52);color:#1E1528;box-shadow:0 0 26px rgba(232,198,144,.45),0 12px 26px -12px rgba(6,4,10,.8)}
+body.d12on #wcMotes{opacity:0;transition:opacity 1s}
+/* v47c: at night the 12/12 sheets are midnight stationery: deep plum glass with a fine gold frame and star dust, faint gold rules,
+   champagne Cormorant italic in place of the pen, a glowing Allura initial on the first page and an Allura signature */
+body.d12on .pl4p.v1212 .pl4-paper{--lh:32px;padding:66px 26px 34px 28px;color:#F1E3C6;border:1px solid rgba(232,198,144,.5);outline:1px solid rgba(232,198,144,.22);outline-offset:-10px;
+  background:radial-gradient(1.2px 1.2px at 14% 22%,rgba(240,214,160,.55),transparent),radial-gradient(1px 1px at 78% 14%,rgba(240,214,160,.45),transparent),
+    radial-gradient(1.3px 1.3px at 88% 72%,rgba(240,214,160,.5),transparent),radial-gradient(1px 1px at 30% 86%,rgba(240,214,160,.4),transparent),
+    radial-gradient(1px 1px at 58% 46%,rgba(240,214,160,.3),transparent),radial-gradient(1.1px 1.1px at 8% 60%,rgba(240,214,160,.4),transparent),
+    radial-gradient(130% 60% at 50% -10%,rgba(232,198,144,.16),transparent 60%),radial-gradient(90% 60% at 100% 110%,rgba(201,138,154,.16),transparent 65%),
+    linear-gradient(165deg,rgba(48,36,70,.94) 0%,rgba(34,25,50,.95) 55%,rgba(28,20,40,.96) 100%);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(240,214,160,.22),inset 0 0 60px rgba(14,10,22,.55),0 0 0 1px rgba(14,10,22,.4),0 0 40px rgba(232,198,144,.2),0 0 120px rgba(143,134,184,.18),0 40px 70px -30px rgba(6,4,10,.8)}
+body.d12on .pl4p.v1212 .pl4-sheet{background:linear-gradient(165deg,rgba(40,30,58,.9),rgba(26,19,38,.92));border-color:rgba(232,198,144,.3);box-shadow:0 0 24px rgba(14,10,22,.4)}
+body.d12on .pl4p.v1212 .pl4-pages{background:repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--lh) - 1px),rgba(232,198,144,.1) calc(var(--lh) - 1px),rgba(232,198,144,.1) var(--lh))}
+body.d12on .pl4p.v1212 .pl4-p{font:italic 500 clamp(1.2rem,5.2vw,1.34rem)/var(--lh) "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;color:#F1E3C6;text-shadow:0 0 14px rgba(232,198,144,.16)}
+body.d12on .pl4p.v1212 .pl4-pg:first-child .pl4-p:first-child::first-letter{float:left;margin:4px 8px 0 -2px;font:400 3.5em/.82 "Allura",cursive;color:#E8C690;text-shadow:0 0 18px rgba(232,198,144,.55)}
+body.d12on .pl4p.v1212 .pl4-sign{font:400 2.15rem/var(--lh) "Allura",cursive;color:#E8C690;text-shadow:0 0 16px rgba(232,198,144,.45)}
+body.d12on .pl4p.v1212 .pl4-paper::before{color:#E8C690;text-shadow:0 0 10px rgba(232,198,144,.8);opacity:1}
+body.d12on .pl4p.v1212 .pl4-paper::after{color:#E8C690;text-shadow:0 0 8px rgba(232,198,144,.7);opacity:.9}
+body.d12on .pl4p.v1212 .pl4-no{color:#E8C690;border-color:rgba(232,198,144,.6);background:rgba(232,198,144,.07);box-shadow:inset 0 0 0 4px rgba(34,25,50,.9),inset 0 0 0 5px rgba(232,198,144,.3),0 0 18px rgba(232,198,144,.18);text-shadow:0 0 8px rgba(232,198,144,.5)}
+body.d12on .pl4p.v1212 .pl4-no::before,body.d12on .pl4p.v1212 .pl4-no::after{color:#E8C690}
+@media (min-width:700px){body.d12on .pl4p.v1212 .pl4-paper{--lh:36px;padding:72px 36px 38px 38px}body.d12on .pl4p.v1212 .pl4-p{font-size:1.5rem}body.d12on .pl4p.v1212 .pl4-sign{font-size:2.5rem}}
+@media (max-width:360px){body.d12on .pl4p.v1212 .pl4-paper{--lh:29px;padding:60px 18px 28px 20px}body.d12on .pl4p.v1212 .pl4-p{font-size:1.1rem}}
+/* the intro */
+#d12i{position:fixed;inset:0;z-index:330;display:grid;place-items:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;background:rgba(14,10,22,0)}
+#d12i[hidden]{display:none}
+#d12i.go{animation:d12Dim 2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes d12Dim{0%{background:rgba(14,10,22,0)}30%{background:rgba(14,10,22,.52)}40%{background:rgba(14,10,22,.4)}55%{background:rgba(14,10,22,.66)}100%{background:rgba(14,10,22,.86)}}
+#d12i .d12-room{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease}
+#d12i.dream .d12-room{opacity:1}
+#d12i .d12-vig{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 48%,transparent 40%,rgba(8,6,14,.7) 100%)}
+#d12i .d12-glow{position:absolute;left:50%;top:46%;width:min(120vw,900px);height:min(70vw,520px);transform:translate(-50%,-50%) scale(.6);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(232,198,144,.3),rgba(201,138,154,.14) 55%,transparent);filter:blur(10px);opacity:0;transition:opacity 1.6s ease,transform 3s cubic-bezier(.2,.8,.2,1)}
+#d12i.write .d12-glow{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#d12i .d12-mid{position:relative;display:grid;justify-items:center;gap:6px;width:min(560px,88vw);transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .9s ease}
+#d12i .d12-date{width:100%;height:auto;overflow:visible}
+#d12i .d12-date path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#d12i .d12-ink path{stroke:url(#d12Gold);stroke-width:9;stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+#d12i .d12-halo path{stroke:#E8C690;stroke-width:16;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);opacity:.35}
+#d12i.write .d12-date path{animation:d12Pen var(--t) cubic-bezier(.55,.1,.3,1) var(--w) forwards}
+@keyframes d12Pen{to{stroke-dashoffset:0}}
+#d12i .d12-halo{filter:blur(7px)}
+#d12i.shine .d12-halo{animation:d12Breathe 2.4s ease-in-out infinite}
+@keyframes d12Breathe{0%,100%{opacity:.75}50%{opacity:1}}
+#d12i .d12-sweep{opacity:0}
+#d12i.shine .d12-sweep{animation:d12Sweep 1.5s ease-in-out .1s forwards}
+@keyframes d12Sweep{0%{opacity:0;transform:translateX(-260px)}20%{opacity:.9}80%{opacity:.9}100%{opacity:0;transform:translateX(620px)}}
+#d12i .d12-pop{position:absolute;font:400 14px/1 serif;color:#F3DDA8;text-shadow:0 0 10px rgba(243,221,168,.9);opacity:0;transform:scale(.2)}
+#d12i.shine .d12-pop{animation:d12Pop 1.4s cubic-bezier(.2,.9,.2,1) var(--w) forwards}
+@keyframes d12Pop{40%{opacity:1;transform:scale(1.3) rotate(20deg)}100%{opacity:.75;transform:scale(1) rotate(45deg)}}
+#d12i .d12-cap{margin:0;font:italic 500 clamp(1.05rem,4.4vw,1.4rem)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;color:#EADBC4;opacity:0;transform:translateY(8px);transition:opacity 1.2s ease,transform 1.2s ease;text-shadow:0 0 14px rgba(232,198,144,.4)}
+#d12i.shine .d12-cap{opacity:1;transform:none}
+#d12i.lift .d12-mid{transform:translateY(-14vh) scale(.82);opacity:0}
+#d12i.lift{animation:none;background:rgba(14,10,22,.86);transition:background 1.3s ease .35s}
+#d12i.lift.open{background:rgba(14,10,22,0)}
+#d12i.lift .d12-room,#d12i.lift .d12-glow{opacity:0;transition:opacity 1.3s ease .35s}
+@media (prefers-reduced-motion:reduce){.d12-au,.d12-st,.d12-du{animation:none!important}.d12-st{opacity:.7}#d12i.write .d12-date path{animation-duration:.01s!important;animation-delay:0s!important}}
 @media (prefers-reduced-motion:reduce){.pl4p.lit .pl4-stack,.pl4-paper.turn-f,.pl4-paper.turn-b{animation:none}.pl4p.folding .pl4-stack{transform:none}}
 /* v46c: a lighter sprinkle of the roses & lilies under the warm theme */
 body.warm-cozy-theme .mc,body.warm-cozy-theme .hm-sur,body.warm-cozy-theme .dlc,body.warm-cozy-theme .dly,body.warm-cozy-theme .dp,body.warm-cozy-theme .mw,body.warm-cozy-theme .ar,body.warm-cozy-theme .apology-teaser,body.warm-cozy-theme .pw,body.warm-cozy-theme .qz{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Cg%20transform%3D%22translate%2840%2050%29%20rotate%28150%29%20scale%281%29%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%200C7-8%2019-9%2026-1C18%206%207%207%200%200Z%22%20fill%3D%22%238A9A86%22%2F%3E%3Cpath%20d%3D%22M2%200H22%22%20stroke%3D%22%236F806B%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2870%2036%29%20rotate%28-30%29%20scale%280.9%29%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%200C7-8%2019-9%2026-1C18%206%207%207%200%200Z%22%20fill%3D%22%238A9A86%22%2F%3E%3Cpath%20d%3D%22M2%200H22%22%20stroke%3D%22%236F806B%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2846%2044%29%20rotate%280%29%20scale%280.85%29%22%3E%3Cg%3E%3Cpath%20d%3D%22M0-21C13-21%2021-12%2021%200S12%2021%200%2021-21%2012-21%200-12-21%200-21Z%22%20fill%3D%22%23D9939F%22%2F%3E%3Cpath%20d%3D%22M-14%209C-18-2-12-14%200-15%22%20fill%3D%22none%22%20stroke%3D%22%23B66B7B%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M15-8C18%204%2012%2014%200%2015%22%20fill%3D%22none%22%20stroke%3D%22%23B66B7B%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M0-9C6-9%209-5%209%200S5%208%200%208-7%205-7%200-4-5%200-5%204-3%204%200%202%203%200%203%22%20fill%3D%22none%22%20stroke%3D%22%239E5567%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2888%2034%29%20rotate%2818%29%20scale%280.62%29%22%3E%3Cg%3E%3Cg%20transform%3D%22rotate%280%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%2860%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28120%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28180%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28240%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28300%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23B98A4E%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%200L-5-11%22%2F%3E%3Cpath%20d%3D%22M0%200L5-11%22%2F%3E%3Cpath%20d%3D%22M0%200L0-13%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23A8743C%22%3E%3Ccircle%20cx%3D%22-5%22%20cy%3D%22-12%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%22-12%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-14%22%20r%3D%221.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%223%22%20fill%3D%22%23E6C88F%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2896%2066%29%20rotate%280%29%20scale%280.4%29%22%3E%3Cg%3E%3Cpath%20d%3D%22M0-21C13-21%2021-12%2021%200S12%2021%200%2021-21%2012-21%200-12-21%200-21Z%22%20fill%3D%22%23D9939F%22%2F%3E%3Cpath%20d%3D%22M-14%209C-18-2-12-14%200-15%22%20fill%3D%22none%22%20stroke%3D%22%23B66B7B%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M15-8C18%204%2012%2014%200%2015%22%20fill%3D%22none%22%20stroke%3D%22%23B66B7B%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M0-9C6-9%209-5%209%200S5%208%200%208-7%205-7%200-4-5%200-5%204-3%204%200%202%203%200%203%22%20fill%3D%22none%22%20stroke%3D%22%239E5567%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") no-repeat right -10px top -10px/78px auto,linear-gradient(160deg,#FBF5EC 0%,#F8EFE2 55%,#EFE0CE 100%)}
@@ -2736,6 +2855,7 @@ body.warm-cozy-theme #wcMotes i.rs{top:-30px;bottom:auto;width:calc(20px * var(-
       <div class="pl4-pages" id="pl4Pages"></div>
     </article>
   </div>
+  <div class="pl4-dots" id="pl4Dots" aria-hidden="true"></div>
   <nav class="pl4-nav"><button class="pl4-link pl4-prev" id="pl4Prev" type="button"></button><button class="pl4-link pl4-next" id="pl4Next" type="button"></button><button class="pl4-fold" id="pl4Fold" type="button"></button></nav>
 </section>
 
@@ -3385,6 +3505,30 @@ const CONFIG = {
     ],
     signoff: "forever yours,\ndodo"
   },
+  // ---- v47: the 12/12 letter. Six paper pages right after video 1 (no titles, no page numbers: the text runs on from sheet to sheet,
+  //      progress dots underneath, a 12/12 stamp in the corner). The Dec 11 four-page letter above (paperLetter) is now a card in the archive.
+  //      enabled: false = the Dec 11 letter comes after video 1 again ----
+  letter1212: {
+    enabled: true,
+    stamp: "12/12",
+    intro: { date: "12/12", caption: "a letter, written for tonight" },   // v47b: after video 1 the lights dim and this date writes itself, then the letter
+    night: true,                                                           // v47b: the dreamy midnight room around the letter (false = the warm page)
+    prev: "\u2190 Previous Page",
+    next: "Next Page \u2192",
+    fold: "Enter Our Space",
+    kicker: "",
+    home: "Home",
+    homeCard: { title: "Our 12/12 Letter", subtitle: "Six pages I wrote for you tonight, Mimi" },
+    pages: [
+      "My Mimi, the moment the clock turned to 12/12 tonight, I found myself sitting quietly and thinking about everything we have built together\u2014not just as a couple, but as two people who truly grew up side by side. Looking back at the past few years, I realize how much you have quietly reshaped my entire life just by being yourself. Before you, I used to rush through days without really noticing the small things, yet somehow you taught me how to slow down, how to care deeply, and how to appreciate the simple warmth of having someone who genuinely gets me. You didn't just walk into my life; you gave it a real direction and a reason to feel grateful every single morning.",
+      "What amazes me the most about us is how effortless it feels to simply exist around you. You are the only person in this entire world I can be completely unfiltered with\u2014no pretending, no hiding how my day actually went, and no pressure to be anything other than who I really am. Whether we are laughing over the most random things or sitting in complete silence, being next to you feels like taking a deep breath after a long, exhausting day. You have become my safest place, the person whose voice immediately lowers my stress, and the one human being I trust with every corner of my heart.",
+      "Loving you has also made me want to become a much stronger, calmer, and better version of myself\u2014not because you ever asked me to change, but because having someone as genuine, soft-hearted, and rare as you makes me want to be the kind of man who always shows up for you properly. Every goal I chase, every late night I push through, and every step I try to take forward in my life has you right at the center of it. I want to build a life where you always feel protected, respected, cherished, and proud of the person standing beside you.",
+      "I care about every tiny detail of your world, Mimi\u2014the things that make you excited, the little worries you try to keep to yourself, and the moments when you just need someone to listen without trying to fix everything right away. Seeing you genuinely happy or hearing that specific laugh of yours is honestly my favorite reward in this entire life. You have a kindness and a warmth in your soul that makes everyone around you feel lighter, and the fact that I get to be the one you share your heart with still feels like the biggest blessing God has ever given me.",
+      "Honestly, I don't want anything else out of this world except you. People spend their whole lives chasing endless things, thinking happiness is always somewhere far ahead, yet I already found everything I could ever ask for right here in you. I genuinely cannot imagine waking up to a life where you aren't my first thought, or going through a week without sharing all my random stories with you first. You have woven yourself so deeply into who I am that a future without you doesn't even exist in my mind.",
+      "So tonight on 12/12, instead of wishing for anything new, I am just thanking God that you are already mine. You are truly the best thing that has ever happened to me, and I promise to keep choosing you, growing for you, and standing right beside you through every season of our lives. No matter how much time passes or how busy life gets, my heart will always belong to you\u2014completely, patiently, and forever."
+    ],
+    signoff: "Forever yours,\nDodo"
+  },
   // ---- v46: "Our Polaroid Wall" on Home (the photos themselves are listed in POLAROID_PHOTOS at the very top of this script) ----
   polaroidWall: {
     enabled: true,
@@ -3488,6 +3632,7 @@ const CONFIG = {
     title: "Every Pop-Up, Kept for You",
     subtitle: "Tap any of them to open it again, exactly the way it first appeared",
     items: [                                       // key: which pop-up; tone: [icon background, icon colour]
+      { key: "paperletter", icon: "letter", title: "My Letter to You \u2014 Four Little Pages", date: "December 11 \u00b7 four handwritten pages", tone: ["#F3E6D6", "#9A6A48"] },
       { key: "dodoletter", icon: "letter", title: "A Letter From Dodo \u2014 The Journal Pages", date: "December 5 \u00b7 six handwritten pages", tone: ["#F1E4D2", "#8C5A3C"] },
       { key: "video",   icon: "play",    title: "The Little Moments",                          date: "December 5 \u00b7 before the letter", tone: ["#ECDDDF", "#6D3F4A"] },
       { key: "dec5",    icon: "rose",    title: "December 5th \u2014 First Letter & Flowers",   date: "December 5",                  tone: ["#F4E2E4", "#C87A8A"] },
@@ -7589,24 +7734,132 @@ function fl5Maybe(){
 /* ============ v46d: the 4-page paper letter as a page of its own (#pletter, CONFIG.paperLetter), prefix pl4, laid out like "A Letter From
    Dodo": Home button and a small kicker above, real stationery sheets (no titles, the handwriting runs on from one to the next), Previous /
    Next under the sheet, "Fold & Enter Our Space" on the last one folds it away onto Home. The letter card on Home opens it again ============ */
-function plOn(){ const P = CONFIG.paperLetter; return !!(P && P.enabled && (P.pages || []).length && document.getElementById("pletter")); }
+/* ============ v47b: 12/12 night. The dreamy room behind the 12/12 letter (#d12Sky, follows the letter page by itself) and the intro after
+   video 1 (#d12i): the lights dim, the room turns dreamy, "12/12" writes itself in gold, then lifts away onto the letter. Tap skips ============ */
+const d12 = (function(){
+  const L = CONFIG.letter1212 || {};
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function stars(box, n, dust){
+    for (let k = 0; k < n; k++){
+      const i = document.createElement("i"), sp = k % 7 === 0;
+      i.className = "d12-st" + (sp ? " sp" : "");
+      if (sp) i.textContent = "\u2726";
+      i.style.setProperty("--x", rnd(2, 98).toFixed(1) + "%"); i.style.setProperty("--y", rnd(2, 96).toFixed(1) + "%");
+      i.style.setProperty("--s", (sp ? rnd(9, 14) : rnd(1.4, 3)).toFixed(1) + "px");
+      i.style.setProperty("--d", rnd(2.6, 5.5).toFixed(2) + "s"); i.style.setProperty("--w", (-rnd(0, 5)).toFixed(2) + "s");
+      box.append(i);
+    }
+    for (let k = 0; k < dust; k++){
+      const i = document.createElement("i"); i.className = "d12-du";
+      i.style.setProperty("--x", rnd(0, 100).toFixed(1) + "%"); i.style.setProperty("--s", rnd(2, 4.2).toFixed(1) + "px");
+      i.style.setProperty("--dx", rnd(-60, 60).toFixed(0) + "px");
+      i.style.setProperty("--d", rnd(12, 22).toFixed(1) + "s"); i.style.setProperty("--w", (-rnd(0, 22)).toFixed(1) + "s");
+      box.append(i);
+    }
+  }
+  function room(box){
+    ["a1", "a2", "a3"].forEach(c => { const d = document.createElement("div"); d.className = "d12-au " + c; box.append(d); });
+    stars(box, 46, 14);
+  }
+  /* the dreamy room behind the letter: on while the 12/12 letter is the page showing */
+  let sky = null;
+  function sync(){
+    const pg = document.getElementById("pletter");
+    const on = !!(L.night !== false && pg && !pg.hidden && pg.classList.contains("v1212"));
+    if (on && !sky){ sky = document.createElement("div"); sky.id = "d12Sky"; sky.setAttribute("aria-hidden", "true"); room(sky); document.body.append(sky); void sky.offsetWidth; }
+    if (sky) sky.classList.toggle("on", on);
+    document.body.classList.toggle("d12on", on);
+  }
+  const pg = document.getElementById("pletter");
+  if (pg) new MutationObserver(sync).observe(pg, { attributes: true, attributeFilter: ["hidden", "class"] });
+  /* the intro */
+  const PATHS = [
+    "M58 84C72 72 86 60 98 44L82 186",
+    "M128 88C126 52 188 36 200 76C208 106 168 140 122 188C152 180 196 178 222 184",
+    "M292 198C310 150 330 96 352 34",
+    "M398 84C412 72 426 60 438 44L422 186",
+    "M468 88C466 52 528 36 540 76C548 106 508 140 462 188C492 180 536 178 562 184",
+    "M70 226C190 212 330 210 552 222"
+  ];
+  const T = [[.62, 0], [.9, .5], [.5, 1.32], [.62, 1.76], [.9, 2.26], [1.1, 3.1]];
+  function intro(onOpen){
+    const track = t => { try { if (window.__trackEvent) window.__trackEvent(t); } catch (e){} };
+    const I = L.intro || {};
+    const el = document.createElement("div"); el.id = "d12i"; el.setAttribute("role", "img"); el.setAttribute("aria-label", I.date || "12/12");
+    const r = document.createElement("div"); r.className = "d12-room"; room(r);
+    const v = document.createElement("div"); v.className = "d12-vig";
+    const g = document.createElement("div"); g.className = "d12-glow";
+    const mid = document.createElement("div"); mid.className = "d12-mid";
+    const ps = (cls) => '<g class="' + cls + '">' + PATHS.map((d, k) => '<path d="' + d + '" style="--t:' + T[k][0] + 's;--w:' + T[k][1] + 's"/>').join("") + "</g>";
+    mid.innerHTML = '<svg class="d12-date" viewBox="0 0 620 250" aria-hidden="true"><defs><linearGradient id="d12Gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E2B8"/><stop offset=".5" stop-color="#E8C690"/><stop offset="1" stop-color="#C99A66"/></linearGradient>' +
+      '<linearGradient id="d12Sw" x1="0" x2="1"><stop offset="0" stop-color="#FFF1D6" stop-opacity="0"/><stop offset=".5" stop-color="#FFF1D6" stop-opacity=".9"/><stop offset="1" stop-color="#FFF1D6" stop-opacity="0"/></linearGradient>' +
+      '<mask id="d12Mask" maskUnits="userSpaceOnUse" x="0" y="0" width="620" height="250">' + PATHS.slice(0, 5).map(d => '<path d="' + d + '" fill="none" stroke="#FFF1D6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>').join("") + '</mask></defs>' +
+      ps("d12-halo") + ps("d12-ink") + '<g mask="url(#d12Mask)"><rect class="d12-sweep" x="0" y="20" width="120" height="190" fill="url(#d12Sw)"/></g></svg>' +
+      '<span class="d12-pop" style="left:2%;top:4%;--w:.05s">\u2726</span><span class="d12-pop" style="right:1%;top:10%;--w:.3s;font-size:18px">\u2726</span>' +
+      '<span class="d12-pop" style="left:47%;top:-6%;--w:.5s;font-size:10px">\u2726</span><span class="d12-pop" style="right:8%;bottom:28%;--w:.7s;font-size:11px">\u2726</span>' +
+      '<p class="d12-cap"></p>';
+    mid.querySelector(".d12-cap").textContent = I.caption || "";
+    el.append(r, v, g, mid); document.body.append(el);
+    /* stroke lengths for the pen */
+    mid.querySelectorAll(".d12-date g path").forEach(p => { let l = 600; try { l = Math.ceil(p.getTotalLength()) + 2; } catch (e){} p.style.setProperty("--l", l); });
+    const tm = []; let done = false;
+    const at = (ms, f) => tm.push(setTimeout(f, ms));
+    function reveal(skipped){
+      if (done) return; done = true; tm.forEach(clearTimeout);
+      if (skipped) track("12/12 intro: tapped to skip");
+      el.classList.add("lift");
+      setTimeout(() => { el.classList.add("open"); try { onOpen && onOpen(); } catch (e){} }, 520);
+      setTimeout(() => el.remove(), 2100);
+    }
+    el.addEventListener("click", () => reveal(true));
+    void el.offsetWidth;
+    if (reduceMotion){ el.classList.add("go", "dream", "write", "shine"); at(2600, () => reveal(false)); return; }
+    el.classList.add("go");
+    at(1300, () => el.classList.add("dream"));
+    at(2300, () => el.classList.add("write"));
+    at(2300 + 4300, () => el.classList.add("shine"));
+    at(2300 + 4300 + 2600, () => reveal(false));
+    track("12/12 intro: the lights dimmed and 12/12 wrote itself");
+  }
+  return { intro, sync };
+})();
+
+/* v47: the page holds one of two letters: "1212" (CONFIG.letter1212, after video 1 and on the Home card, class v1212 on the page) or
+   "dec11" (CONFIG.paperLetter, the four pages from December 11, opened from the archive in their original look) */
+const PL_LETTERS = (function(){
+  const ok = L => !!(L && L.enabled && (L.pages || []).length);
+  const out = {};
+  if (ok(CONFIG.letter1212)) out["1212"] = CONFIG.letter1212;
+  if (CONFIG.paperLetter && (CONFIG.paperLetter.pages || []).length) out.dec11 = CONFIG.paperLetter;
+  return out;
+})();
+const PL_MAIN = PL_LETTERS["1212"] ? "1212" : (CONFIG.paperLetter && CONFIG.paperLetter.enabled && PL_LETTERS.dec11 ? "dec11" : "");
+function plOn(){ return !!(PL_MAIN && document.getElementById("pletter")); }
 const pl4Letter = (function(){
   if (!plOn()) return null;
-  const P = CONFIG.paperLetter, page = $("#pletter"), stack = $("#pl4Stack"), paper = $("#pl4Paper"), box = $("#pl4Pages"), N = P.pages.length;
+  const page = $("#pletter"), stack = $("#pl4Stack"), paper = $("#pl4Paper"), box = $("#pl4Pages"), dots = $("#pl4Dots");
   const prevB = $("#pl4Prev"), nextB = $("#pl4Next"), fold = $("#pl4Fold"), no = $("#pl4No");
   const track = t => { try { if (window.__trackEvent) window.__trackEvent(t); } catch (e){} };
-  $("#plKick").textContent = P.kicker || ""; $("#plHomeText").textContent = P.home || "Home";
-  prevB.textContent = P.prev || "\u2190 Previous Page"; nextB.textContent = P.next || "Next Page \u2192"; fold.textContent = P.fold || "Fold & Enter Our Space";
-  const els = P.pages.map((t, k) => {
-    const el = mk("section", "pl4-pg");
-    el.setAttribute("aria-hidden", "true");
-    String(t).split(/\n\n+/).forEach(s => el.append(mk("p", "pl4-p", s)));
-    if (k === N - 1 && P.signoff) el.append(mk("p", "pl4-sign", P.signoff));
-    box.append(el);
-    return el;
-  });
-  let at = -1, openedAt = 0, foldT = 0;
-  /* v46e: measure the tallest sheet (each one alone) and keep the paper that tall on every page */
+  let key = "", P = null, N = 0, els = [], at = -1, openedAt = 0, foldT = 0;
+  function load(k){
+    if (k === key) return;
+    key = k; P = PL_LETTERS[k]; N = P.pages.length; at = -1;
+    page.classList.toggle("v1212", k === "1212");
+    $("#plKick").textContent = P.kicker || ""; $("#plHomeText").textContent = P.home || "Home";
+    prevB.textContent = P.prev || "\u2190 Previous Page"; nextB.textContent = P.next || "Next Page \u2192"; fold.textContent = P.fold || "Fold & Enter Our Space";
+    box.textContent = ""; box.style.minHeight = "";
+    els = P.pages.map((t, n) => {
+      const el = mk("section", "pl4-pg");
+      el.setAttribute("aria-hidden", "true");
+      String(t).split(/\n\n+/).forEach(x => el.append(mk("p", "pl4-p", x)));
+      if (n === N - 1 && P.signoff) el.append(mk("p", "pl4-sign", P.signoff));
+      box.append(el);
+      return el;
+    });
+    dots.textContent = "";
+    if (P.stamp) for (let n = 0; n < N; n++) dots.append(document.createElement("i"));
+  }
+  /* v46e: only the current sheet is in the page; measure the tallest sheet (each one alone) and keep the paper that tall on every page */
   function fit(){
     if (page.hidden || !box.offsetWidth) return;
     box.style.minHeight = "";
@@ -7617,6 +7870,7 @@ const pl4Letter = (function(){
   function fitSoon(){ fit(); requestAnimationFrame(fit); setTimeout(fit, 450); setTimeout(fit, 1600); }
   window.addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); });
   try { if (document.fonts){ document.fonts.ready.then(fitSoon); document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", fitSoon); } } catch (e){}
+  const name = () => key === "1212" ? "12/12 letter" : "Dec 11 letter";
   function show(i, dir, quiet){
     i = Math.max(0, Math.min(i, N - 1));
     if (i === at) return;
@@ -7625,33 +7879,40 @@ const pl4Letter = (function(){
     nx.classList.add("cur"); nx.setAttribute("aria-hidden", "false");
     if (dir && !reduceMotion){ paper.classList.remove("turn-f", "turn-b"); void paper.offsetWidth; paper.classList.add(dir > 0 ? "turn-f" : "turn-b"); }
     at = i;
-    no.textContent = (P.pageLabel || "Page {n} of {total}").replace("{n}", at + 1).replace("{total}", N);
+    no.textContent = P.stamp ? P.stamp : (P.pageLabel || "Page {n} of {total}").replace("{n}", at + 1).replace("{total}", N);
+    [...dots.children].forEach((d, n) => d.classList.toggle("on", n === at));
     prevB.hidden = at === 0; nextB.hidden = at === N - 1; fold.hidden = at !== N - 1;
     fitSoon();
     if (!quiet){
       const top = stack.getBoundingClientRect().top + window.scrollY - 110;
       if (window.scrollY > top + 4) window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
-      track("Paper letter: turned to page " + (at + 1) + " of " + N);
+      track(name() + ": turned to page " + (at + 1) + " of " + N);
     }
   }
-  function open(why){
+  function open(why, k){
+    load(PL_LETTERS[k] ? k : PL_MAIN);
     clearTimeout(foldT); page.classList.remove("folding");
     openedAt = Date.now(); at = -1; show(0, 0, true);
     if (page.hidden) go(pages.indexOf(page)); else window.scrollTo(0, 0);
     fitSoon();
-    track("Paper letter opened (" + why + ")");
+    if (key === "1212" && why === "after video 1" && P.intro && d12){   // v47b: lights dim, 12/12 writes itself, then the sheet unfolds
+      page.classList.add("d12wait");
+      d12.intro(() => { page.classList.remove("d12wait", "lit"); void page.offsetWidth; page.classList.add("lit"); window.scrollTo(0, 0); fitSoon(); });
+    }
+    d12 && d12.sync();
+    track(name() + " opened (" + why + ")");
   }
   const toHome = () => go(pages.indexOf($("#home")));
   prevB.onclick = () => show(at - 1, -1);
   nextB.onclick = () => show(at + 1, 1);
   fold.onclick = () => {
-    track("Paper letter: tapped \"" + fold.textContent + "\" (" + Math.round((Date.now() - (openedAt || Date.now())) / 1000) + "s after it opened)");
+    track(name() + ": tapped \"" + fold.textContent + "\" (" + Math.round((Date.now() - (openedAt || Date.now())) / 1000) + "s after it opened)");
     if (reduceMotion){ toHome(); return; }
     page.classList.add("folding");
     clearTimeout(foldT);
     foldT = setTimeout(() => { toHome(); foldT = setTimeout(() => page.classList.remove("folding"), 600); }, 650);
   };
-  $("#plHome").onclick = () => { track("Paper letter: went Home from page " + (at + 1)); toHome(); };
+  $("#plHome").onclick = () => { track(name() + ": went Home from page " + (at + 1)); toHome(); };
   /* swipe between the sheets */
   let sx = 0, sy = 0, st = 0;
   stack.addEventListener("touchstart", e => {
@@ -7670,16 +7931,16 @@ const pl4Letter = (function(){
     e.stopImmediatePropagation();
     if (e.key === "ArrowRight") show(at + 1, 1); else show(at - 1, -1);
   }, true);
-  show(0, 0, true);
-  /* the letter card on Home and "Read My Letter Again" open this letter */
-  const H = P.homeCard || {}, card = $("#dlcCard");
+  load(PL_MAIN); show(0, 0, true);
+  /* the letter card on Home and "Read My Letter Again" open the main letter (12/12) */
+  const H = PL_LETTERS[PL_MAIN].homeCard || {}, card = $("#dlcCard");
   if (card){
     $("#dlcTitle").textContent = H.title || ""; $("#dlcSub").textContent = H.subtitle || "";
     card.hidden = false; card.onclick = () => open("from the letter card on Home");
   }
   const again = $("#lpReplay");
   if (again){ again.hidden = false; again.onclick = () => open("Read My Letter Again"); }
-  return { open };
+  return { open, has: k => !!PL_LETTERS[k] };
 })();
 let pl4Shown = false;
 function pl4Maybe(){
@@ -8128,6 +8389,7 @@ const rpPact = (function(){
     video:   [() => lfVideoOn("intro"), () => lfStart("intro", "tap")],
     video2:  [() => lfVideoOn("outro"), () => lfStart("outro", "tap")],
     dec5:    [() => !!fl5Deck, () => fl5Deck.open()],
+    paperletter: [() => !!(pl4Letter && pl4Letter.has("dec11")), () => pl4Letter.open("from the archive", "dec11")],   // v47: the Dec 11 four-page letter, kept here
     dodoletter: [() => lfOn(), () => { go(pages.indexOf($("#dletter"))); if (dlShow) dlShow(0, 0, true); window.scrollTo(0, 0); }],   // v46: the journal letter, kept here
     sweater: [() => pvOn(), () => openPv()],
     kitten:  [() => !!D.kitten, () => D.kitten.open()],
