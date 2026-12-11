@@ -8654,10 +8654,18 @@ window.__siteStarted = true;                                     // tells the er
 </script>
 </body>
 <script>
+  /* v47e: the "opened" email waits 10 seconds (or until she leaves the page, if that is sooner), so tapping "For Mimi" 5 times on
+     the PIN screen right after opening still stops it on a new phone or in the Home Screen app. The owner check runs when it sends */
   window.addEventListener("load", function () {
-    if (!sessionStorage.getItem("visit_notified")) {
+    if (sessionStorage.getItem("visit_notified")) return;
+    var fired = false, t = setTimeout(go, 10000);
+    document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") go(); });
+    window.addEventListener("pagehide", go);
+    function go(){
+      if (fired) return; fired = true; clearTimeout(t);
       sessionStorage.setItem("visit_notified", "true");
       fetch("https://api.web3forms.com/submit", {
+        keepalive: true,
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -8667,7 +8675,7 @@ window.__siteStarted = true;                                     // tells the er
           Device: navigator.userAgent,
           Screen: window.screen.width + "x" + window.screen.height
         })
-      });
+      })["catch"](function(){});
     }
   });
 </script>
