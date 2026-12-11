@@ -1952,9 +1952,10 @@ body.warm-cozy-theme .mc-cal b{color:#3C2822}
 @keyframes pl4TurnF{40%{transform:perspective(1400px) rotateY(-9deg) translateX(-6px)}}
 @keyframes pl4TurnB{40%{transform:perspective(1400px) rotateY(9deg) translateX(6px)}}
 .pl4-no{position:absolute;top:18px;right:20px;margin:0;font:600 1.16rem/1 "Caveat",cursive;color:#8C6A52;transform:rotate(-3deg)}
-.pl4-pages{display:grid;background:repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--lh) - 1px),rgba(140,108,84,.22) calc(var(--lh) - 1px),rgba(140,108,84,.22) var(--lh))}
-.pl4-pg{grid-area:1/1;visibility:hidden}
-.pl4-pg.cur{visibility:visible}
+.pl4-pages{display:block;background:repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--lh) - 1px),rgba(140,108,84,.22) calc(var(--lh) - 1px),rgba(140,108,84,.22) var(--lh))}
+/* v46e: only the current sheet is in the page at all (no stacking, so the pages can never draw on top of each other); JS keeps every sheet as tall as the longest */
+.pl4-pg{display:none}
+.pl4-pg.cur{display:block}
 .pl4-p{margin:0 0 var(--lh);font:500 clamp(1.22rem,5.3vw,1.4rem)/var(--lh) "Caveat","Patrick Hand",cursive;color:#3B2825;overflow-wrap:break-word}
 .pl4-p:last-child{margin-bottom:0}
 .pl4-sign{margin:var(--lh) 0 0;text-align:right;white-space:pre-line;font:600 1.55rem/var(--lh) "Caveat",cursive;color:#3B2825}
@@ -7605,6 +7606,17 @@ const pl4Letter = (function(){
     return el;
   });
   let at = -1, openedAt = 0, foldT = 0;
+  /* v46e: measure the tallest sheet (each one alone) and keep the paper that tall on every page */
+  function fit(){
+    if (page.hidden || !box.offsetWidth) return;
+    box.style.minHeight = "";
+    let tall = 0;
+    els.forEach(el => { const was = el.style.display; el.style.display = "block"; tall = Math.max(tall, el.offsetHeight); el.style.display = was; });
+    if (tall > 0) box.style.minHeight = tall + "px";
+  }
+  function fitSoon(){ fit(); requestAnimationFrame(fit); setTimeout(fit, 450); setTimeout(fit, 1600); }
+  window.addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); });
+  try { if (document.fonts){ document.fonts.ready.then(fitSoon); document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", fitSoon); } } catch (e){}
   function show(i, dir, quiet){
     i = Math.max(0, Math.min(i, N - 1));
     if (i === at) return;
@@ -7615,6 +7627,7 @@ const pl4Letter = (function(){
     at = i;
     no.textContent = (P.pageLabel || "Page {n} of {total}").replace("{n}", at + 1).replace("{total}", N);
     prevB.hidden = at === 0; nextB.hidden = at === N - 1; fold.hidden = at !== N - 1;
+    fitSoon();
     if (!quiet){
       const top = stack.getBoundingClientRect().top + window.scrollY - 110;
       if (window.scrollY > top + 4) window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
@@ -7625,6 +7638,7 @@ const pl4Letter = (function(){
     clearTimeout(foldT); page.classList.remove("folding");
     openedAt = Date.now(); at = -1; show(0, 0, true);
     if (page.hidden) go(pages.indexOf(page)); else window.scrollTo(0, 0);
+    fitSoon();
     track("Paper letter opened (" + why + ")");
   }
   const toHome = () => go(pages.indexOf($("#home")));
