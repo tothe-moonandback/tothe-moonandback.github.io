@@ -12,11 +12,26 @@
   var W3 = /api\.web3forms\.com/i, q = location.search || "";
   function has(k){ return new RegExp("[?&]" + k + "=1(&|$)").test(q); }
   var TEST = has("test"), pending = "";
-  function getOwner(){ try { return localStorage.getItem("owner_adham") === "true"; } catch (e){ return false; } }
-  function setOwner(on){ try { if (on) localStorage.setItem("owner_adham", "true"); else localStorage.removeItem("owner_adham"); } catch (e){} }
+  /* v47d: the owner mark lives in localStorage and in a cookie, either one is enough */
+  function getOwner(){
+    var ls = false, ck = false;
+    try { ls = localStorage.getItem("owner_adham") === "true"; } catch (e){}
+    try { ck = /(^|;\s*)owner_adham=1(;|$)/.test(document.cookie); } catch (e){}
+    if (ls !== ck){ try { if (ls) document.cookie = "owner_adham=1; max-age=34560000; path=/; SameSite=Lax"; else localStorage.setItem("owner_adham", "true"); } catch (e){} }
+    return ls || ck;
+  }
+  function setOwner(on){
+    try { if (on) localStorage.setItem("owner_adham", "true"); else localStorage.removeItem("owner_adham"); } catch (e){}
+    try { document.cookie = on ? "owner_adham=1; max-age=34560000; path=/; SameSite=Lax" : "owner_adham=; max-age=0; path=/; SameSite=Lax"; } catch (e){}
+  }
+  /* v47d: only the real site, opened by a person in a normal browser, ever sends. A copy on the laptop (localhost / a file), the browser
+     inside the Claude app and automated test browsers never do, even without ?adham=1 */
+  var REAL = /(^|\.)tothe-moonandback\.github\.io$/i.test(location.hostname || "");
+  var UA = navigator.userAgent || "";
+  var ROBOT = navigator.webdriver === true || / Claude\//.test(UA) || /HeadlessChrome|PhantomJS|Playwright/i.test(UA);
   if (has("adham")){ setOwner(true); pending = "Owner device saved — tracking disabled"; }
   else if (has("reset_owner")){ setOwner(false); pending = "Owner device cleared"; }
-  function blocked(){ return getOwner() && !TEST; }
+  function blocked(){ return (getOwner() || !REAL || ROBOT) && !TEST; }
   function tag(s){ s = String(s); return s.indexOf("[ADHAM TEST]") === 0 ? s : "[ADHAM TEST] " + s; }
   function retag(body){
     if (!TEST || !body) return body;
