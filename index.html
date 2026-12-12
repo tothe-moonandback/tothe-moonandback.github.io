@@ -2103,6 +2103,84 @@ body.d12on .pl4p.v1212 .pl4-no::before,body.d12on .pl4p.v1212 .pl4-no::after{col
 #d12i.lift.open{background:rgba(14,10,22,0)}
 #d12i.lift .d12-room,#d12i.lift .d12-glow{opacity:0;transition:opacity 1.3s ease .35s}
 @media (prefers-reduced-motion:reduce){.d12-au,.d12-st,.d12-du{animation:none!important}.d12-st{opacity:.7}#d12i.write .d12-date path{animation-duration:.01s!important;animation-delay:0s!important}}
+/* v48c: the reminder note's own look (class vnote): same midnight and gold, but no ruled lines, centered words, a crescent moon,
+   gold corner brackets, the first line in gold and a small star divider at the end of each page */
+body.d12on .pl4p.v1212.vnote .pl4-pages{background:none}
+body.d12on .pl4p.v1212.vnote .pl4-paper{padding:84px 30px 40px;text-align:center;
+  background:linear-gradient(#E8C690,#E8C690) 16px 16px/26px 1px no-repeat,linear-gradient(#E8C690,#E8C690) 16px 16px/1px 26px no-repeat,
+    linear-gradient(#E8C690,#E8C690) right 16px top 16px/26px 1px no-repeat,linear-gradient(#E8C690,#E8C690) right 16px top 16px/1px 26px no-repeat,
+    linear-gradient(#E8C690,#E8C690) 16px bottom 16px/26px 1px no-repeat,linear-gradient(#E8C690,#E8C690) 16px bottom 16px/1px 26px no-repeat,
+    linear-gradient(#E8C690,#E8C690) right 16px bottom 16px/26px 1px no-repeat,linear-gradient(#E8C690,#E8C690) right 16px bottom 16px/1px 26px no-repeat,
+    radial-gradient(1.2px 1.2px at 12% 30%,rgba(240,214,160,.55),transparent),radial-gradient(1px 1px at 86% 40%,rgba(240,214,160,.45),transparent),
+    radial-gradient(1.3px 1.3px at 90% 80%,rgba(240,214,160,.5),transparent),radial-gradient(1px 1px at 22% 90%,rgba(240,214,160,.4),transparent),
+    radial-gradient(1.1px 1.1px at 50% 60%,rgba(240,214,160,.25),transparent),
+    radial-gradient(60% 34% at 50% 0%,rgba(232,198,144,.2),transparent 70%),radial-gradient(70% 50% at 0% 100%,rgba(143,134,184,.22),transparent 70%),
+    radial-gradient(70% 50% at 100% 100%,rgba(201,138,154,.18),transparent 70%),
+    linear-gradient(180deg,rgba(38,28,58,.95) 0%,rgba(28,21,44,.96) 60%,rgba(22,16,34,.97) 100%)}
+body.d12on .pl4p.v1212.vnote .pl4-paper::before{content:"";top:26px;left:50%;right:auto;width:26px;height:26px;margin-left:-10px;border-radius:50%;background:none;font-size:0;
+  box-shadow:-7px 4px 0 0 #E8C690;filter:drop-shadow(0 0 8px rgba(232,198,144,.75));transform:rotate(-12deg);opacity:1}
+body.d12on .pl4p.v1212.vnote .pl4-paper::after{content:"\2726";top:30px;left:calc(50% + 24px);right:auto;bottom:auto;font:400 9px/1 serif}
+body.d12on .pl4p.v1212.vnote .pl4-p{text-align:center;font-size:clamp(1.24rem,5.4vw,1.38rem);line-height:1.62}
+body.d12on .pl4p.v1212.vnote .pl4-pg:first-child .pl4-p:first-child::first-letter{float:none;margin:0;font:inherit;color:inherit;text-shadow:inherit}
+body.d12on .pl4p.v1212.vnote .pl4-pg:first-child .pl4-p:first-child::first-line{color:#E8C690;text-shadow:0 0 14px rgba(232,198,144,.5)}
+body.d12on .pl4p.v1212.vnote .pl4-pg::after{content:"\2726  \00b7  \2726";display:block;margin:18px auto 0;white-space:pre;text-align:center;font:400 11px/1 serif;letter-spacing:.3em;color:#E8C690;opacity:.8;text-shadow:0 0 8px rgba(232,198,144,.6)}
+body.d12on .pl4p.v1212.vnote .pl4-sign{text-align:center}
+body.d12on .pl4p.v1212.vnote .pl4-no{top:12px;right:14px;gap:0;transform:rotate(8deg)}
+.pl4-no .pl4-nm{font:400 1.75rem/.8 "Allura",cursive;letter-spacing:0;margin-right:1px}
+.pl4-no .pl4-nd{font:600 .8rem/1 "Cormorant Garamond",serif;margin:0 2px;opacity:.85}
+.pl4-no .pl4-na{font:600 .86rem/1 "Cormorant Garamond",serif;letter-spacing:.04em}
+.pl4-no.big{display:flex!important;align-items:baseline;justify-content:center;padding-top:6px}
+@media (min-width:700px){body.d12on .pl4p.v1212.vnote .pl4-paper{padding:92px 44px 44px}body.d12on .pl4p.v1212.vnote .pl4-p{font-size:1.52rem;line-height:1.6}}
+@media (max-width:360px){body.d12on .pl4p.v1212.vnote .pl4-paper{padding:76px 20px 32px}body.d12on .pl4p.v1212.vnote .pl4-p{font-size:1.14rem}}
+/* v48: midnight-and-gold cards on Home (the 12/12 night look): the Polaroid wall and "Ask Dodo Anything" (prefix ad) */
+body.warm-cozy-theme #pwWrap,body.warm-cozy-theme .ad,#pwWrap,.ad{color:#F1E3C6;border:1px solid rgba(232,198,144,.45);outline:1px solid rgba(232,198,144,.16);outline-offset:-8px;
+  background:radial-gradient(1.3px 1.3px at 12% 14%,rgba(240,214,160,.7),transparent),radial-gradient(1px 1px at 84% 9%,rgba(240,214,160,.6),transparent),
+    radial-gradient(1.4px 1.4px at 93% 46%,rgba(240,214,160,.6),transparent),radial-gradient(1px 1px at 6% 62%,rgba(240,214,160,.55),transparent),
+    radial-gradient(1.2px 1.2px at 24% 92%,rgba(240,214,160,.55),transparent),radial-gradient(1px 1px at 70% 96%,rgba(240,214,160,.5),transparent),
+    radial-gradient(1px 1px at 52% 30%,rgba(240,214,160,.35),transparent),radial-gradient(1px 1px at 38% 70%,rgba(240,214,160,.35),transparent),
+    radial-gradient(90% 50% at 0% 0%,rgba(143,134,184,.32),transparent 70%),radial-gradient(80% 50% at 100% 100%,rgba(201,138,154,.24),transparent 70%),
+    radial-gradient(120% 60% at 50% -10%,rgba(232,198,144,.14),transparent 60%),linear-gradient(165deg,#30223F 0%,#221832 55%,#1A1328 100%);
+  box-shadow:0 24px 50px -26px rgba(20,14,34,.85),0 0 40px rgba(143,134,184,.2),0 0 24px rgba(232,198,144,.12)}
+#pwWrap::before,.ad::before{content:"\2726";position:absolute;left:18px;top:16px;font:400 14px/1 serif;color:#E8C690;text-shadow:0 0 10px rgba(232,198,144,.8);background:none;width:auto;height:auto}
+#pwWrap::after,.ad::after{content:"\2726";position:absolute;right:20px;bottom:16px;font:400 10px/1 serif;color:#E8C690;opacity:.8;text-shadow:0 0 8px rgba(232,198,144,.7);background:none;width:auto;height:auto}
+#pwWrap .pw-title,.ad-title{margin:0;font:400 clamp(2.1rem,9vw,2.6rem)/1.05 "Allura",cursive;color:#E8C690;text-shadow:0 0 16px rgba(232,198,144,.45)}
+#pwWrap .pw-sub{margin:6px 10px 0;font:italic 500 clamp(1.02rem,4.4vw,1.14rem)/1.4 "Cormorant Garamond",Georgia,serif;color:#EADBC4}
+#pwWrap .pw-pol{background:#F7EFE4;box-shadow:0 0 0 1px rgba(232,198,144,.4),0 14px 26px -12px rgba(6,4,12,.85),0 0 22px rgba(232,198,144,.16)}
+#pwWrap .pw-pol:hover,#pwWrap .pw-pol:focus-visible,#pwWrap .pw-pol.lift{box-shadow:0 0 0 1px rgba(232,198,144,.6),0 24px 36px -14px rgba(6,4,12,.9),0 0 34px rgba(232,198,144,.3)}
+#pwWrap .pw-ph{background:#E9DCC9}
+#pwWrap .pw-pol figcaption{font:italic 600 1.06rem/1.1 "Cormorant Garamond",Georgia,serif;color:#2E2140}
+#pwWrap .pw-tape{background:repeating-linear-gradient(45deg,rgba(232,198,144,.62) 0 6px,rgba(246,226,184,.62) 6px 12px);box-shadow:0 1px 3px rgba(6,4,12,.35)}
+#pwWrap .pw-more{border-color:rgba(232,198,144,.5);background:rgba(36,26,52,.6);color:#F0E2C8;font:italic 600 1.08rem/1 "Cormorant Garamond",Georgia,serif;box-shadow:0 0 18px rgba(232,198,144,.14)}
+.ad{position:relative;width:min(560px,100%);box-sizing:border-box;margin:10px auto 0;padding:26px 16px 22px;border-radius:24px;text-align:center}
+.ad[hidden]{display:none}
+.ad-prompt{margin:8px 8px 0;font:italic 500 clamp(1.08rem,4.7vw,1.22rem)/1.45 "Cormorant Garamond",Georgia,serif;color:#F1E3C6}
+.ad-list{display:grid;gap:14px;margin:20px 0 0;text-align:left}
+.ad-q{position:relative;display:grid;grid-template-columns:30px 1fr;align-items:start;gap:10px;animation:adIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes adIn{from{transform:translateY(10px)}}   /* v48b: no fade, so a box is never left see-through if the browser skips the animation */
+.ad-n{display:grid;place-items:center;width:30px;height:30px;margin-top:6px;border-radius:50%;border:1px solid rgba(232,198,144,.55);background:rgba(232,198,144,.08);font:600 .95rem/1 "Cormorant Garamond",Georgia,serif;color:#E8C690;box-shadow:0 0 12px rgba(232,198,144,.15)}
+.ad-in{display:block;width:100%;box-sizing:border-box;min-height:84px;resize:vertical;margin:0;padding:10px 40px 10px 14px;border-radius:14px;border:1px solid rgba(232,198,144,.5);outline:0;
+  background:linear-gradient(180deg,#F7EFE4,#F1E6D6);color:#2A1E36;font:italic 500 1.12rem/1.45 "Cormorant Garamond",Georgia,serif;box-shadow:inset 0 1px 3px rgba(60,40,34,.12),0 0 16px rgba(232,198,144,.1);-webkit-appearance:none;appearance:none}
+.ad-in::placeholder{color:rgba(42,30,54,.42)}
+.ad-in:focus{border-color:#E8C690;box-shadow:inset 0 1px 3px rgba(60,40,34,.12),0 0 0 3px rgba(232,198,144,.25),0 0 22px rgba(232,198,144,.25)}
+.ad-x{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:rgba(42,30,54,.08);color:#6B5470;font:400 1.2rem/1 "Cormorant Garamond",serif;cursor:pointer}
+.ad-x[hidden]{display:none}
+.ad-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:16px auto 0;padding:9px 20px;border-radius:999px;border:1px dashed rgba(232,198,144,.6);background:rgba(36,26,52,.45);color:#F0E2C8;font:italic 600 1.06rem/1 "Cormorant Garamond",Georgia,serif;cursor:pointer;touch-action:manipulation}
+.ad-send{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:18px 0 0;padding:12px 18px;border-radius:999px;border:1px solid #E8C690;background:linear-gradient(135deg,#D9B07A,#A97C52);color:#1E1528;font:italic 700 1.14rem/1.1 "Cormorant Garamond",Georgia,serif;box-shadow:0 0 26px rgba(232,198,144,.4),0 12px 26px -12px rgba(6,4,10,.8);cursor:pointer;touch-action:manipulation}
+.ad-add:active,.ad-send:active{transform:scale(.98)}
+.ad-msg{min-height:1.2em;margin:12px 0 0;font:italic 500 1.04rem/1.35 "Cormorant Garamond",Georgia,serif;color:#E8C690}
+.ad-sum{position:relative;margin:20px 0 0;padding:30px 22px 22px;border-radius:18px;text-align:left;color:#2A1E36;border:1px solid rgba(232,198,144,.6);outline:1px solid rgba(184,138,90,.35);outline-offset:-8px;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(232,198,144,.2),transparent 60%),#F7EFE4;box-shadow:0 0 30px rgba(232,198,144,.22),0 20px 40px -22px rgba(6,4,12,.9);animation:adIn .55s cubic-bezier(.2,.8,.2,1)}
+.ad-sum[hidden]{display:none}
+.ad-sum::before{content:"\2726";position:absolute;right:18px;top:14px;font:400 14px/1 serif;color:#B88A5A}
+.ad-sum-h{margin:0;text-align:center;font:400 2.1rem/1 "Allura",cursive;color:#8C5A3C}
+.ad-sum-d{margin:4px 0 14px;text-align:center;font:600 .74rem/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:#9A7A62}
+.ad-sum ol{margin:0;padding:0;list-style:none;counter-reset:adq}
+.ad-sum li{position:relative;margin:0 0 12px;padding:0 0 10px 34px;border-bottom:1px solid rgba(184,138,90,.22);counter-increment:adq;font:italic 500 1.12rem/1.45 "Cormorant Garamond",Georgia,serif;white-space:pre-wrap;overflow-wrap:break-word}
+.ad-sum li::before{content:counter(adq);position:absolute;left:0;top:1px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(184,138,90,.6);font:600 .82rem/1 "Cormorant Garamond",serif;font-style:normal;color:#8C5A3C}
+.ad-sum li:last-child{margin-bottom:0;border-bottom:0}
+.ad-sum-f{margin:14px 0 0;text-align:right;font:400 1.7rem/1 "Allura",cursive;color:#8C5A3C}
+.ad-new{display:block;margin:12px auto 0;padding:6px 10px;border:0;background:none;color:#E8C690;font:italic 600 1rem/1 "Cormorant Garamond",Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.ad-new[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.pl4p.lit .pl4-stack,.pl4-paper.turn-f,.pl4-paper.turn-b{animation:none}.pl4p.folding .pl4-stack{transform:none}}
 /* v46c: a lighter sprinkle of the roses & lilies under the warm theme */
 body.warm-cozy-theme .mc,body.warm-cozy-theme .hm-sur,body.warm-cozy-theme .dlc,body.warm-cozy-theme .dly,body.warm-cozy-theme .dp,body.warm-cozy-theme .mw,body.warm-cozy-theme .ar,body.warm-cozy-theme .apology-teaser,body.warm-cozy-theme .pw,body.warm-cozy-theme .qz{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Cg%20transform%3D%22translate%2840%2050%29%20rotate%28150%29%20scale%281%29%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%200C7-8%2019-9%2026-1C18%206%207%207%200%200Z%22%20fill%3D%22%238A9A86%22%2F%3E%3Cpath%20d%3D%22M2%200H22%22%20stroke%3D%22%236F806B%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2870%2036%29%20rotate%28-30%29%20scale%280.9%29%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%200C7-8%2019-9%2026-1C18%206%207%207%200%200Z%22%20fill%3D%22%238A9A86%22%2F%3E%3Cpath%20d%3D%22M2%200H22%22%20stroke%3D%22%236F806B%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2846%2044%29%20rotate%280%29%20scale%280.85%29%22%3E%3Cg%3E%3Cpath%20d%3D%22M0-21C13-21%2021-12%2021%200S12%2021%200%2021-21%2012-21%200-12-21%200-21Z%22%20fill%3D%22%23D9939F%22%2F%3E%3Cpath%20d%3D%22M-14%209C-18-2-12-14%200-15%22%20fill%3D%22none%22%20stroke%3D%22%23B66B7B%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M15-8C18%204%2012%2014%200%2015%22%20fill%3D%22none%22%20stroke%3D%22%23B66B7B%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M0-9C6-9%209-5%209%200S5%208%200%208-7%205-7%200-4-5%200-5%204-3%204%200%202%203%200%203%22%20fill%3D%22none%22%20stroke%3D%22%239E5567%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2888%2034%29%20rotate%2818%29%20scale%280.62%29%22%3E%3Cg%3E%3Cg%20transform%3D%22rotate%280%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%2860%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28120%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28180%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28240%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28300%29%22%3E%3Cpath%20d%3D%22M0%200C-6-9-6-22%200-31C6-22%206-9%200%200Z%22%20fill%3D%22%23F7ECE7%22%20stroke%3D%22%23D7A9B2%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0-4V-24%22%20stroke%3D%22%23EDC3CB%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23B98A4E%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%200L-5-11%22%2F%3E%3Cpath%20d%3D%22M0%200L5-11%22%2F%3E%3Cpath%20d%3D%22M0%200L0-13%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23A8743C%22%3E%3Ccircle%20cx%3D%22-5%22%20cy%3D%22-12%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%22-12%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-14%22%20r%3D%221.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%223%22%20fill%3D%22%23E6C88F%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2896%2066%29%20rotate%280%29%20scale%280.4%29%22%3E%3Cg%3E%3Cpath%20d%3D%22M0-21C13-21%2021-12%2021%200S12%2021%200%2021-21%2012-21%200-12-21%200-21Z%22%20fill%3D%22%23D9939F%22%2F%3E%3Cpath%20d%3D%22M-14%209C-18-2-12-14%200-15%22%20fill%3D%22none%22%20stroke%3D%22%23B66B7B%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M15-8C18%204%2012%2014%200%2015%22%20fill%3D%22none%22%20stroke%3D%22%23B66B7B%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M0-9C6-9%209-5%209%200S5%208%200%208-7%205-7%200-4-5%200-5%204-3%204%200%202%203%200%203%22%20fill%3D%22none%22%20stroke%3D%22%239E5567%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") no-repeat right -10px top -10px/78px auto,linear-gradient(160deg,#FBF5EC 0%,#F8EFE2 55%,#EFE0CE 100%)}
@@ -2121,6 +2199,10 @@ body.warm-cozy-theme #wcMotes i.rs{top:-30px;bottom:auto;width:calc(20px * var(-
 .pw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;margin:24px 6px 4px}
 .pw-pol{position:relative;margin:0;padding:9px 9px 0;border-radius:3px;background:#FAF5ED;box-shadow:0 1px 0 rgba(60,40,34,.06),0 12px 22px -12px rgba(60,40,34,.5);transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:zoom-in;-webkit-tap-highlight-color:transparent;outline:none}
 .pw-pol[hidden]{display:none}
+.pw-grid{grid-auto-flow:row dense}
+.pw-pol.pw-wide{grid-column:1/-1;width:min(100%,520px);justify-self:center;box-sizing:border-box}
+.pw-pol.pw-wide .pw-ph{aspect-ratio:16/10}
+.pw-pol.pw-wide:nth-child(odd){--r:-1.2deg}.pw-pol.pw-wide:nth-child(even){--r:1.2deg}
 .pw-pol:hover,.pw-pol:focus-visible,.pw-pol.lift{transform:rotate(0) translateY(-6px) scale(1.04);box-shadow:0 24px 36px -14px rgba(60,40,34,.5);z-index:2}
 .pw-ph{display:block;aspect-ratio:4/5;overflow:hidden;background:#EFE0CE}
 .pw-ph img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) sepia(.08)}
@@ -2269,6 +2351,17 @@ body.warm-cozy-theme #wcMotes i.rs{top:-30px;bottom:auto;width:calc(20px * var(-
       <nav class="qz-nav"><button class="qz-link" id="qzPrev" type="button"></button><button class="qz-next" id="qzNext" type="button"></button></nav>
     </article>
     <p class="qz-msg" id="qzMsg" aria-live="polite"></p>
+  </div>
+  <!-- v48: "Ask Dodo Anything" (CONFIG.askDodo): Mimi writes her own questions for Dodo; saved on her phone, copied in one tap, emailed to Adham -->
+  <div class="ad" id="adWrap" hidden>
+    <h3 class="ad-title" id="adTitle"></h3>
+    <p class="ad-prompt" id="adPrompt"></p>
+    <div class="ad-list" id="adList"></div>
+    <button class="ad-add" id="adAdd" type="button"></button>
+    <button class="ad-send" id="adSend" type="button"></button>
+    <p class="ad-msg" id="adMsg" aria-live="polite"></p>
+    <div class="ad-sum" id="adSum" hidden></div>
+    <button class="ad-new" id="adNew" type="button" hidden></button>
   </div>
   <!-- v23: "Pick Our Celebration Date", four flip cards (CONFIG.dateCards). The first time each card is opened, Adham gets an email -->
   <div class="dp" id="dpCard">
@@ -3151,18 +3244,20 @@ body.warm-cozy-theme #wcMotes i.rs{top:-30px;bottom:auto;width:calc(20px * var(-
    (any number, in the order you want them on the wall). caption = the little handwritten line under the photo.
    A line whose photo is not in the folder yet is skipped by itself, so there are never broken pictures. */
 const POLAROID_PHOTOS = [
+  // v48d: the order on the wall. Wide photos get a wide polaroid across the whole row by themselves (add  wide: false  to stop that,
+  // or  pos: "30% 50%"  to choose which part of a photo shows)
   { src: "photos/1.jpg",  caption: "december 10" },
-  { src: "photos/2.jpg",  caption: "you, me & the cold" },
+  { src: "photos/7.jpg",  caption: "city lights & you" },
+  { src: "photos/8.jpg",  caption: "our wedding venue" },
   { src: "photos/3.jpg",  caption: "my favorite face" },
-  { src: "photos/4.jpg",  caption: "under the city lights" },
   { src: "photos/5.jpg",  caption: "our night walk" },
-  { src: "photos/6.jpg",  caption: "" },
-  { src: "photos/7.jpg",  caption: "" },
-  { src: "photos/8.jpg",  caption: "" },
-  { src: "photos/9.jpg",  caption: "" },
-  { src: "photos/10.jpg", caption: "" },
-  { src: "photos/11.jpg", caption: "" },
-  { src: "photos/12.jpg", caption: "" },
+  { src: "photos/6.jpg",  caption: "my favorite view" },
+  { src: "photos/4.jpg",  caption: "under the city lights" },
+  { src: "photos/9.jpg",  caption: "closest to me" },
+  { src: "photos/10.jpg", caption: "by the water" },
+  { src: "photos/11.jpg", caption: "just us two" },
+  { src: "photos/12.jpg", caption: "my whole world" },
+  // { src: "photos/2.jpg",  caption: "you, me & the cold" },   // v48d: left out, it is almost the same as photo 1
   { src: "photos/13.jpg", caption: "" },
   { src: "photos/14.jpg", caption: "" },
   { src: "photos/15.jpg", caption: "" },
@@ -3170,8 +3265,28 @@ const POLAROID_PHOTOS = [
   { src: "photos/17.jpg", caption: "" },
   { src: "photos/18.jpg", caption: "" },
   { src: "photos/19.jpg", caption: "" },
-  { src: "photos/20.jpg", caption: "" }
-];
+  { src: "photos/20.jpg", caption: "" },
+  { src: "photos/21.jpg", caption: "" },
+  { src: "photos/22.jpg", caption: "" },
+  { src: "photos/23.jpg", caption: "" },
+  { src: "photos/24.jpg", caption: "" },
+  { src: "photos/25.jpg", caption: "" },
+  { src: "photos/26.jpg", caption: "" },
+  { src: "photos/27.jpg", caption: "" },
+  { src: "photos/28.jpg", caption: "" },
+  { src: "photos/29.jpg", caption: "" },
+  { src: "photos/30.jpg", caption: "" },
+  { src: "photos/31.jpg", caption: "" },
+  { src: "photos/32.jpg", caption: "" },
+  { src: "photos/33.jpg", caption: "" },
+  { src: "photos/34.jpg", caption: "" },
+  { src: "photos/35.jpg", caption: "" },
+  { src: "photos/36.jpg", caption: "" },
+  { src: "photos/37.jpg", caption: "" },
+  { src: "photos/38.jpg", caption: "" },
+  { src: "photos/39.jpg", caption: "" },
+  { src: "photos/40.jpg", caption: "" }
+];   // v48: room for 40; add more lines the same way (photos/41.jpg ...). Any photo not in the folder is simply skipped
 /* ============ EDIT THIS PART ============ */
 const CONFIG = {
   herName: "Mimi",
@@ -3520,6 +3635,43 @@ const CONFIG = {
     ],
     signoff: "forever yours,\ndodo"
   },
+  // ---- v48: the short note right after video 1 (and on "Read My Letter Again" / the letter card on Home), two pages in the 12/12 night
+  //      look, no titles. The 12/12 letter below is now a card in the archive. enabled: false = the 12/12 letter after video 1 again ----
+  reassureNote: {
+    enabled: true,
+    stamp: "M \u00b7 A",
+    stampBig: true,                     // v48c: the first letter (M for Mimi) is written big
+    night: true,
+    prev: "\u2190 Previous Page",
+    next: "Next Page \u2192",
+    fold: "Enter Our Space",
+    kicker: "",
+    home: "Home",
+    homeCard: { title: "A Little Reminder", subtitle: "Two pages, for whenever you need them, Mimi" },
+    pages: [
+      "My Mimi, I just wanted to leave you a little reminder right here so whenever you open this, your heart feels completely calm and safe. No matter how busy the days get or whatever happens around us, my love for you is the one thing in this world that will never shake or change. You are my favorite person, my peace, and the easiest choice I make every single day.",
+      "Please never doubt for even a second how deeply I love you, how much I care about you, or how proud I am to call you mine. You mean more to me than words could ever hold, and I am always right here beside you\u2014loving you, protecting your heart, and choosing you over and over again."
+    ],
+    signoff: "Forever yours,\nDodo"
+  },
+  // ---- v48: "Ask Dodo Anything" on Home: Mimi writes her own questions, Dodo has to answer ----
+  askDodo: {
+    enabled: true,
+    title: "Ask Dodo Anything",
+    prompt: "Your turn, My Mimi \u2014 write any question on your mind, and Dodo has to answer it honestly.",
+    placeholder: "Ask me anything, my love...",
+    add: "+ Add Another Question",
+    send: "Send / Copy My Questions for Dodo",
+    empty: "Write at least one question first, my love",
+    done: "Copied and sent to Dodo \u2014 now he has to answer every single one",
+    copiedOnly: "Copied \u2014 you can paste them to Dodo anywhere",
+    copyFail: "Sent to Dodo \u2014 he has them now",
+    already: "Copied again \u2014 Dodo already has these",
+    summaryTitle: "Mimi's questions",
+    summarySign: "for my Dodo",
+    writeNew: "Write new questions",
+    copyHeader: "Mimi's questions for Dodo"
+  },
   // ---- v47: the 12/12 letter. Six paper pages right after video 1 (no titles, no page numbers: the text runs on from sheet to sheet,
   //      progress dots underneath, a 12/12 stamp in the corner). The Dec 11 four-page letter above (paperLetter) is now a card in the archive.
   //      enabled: false = the Dec 11 letter comes after video 1 again ----
@@ -3647,6 +3799,7 @@ const CONFIG = {
     title: "Every Pop-Up, Kept for You",
     subtitle: "Tap any of them to open it again, exactly the way it first appeared",
     items: [                                       // key: which pop-up; tone: [icon background, icon colour]
+      { key: "letter1212", icon: "star", title: "Our 12/12 Letter \u2014 Six Pages Under the Stars", date: "December 12 \u00b7 six pages, written for that night", tone: ["#2E2240", "#E8C690"] },
       { key: "paperletter", icon: "letter", title: "My Letter to You \u2014 Four Little Pages", date: "December 11 \u00b7 four handwritten pages", tone: ["#F3E6D6", "#9A6A48"] },
       { key: "dodoletter", icon: "letter", title: "A Letter From Dodo \u2014 The Journal Pages", date: "December 5 \u00b7 six handwritten pages", tone: ["#F1E4D2", "#8C5A3C"] },
       { key: "video",   icon: "play",    title: "The Little Moments",                          date: "December 5 \u00b7 before the letter", tone: ["#ECDDDF", "#6D3F4A"] },
@@ -7844,11 +7997,12 @@ const d12 = (function(){
 const PL_LETTERS = (function(){
   const ok = L => !!(L && L.enabled && (L.pages || []).length);
   const out = {};
-  if (ok(CONFIG.letter1212)) out["1212"] = CONFIG.letter1212;
+  if (ok(CONFIG.reassureNote)) out.note = CONFIG.reassureNote;      // v48
+  if (CONFIG.letter1212 && (CONFIG.letter1212.pages || []).length) out["1212"] = CONFIG.letter1212;   // v48: kept for the archive even when not the main letter
   if (CONFIG.paperLetter && (CONFIG.paperLetter.pages || []).length) out.dec11 = CONFIG.paperLetter;
   return out;
 })();
-const PL_MAIN = PL_LETTERS["1212"] ? "1212" : (CONFIG.paperLetter && CONFIG.paperLetter.enabled && PL_LETTERS.dec11 ? "dec11" : "");
+const PL_MAIN = PL_LETTERS.note ? "note" : (PL_LETTERS["1212"] && CONFIG.letter1212.enabled) ? "1212" : (CONFIG.paperLetter && CONFIG.paperLetter.enabled && PL_LETTERS.dec11 ? "dec11" : "");
 function plOn(){ return !!(PL_MAIN && document.getElementById("pletter")); }
 const pl4Letter = (function(){
   if (!plOn()) return null;
@@ -7859,7 +8013,8 @@ const pl4Letter = (function(){
   function load(k){
     if (k === key) return;
     key = k; P = PL_LETTERS[k]; N = P.pages.length; at = -1;
-    page.classList.toggle("v1212", k === "1212");
+    page.classList.toggle("v1212", k === "1212" || !!P.night);   // v48: the note wears the 12/12 night look too
+    page.classList.toggle("vnote", k === "note");                  // v48c: ...with its own little touches
     $("#plKick").textContent = P.kicker || ""; $("#plHomeText").textContent = P.home || "Home";
     prevB.textContent = P.prev || "\u2190 Previous Page"; nextB.textContent = P.next || "Next Page \u2192"; fold.textContent = P.fold || "Fold & Enter Our Space";
     box.textContent = ""; box.style.minHeight = "";
@@ -7885,7 +8040,7 @@ const pl4Letter = (function(){
   function fitSoon(){ fit(); requestAnimationFrame(fit); setTimeout(fit, 450); setTimeout(fit, 1600); }
   window.addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); });
   try { if (document.fonts){ document.fonts.ready.then(fitSoon); document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", fitSoon); } } catch (e){}
-  const name = () => key === "1212" ? "12/12 letter" : "Dec 11 letter";
+  const name = () => key === "note" ? "Reminder note" : key === "1212" ? "12/12 letter" : "Dec 11 letter";
   function show(i, dir, quiet){
     i = Math.max(0, Math.min(i, N - 1));
     if (i === at) return;
@@ -7895,6 +8050,12 @@ const pl4Letter = (function(){
     if (dir && !reduceMotion){ paper.classList.remove("turn-f", "turn-b"); void paper.offsetWidth; paper.classList.add(dir > 0 ? "turn-f" : "turn-b"); }
     at = i;
     no.textContent = P.stamp ? P.stamp : (P.pageLabel || "Page {n} of {total}").replace("{n}", at + 1).replace("{total}", N);
+    no.classList.toggle("big", !!(P.stamp && P.stampBig));
+    if (P.stamp && P.stampBig){           // v48c: "M · A" with a big M
+      const parts = P.stamp.split("\u00b7").map(x => x.trim());
+      no.textContent = ""; no.append(mk("span", "pl4-nm", parts[0] || ""));
+      if (parts[1]){ no.append(mk("span", "pl4-nd", "\u00b7"), mk("span", "pl4-na", parts[1])); }
+    }
     [...dots.children].forEach((d, n) => d.classList.toggle("on", n === at));
     prevB.hidden = at === 0; nextB.hidden = at === N - 1; fold.hidden = at !== N - 1;
     fitSoon();
@@ -7965,6 +8126,75 @@ function pl4Maybe(){
   pl4Letter.open("after video 1");
 }
 
+/* ============ v48: "Ask Dodo Anything" (CONFIG.askDodo, prefix ad). Mimi writes as many questions as she likes; they stay on her phone
+   while she writes; "Send / Copy" turns them into a keepsake card, copies them and emails Adham (each new set only once) ============ */
+(function(){
+  const C = CONFIG.askDodo, wrap = document.getElementById("adWrap");
+  if (!C || !C.enabled || !wrap) return;
+  const KEY = "mimi_ask_dodo_v48", list = $("#adList"), msg = $("#adMsg"), sum = $("#adSum"), again = $("#adNew");
+  const track = t => { try { if (window.__trackEvent) window.__trackEvent(t); } catch (e){} };
+  let st = { qs: [""], sent: "" };
+  try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o && Array.isArray(o.qs)) st = { qs: o.qs.length ? o.qs.map(String) : [""], sent: o.sent || "" }; } catch (e){}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e){} };
+  $("#adTitle").textContent = C.title || ""; $("#adPrompt").textContent = C.prompt || "";
+  $("#adAdd").textContent = C.add || "+ Add Another Question"; $("#adSend").textContent = C.send || "Send / Copy My Questions for Dodo";
+  again.textContent = C.writeNew || "Write new questions";
+  function grow(t){ t.style.height = "auto"; t.style.height = Math.max(84, t.scrollHeight + 2) + "px"; }
+  function draw(focusLast){
+    list.textContent = "";
+    st.qs.forEach((q, i) => {
+      const row = mk("div", "ad-q"), n = mk("span", "ad-n", String(i + 1)), box = mk("div", "");
+      box.style.position = "relative";
+      const t = document.createElement("textarea");
+      t.className = "ad-in"; t.rows = 2; t.value = q; t.placeholder = C.placeholder || ""; t.setAttribute("aria-label", "Question " + (i + 1));
+      t.addEventListener("input", () => { st.qs[i] = t.value; save(); grow(t); msg.textContent = ""; });
+      const x = mk("button", "ad-x", "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Remove question " + (i + 1));
+      x.hidden = st.qs.length < 2;
+      x.onclick = () => { st.qs.splice(i, 1); if (!st.qs.length) st.qs = [""]; save(); draw(); };
+      box.append(t, x); row.append(n, box); list.append(row);
+      requestAnimationFrame(() => grow(t));
+      if (focusLast && i === st.qs.length - 1) setTimeout(() => { try { t.focus({ preventScroll: false }); } catch (e){ t.focus(); } }, 60);
+    });
+  }
+  $("#adAdd").onclick = () => { st.qs.push(""); save(); draw(true); track("Ask Dodo: added question box " + st.qs.length); };
+  function copy(text){
+    const legacy = () => { try { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select(); ta.setSelectionRange(0, text.length); const ok = document.execCommand("copy"); ta.remove(); return ok; } catch (e){ return false; } };
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, () => legacy());
+    return Promise.resolve(legacy());
+  }
+  function card(qs){
+    sum.textContent = "";
+    sum.append(mk("p", "ad-sum-h", C.summaryTitle || "Mimi's questions"));
+    let d = ""; try { d = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Cairo" }); } catch (e){}
+    sum.append(mk("p", "ad-sum-d", d));
+    const ol = document.createElement("ol"); qs.forEach(q => ol.append(mk("li", "", q))); sum.append(ol);
+    sum.append(mk("p", "ad-sum-f", C.summarySign || ""));
+    sum.hidden = false; again.hidden = false;
+  }
+  $("#adSend").onclick = () => {
+    const qs = st.qs.map(q => q.trim()).filter(Boolean);
+    if (!qs.length){ msg.textContent = C.empty || ""; return; }
+    card(qs);
+    const text = (C.copyHeader || "Mimi's questions for Dodo") + "\n\n" + qs.map((q, i) => (i + 1) + ". " + q).join("\n\n");
+    const fp = qs.join("\u241e"), fresh = fp !== st.sent;
+    let mail = Promise.resolve(true);
+    if (fresh){
+      const fields = { "How many": String(qs.length) };
+      qs.forEach((q, i) => { fields["Q" + (i + 1)] = q; });
+      mail = notifyAdham("Mimi asked Dodo " + qs.length + (qs.length === 1 ? " question" : " questions"), fields).then(ok => { if (ok !== false){ st.sent = fp; save(); } return ok; });
+    }
+    track("Ask Dodo: tapped Send / Copy with " + qs.length + " question(s)" + (fresh ? "" : " (already sent)"));
+    copy(text).then(ok => {
+      msg.textContent = !fresh ? (C.already || "") : ok ? (C.done || "") : (C.copyFail || "");
+    });
+    mail.then(r => { if (r === null && fresh) msg.textContent = C.copiedOnly || ""; });
+    setTimeout(() => { try { sum.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }); } catch (e){} }, 120);
+  };
+  again.onclick = () => { st = { qs: [""], sent: st.sent }; save(); sum.hidden = true; again.hidden = true; msg.textContent = ""; draw(true); track("Ask Dodo: started new questions"); };
+  draw(false);
+  wrap.hidden = false;
+})();
+
 /* ============ v46: warm light motes drifting up through the page, only while <body> has the class warm-cozy-theme ============ */
 (function(){
   if (!document.body.classList.contains("warm-cozy-theme") || reduceMotion) return;
@@ -8007,9 +8237,10 @@ function pl4Maybe(){
   const ok = list.map(() => null);
   let left = list.length, built = false, expanded = false;
   const failSafe = setTimeout(build, 10000);
+  const wide = list.map(() => false);   // v48d
   list.forEach((p, k) => {
     const im = new Image();
-    im.onload = () => done(k, im.naturalWidth > 0);
+    im.onload = () => { wide[k] = p.wide != null ? !!p.wide : im.naturalWidth > im.naturalHeight * 1.15; done(k, im.naturalWidth > 0); };
     im.onerror = () => done(k, false);
     im.src = p.src;
   });
@@ -8024,7 +8255,9 @@ function pl4Maybe(){
       f.tabIndex = 0; f.setAttribute("role", "button");
       const deco = mk("span", n % 2 ? "pw-tape" : "pw-pin"); deco.setAttribute("aria-hidden", "true");
       if (n % 2 === 0) deco.innerHTML = PIN;
+      if (wide[k]) f.classList.add("pw-wide");   // v48d: a wide photo gets a wide polaroid
       const ph = mk("span", "pw-ph"), img = mk("img");
+      if (p.pos) img.style.objectPosition = p.pos;
       img.src = p.src; img.alt = p.caption || C.defaultCaption || ""; img.decoding = "async"; img.loading = n < FIRST ? "eager" : "lazy";
       img.onerror = () => { f.remove(); layout(); };
       ph.append(img);
@@ -8404,6 +8637,7 @@ const rpPact = (function(){
     video:   [() => lfVideoOn("intro"), () => lfStart("intro", "tap")],
     video2:  [() => lfVideoOn("outro"), () => lfStart("outro", "tap")],
     dec5:    [() => !!fl5Deck, () => fl5Deck.open()],
+    letter1212: [() => !!(pl4Letter && pl4Letter.has("1212")), () => pl4Letter.open("from the archive", "1212")],   // v48: the 12/12 letter, kept here
     paperletter: [() => !!(pl4Letter && pl4Letter.has("dec11")), () => pl4Letter.open("from the archive", "dec11")],   // v47: the Dec 11 four-page letter, kept here
     dodoletter: [() => lfOn(), () => { go(pages.indexOf($("#dletter"))); if (dlShow) dlShow(0, 0, true); window.scrollTo(0, 0); }],   // v46: the journal letter, kept here
     sweater: [() => pvOn(), () => openPv()],
